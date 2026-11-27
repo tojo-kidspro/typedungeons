@@ -779,7 +779,8 @@ body.abui .big.go{height:68px;border-color:#7a2bd6;color:#ecdcff;font-size:22px;
 @keyframes abgo{50%{box-shadow:0 0 22px rgba(150,40,240,.55),inset 0 0 18px rgba(150,40,240,.35)}}
 .prev .lost{color:#ff4d4d;font-weight:bold}
 /* ===== ガチャ ===== */
-.gachab{width:100%;margin:0 0 12px;height:54px;font-size:20px;letter-spacing:.2em;position:relative;overflow:hidden;border-color:#ffd43b!important;color:#ffd43b!important;background:linear-gradient(100deg,rgba(255,212,59,.08),rgba(199,125,255,.14),rgba(63,169,255,.08))}
+.gxrow{display:flex;gap:10px;margin:0 0 12px}.gxrow .gachab{flex:2}.xcb{flex:1;height:54px;font-size:20px;letter-spacing:.2em;border-color:#7fe3ff!important;color:#bff3ff!important;background:rgba(127,227,255,.08)}
+.gachab{width:100%;margin:0;height:54px;font-size:20px;letter-spacing:.2em;position:relative;overflow:hidden;border-color:#ffd43b!important;color:#ffd43b!important;background:linear-gradient(100deg,rgba(255,212,59,.08),rgba(199,125,255,.14),rgba(63,169,255,.08))}
 .gachab::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:gshine 2.6s ease-in-out infinite}
 .gachab small{font-size:13px;letter-spacing:.05em;margin-left:10px;color:#fff}
 @keyframes gshine{60%,100%{transform:translateX(100%)}}
@@ -876,6 +877,21 @@ body.abui .big.go{height:68px;border-color:#7a2bd6;color:#ecdcff;font-size:22px;
 .asell{margin-top:4px}.asrow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.asrow label{display:flex;align-items:center;gap:4px;cursor:pointer}.asrow .asg{color:#cfc6ff}
 .drop.sold{opacity:.55;position:relative}.drop .soldt{margin-left:auto;font-size:12px;color:#7fe3ff;white-space:nowrap;padding-left:8px}.agw.sold{opacity:.35;outline:1px dashed #7fe3ff}
 .lostp{color:#ff4d4d}
+.gbtn.gxc{border-color:#7fe3ff;color:#bff3ff;min-width:320px;box-shadow:0 0 14px rgba(127,227,255,.35)}
+#gacha.xmode #gGP{visibility:hidden}
+.xc{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-height:100%;min-height:0}
+.xc h2{margin:0;font-size:24px;letter-spacing:.2em;color:#7fe3ff}.xok{color:#5fd38a}.xng{color:#ff6b6b}
+.xtabs{display:flex;gap:8px}.xtabs button{border:2px solid #7fe3ff;color:#bff3ff;padding:4px 18px;font-size:15px;opacity:.6}.xtabs button.on{opacity:1;background:rgba(127,227,255,.15)}
+.xbody{display:flex;gap:14px;width:100%;min-height:0;flex:1}
+.xgrid,.xinv{flex:1;display:grid;grid-template-columns:repeat(auto-fill,58px);grid-auto-rows:58px;justify-content:center;gap:8px;overflow:auto;align-content:start;padding:6px;min-height:0;max-height:52vh}
+.xinv{width:100%;flex:none}
+.xpane{width:300px;flex:none;border:2px solid #3a2f6a;padding:12px;background:rgba(0,0,0,.4);align-self:flex-start}
+.xpn{display:flex;gap:10px;align-items:center;margin-bottom:8px}.xpn .dem{width:56px;height:56px;display:grid;place-items:center}.xpn .dn{font-size:16px;color:#ffd43b}
+.xph{color:#9a90c8;padding:20px;text-align:center}.xgot{color:#5fd38a}.xnew{color:#ff9f43}
+.xnb{position:absolute;top:1px;left:2px;font-size:10px;background:#5fd38a;color:#000;padding:0 3px;z-index:6}
+.xtop{display:flex;gap:18px;align-items:center;border:2px solid #3a2f6a;padding:10px 14px;background:rgba(0,0,0,.4);max-width:760px;width:100%;box-sizing:border-box}.xtop .xpn{margin:0}.xtop>div:first-child{flex:1}
+.xtop .psk{font-size:13px}.xcount{text-align:center;font-size:18px;flex:none}.xcount b{font-size:26px}
+.wc.xdim{opacity:.3}.xhov{min-height:20px;font-size:13px;color:#cfc6ff}
 .abrun{margin:8px 0 2px;padding:6px 10px;border:2px solid #6a4cff;background:rgba(60,30,140,.35);color:#d9ccff;font-size:13px}.abrun b{color:#fff}.abrun .small{display:block;color:#b9a8ff}
 .abinfo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.abinfo>div{border:2px solid #3a1060;padding:6px 10px;text-align:center}.abinfo b{display:block;font-size:24px;font-weight:400;color:#d9b8ff;text-shadow:0 0 8px #6a1aa8}.abinfo small{font-size:12px;margin-left:2px;color:var(--dim)}
 .abinfo b.abend{font-size:22px;letter-spacing:.2em;color:#d9b8ff;text-shadow:0 0 12px #7a2bd6;animation:abglow 2s ease-in-out infinite}@keyframes abglow{50%{text-shadow:0 0 18px #b04dff,0 0 4px #fff}}.abinfo b.abend small{display:block;font-size:10px;letter-spacing:.35em;margin:0 0 2px;color:#d9b8ff}
@@ -1223,7 +1239,7 @@ button.chip.dis{opacity:.3;text-decoration:line-through}
       </div>
       <div class="hsec"><div class="hlab">装備中の武器<span class="small" id="hSlotTxt"></span></div><div class="heqs" id="hSlots"></div></div>
       <div class="armbtns"><button class="big" data-arm="equip">装備</button><button class="big" data-arm="enh">強化</button><button class="big" data-arm="syn">合成</button><button class="big decb" data-arm="evo" hidden>デコード</button><button class="big" data-arm="sell">売却</button></div>
-      <button class="big gachab" id="gachaBtn">ガチャ</button>
+      <div class="gxrow"><button class="big gachab" id="gachaBtn">ガチャ</button><button class="big xcb" id="xcBtn">交換</button></div>
       <div class="statgrid" id="hStats"></div>
       <div class="hsec"><div class="hlab">冒険の記録</div>
         <div class="prog"><span>踏破</span><div class="pbar"><i id="hProg"></i></div><b id="hProgT"></b></div>
@@ -2655,10 +2671,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='2.2.14-beta';
+const VERSION='2.2.16-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abOpen==='function'&&abOpen()):false}
 const CHANGELOG=[
- ['2.2.14-beta',['ガチャの結果画面で、一部の武器アイコンが表示されないことがある不具合を修正','シリアルコード配布用の新しい武器を追加']],['2.2.13-beta',['練習モードを追加（画面下の「あそびかた」の隣）。無敵のダミー相手に、2〜5文字の言葉でホームポジションをじっくり練習できるように','ガチャ画面に専用BGMを追加']],['2.2.12-beta',['「売却」を追加。武器を売ってガチャポイント（GP）に変えられるように（レアリティが高いほど高く売れる）','自動売却を追加。チェックしたレアリティの武器は、リザルト画面で自動的にGPに変わるように']],['2.2.11-beta',['古いバージョンのままシリアルコードを入力すると、報酬が入らないのに受け取り済みになる不具合を修正（該当する人は、もう一度入力すると受け取れます）']],['2.2.10-beta',['ガチャのユニークの提供割合を3%に','ガチャの10連ボタンを廃止（1回と、最大100連の連続ガチャ）',{t:'ガチャの■■■■ユニークの提供割合を3%に',u:'ガチャのグリッチユニークの提供割合を3%に',k:'nm'},'シリアルコード限定の武器を追加','シリアルコードでガチャポイントも受け取れるように']],['2.2.9-beta',['ガチャで出た武器のカードを正方形に',{t:'■■■で手に入るガチャポイントを大幅に増加（深い層ほど多く、100層までで約1,000GP）',u:'アビスで手に入るガチャポイントを大幅に増加（深い層ほど多く、100層までで約1,000GP）',k:'ab'}]],['2.2.8-beta',['ガチャの提供割合を変更（ユニーク 1%）',{t:'ガチャの■■■■ユニークの提供割合を 1% に',u:'ガチャのグリッチユニークの提供割合を 1% に（ユニークとは別枠）',k:'nm'}]],['2.2.7-beta',['ガチャの結果画面に、ユニーク確定までの残り回数を表示（ユニークが出た場合はリセットされたことも表示）']],['2.2.6-beta',['ガチャのユニーク確定（天井）を300回に変更']],['2.2.5-beta',['ガチャを追加（1回・10連・最大100連）。層をクリアするとガチャポイントがもらえます','ガチャは10連ごとにレア以上が1つ確定、150回以内にユニーク確定']],['2.2.4-beta',['各層に出現する雑魚モンスターを固定に（出現する順番はランダム）。狙ったモンスターのいる層を選んで周回できるように']],['2.2.3-beta',[{t:'■■■■武器を手に入れたとき、対応する通常のユニークまで図鑑に登録されていた不具合を修正',u:'グリッチ武器を手に入れたとき、対応する通常のユニークまで図鑑に登録されていた不具合を修正',k:'nm'}]],['2.2.2-beta',['シリアルコード入力を使えるように']],['2.2.1-beta',['シリアルコード入力を追加（配布されたコードで報酬の武器を受け取れます）']],['2.2.0-beta',['拠点画面の「装備・強化・合成」ボタンを、装備中の武器のすぐ下に移動（その下にステータス）',{t:'ハード100層で、まだ■■■■モンスターを倒したことがない場合は、必ず■■■■モンスターが出現するように',u:'ハード100層で、まだグリッチモンスターを倒したことがない場合は、必ずグリッチモンスターが出現するように',k:'nm'},{t:'■■■■モンスターを倒せないままハード100層をクリアした場合は、倒すまでどの難易度・どの層でも必ず出現するように',u:'グリッチモンスターを倒せないままハード100層をクリアした場合は、倒すまでどの難易度・どの層でも必ず出現するように',k:'nm'},{t:'■■■■モードへのヒントのあと、切り替えの場所が分かりやすく光るように',u:'ナイトメアモードへのヒントのあと、切り替えの場所（タイトル下の文字）が分かりやすく光るように',k:'nm'}]]
+ ['2.2.16-beta',['ユニーク交換所の入り口を、ガチャ画面から拠点の「交換」ボタンに移動']],['2.2.15-beta',['「ユニーク交換所」を追加（ガチャ画面から）。手持ちのユニーク10本と、好きなユニーク1本を交換できるように']],['2.2.14-beta',['ガチャの結果画面で、一部の武器アイコンが表示されないことがある不具合を修正','シリアルコード配布用の新しい武器を追加']],['2.2.13-beta',['練習モードを追加（画面下の「あそびかた」の隣）。無敵のダミー相手に、2〜5文字の言葉でホームポジションをじっくり練習できるように','ガチャ画面に専用BGMを追加']],['2.2.12-beta',['「売却」を追加。武器を売ってガチャポイント（GP）に変えられるように（レアリティが高いほど高く売れる）','自動売却を追加。チェックしたレアリティの武器は、リザルト画面で自動的にGPに変わるように']],['2.2.11-beta',['古いバージョンのままシリアルコードを入力すると、報酬が入らないのに受け取り済みになる不具合を修正（該当する人は、もう一度入力すると受け取れます）']],['2.2.10-beta',['ガチャのユニークの提供割合を3%に','ガチャの10連ボタンを廃止（1回と、最大100連の連続ガチャ）',{t:'ガチャの■■■■ユニークの提供割合を3%に',u:'ガチャのグリッチユニークの提供割合を3%に',k:'nm'},'シリアルコード限定の武器を追加','シリアルコードでガチャポイントも受け取れるように']],['2.2.9-beta',['ガチャで出た武器のカードを正方形に',{t:'■■■で手に入るガチャポイントを大幅に増加（深い層ほど多く、100層までで約1,000GP）',u:'アビスで手に入るガチャポイントを大幅に増加（深い層ほど多く、100層までで約1,000GP）',k:'ab'}]],['2.2.8-beta',['ガチャの提供割合を変更（ユニーク 1%）',{t:'ガチャの■■■■ユニークの提供割合を 1% に',u:'ガチャのグリッチユニークの提供割合を 1% に（ユニークとは別枠）',k:'nm'}]],['2.2.7-beta',['ガチャの結果画面に、ユニーク確定までの残り回数を表示（ユニークが出た場合はリセットされたことも表示）']],['2.2.6-beta',['ガチャのユニーク確定（天井）を300回に変更']],['2.2.5-beta',['ガチャを追加（1回・10連・最大100連）。層をクリアするとガチャポイントがもらえます','ガチャは10連ごとにレア以上が1つ確定、150回以内にユニーク確定']],['2.2.4-beta',['各層に出現する雑魚モンスターを固定に（出現する順番はランダム）。狙ったモンスターのいる層を選んで周回できるように']],['2.2.3-beta',[{t:'■■■■武器を手に入れたとき、対応する通常のユニークまで図鑑に登録されていた不具合を修正',u:'グリッチ武器を手に入れたとき、対応する通常のユニークまで図鑑に登録されていた不具合を修正',k:'nm'}]],['2.2.2-beta',['シリアルコード入力を使えるように']],['2.2.1-beta',['シリアルコード入力を追加（配布されたコードで報酬の武器を受け取れます）']],['2.2.0-beta',['拠点画面の「装備・強化・合成」ボタンを、装備中の武器のすぐ下に移動（その下にステータス）',{t:'ハード100層で、まだ■■■■モンスターを倒したことがない場合は、必ず■■■■モンスターが出現するように',u:'ハード100層で、まだグリッチモンスターを倒したことがない場合は、必ずグリッチモンスターが出現するように',k:'nm'},{t:'■■■■モンスターを倒せないままハード100層をクリアした場合は、倒すまでどの難易度・どの層でも必ず出現するように',u:'グリッチモンスターを倒せないままハード100層をクリアした場合は、倒すまでどの難易度・どの層でも必ず出現するように',k:'nm'},{t:'■■■■モードへのヒントのあと、切り替えの場所が分かりやすく光るように',u:'ナイトメアモードへのヒントのあと、切り替えの場所（タイトル下の文字）が分かりやすく光るように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -2758,10 +2774,11 @@ const GA={busy:false,skip:false,last:0};
 function gSleep(ms){return new Promise(r=>{const t0=performance.now();(function w(){if(GA.skip||performance.now()-t0>=ms)return r();requestAnimationFrame(w)})()})}
 function gMax(){return Math.min(100,Math.floor((S.gp||0)/GC.cost))}
 $('pracBtn').onclick=()=>{se('ui');startPractice()};
-function openGacha(){$('gacha').classList.add('on');gfxLoop();gLobby();playBgm('gacha')}
+function openGacha(){$('gacha').classList.remove('xmode');$('gacha').classList.add('on');gfxLoop();gLobby();playBgm('gacha')}
+function openXc(){$('gacha').classList.add('on','xmode');gfxLoop();XC.tab='u';xcList();playBgm('gacha')}
 function closeGacha(){if(GA.busy)return;$('gacha').classList.remove('on');GFX.run=false;GFX.p=[];renderHome();playBgm(homeBgm())}
 function gHead(){$('gGP').innerHTML=`<b>◆ ${fmt(S.gp||0)}</b> GP`}
-function gLobby(){gHead();const m=gMax(),G=S.gacha||{pity:0},{r,gl}=gRates();
+function gLobby(){gHead();XC.on=false;$('gacha').querySelector('.gt').textContent='GACHA';const m=gMax(),G=S.gacha||{pity:0},{r,gl}=gRates();
   $('gMain').innerHTML=`<div class="glob"><div class="gorb idle" style="--oc:#7a5cff"><i></i></div>
    <div class="gbtns"><button class="gbtn" data-g="1" ${m>=1?'':'disabled'}><b>1回</b><small>◆${GC.cost}</small></button>
    <button class="gbtn g100" data-g="${Math.max(1,m>=100?100:m)}" ${m>=1?'':'disabled'}><b>${m>=100||m<1?100:m}連</b><small>◆${GC.cost*(m>=100||m<1?100:m)}</small></button></div>
@@ -2769,7 +2786,10 @@ function gLobby(){gHead();const m=gMax(),G=S.gacha||{pity:0},{r,gl}=gRates();
    <details class="grate"><summary>提供割合</summary><table>${r.map((v,i)=>`<tr><td style="color:${GC.col[i]}">${GC.nm[i]}</td><td>${v}%</td></tr>`).join('')}${gl?`<tr><td style="color:${GC.col[6]}" class="glt">${GC.nm[6]}ユニーク</td><td>${gl}%</td></tr>`:''}</table><p class="small">ガチャポイント（GP）は層をクリアすると手に入ります。深い層・高い難易度ほど多くもらえます（初回クリアは2倍）。</p></details></div>`}
 async function gRun(n){if(GA.busy||n<1||(S.gp||0)<n*GC.cost)return;GA.busy=true;GA.skip=false;
   const res=gPull(n);gHead();GA.last=n;
-  const top=Math.max(...res.map(x=>x.o.gl?6:x.o.r));
+  await gAnim(Math.max(...res.map(x=>x.o.gl?6:x.o.r)));
+  await gReveal(res);
+  GA.busy=false;GA.skip=false;gResult(res)}
+async function gAnim(top){
   $('gMain').innerHTML=`<div class="gstage"><div class="gorb" id="gOrb" style="--oc:${GC.col[0]}"><i></i></div><div class="gring" id="gRing"></div></div><button class="gskip" id="gSkip">スキップ ▶▶ <small>Space</small></button>`;
   const orb=$('gOrb'),rect=orb.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,G=$('gacha');
   gse('charge');for(let i=0;i<6&&!GA.skip;i++){gSuck(cx,cy,'#b9a6ff',22);await gSleep(180)}
@@ -2779,9 +2799,7 @@ async function gRun(n){if(GA.busy||n<1||(S.gp||0)<n*GC.cost)return;GA.busy=true;
     G.classList.remove('q1','q2','q3');void G.offsetWidth;G.classList.add(k>=4?'q3':k>=3?'q2':'q1');orb.classList.toggle('lv4',k>=4);if(k>=5)orb.classList.add('rainbow');if(k>=4)gFlash(k>=5?.9:.6)}
   if(top===6&&!GA.skip){await gSleep(500);orb.classList.add('glitchy');G.classList.add('gglitch');gse('glitch');gBurst(cx,cy,['#ff2a6d','#00fff0','#000'],120,700,{sq:1,g:0});await gSleep(1300);G.classList.remove('gglitch')}
   if(!GA.skip){await gSleep(350);gse('burst');gFlash(1);gBurst(cx,cy,top>=5?RAINBOW:[GC.col[Math.min(top,5)],'#ffffff'],top>=4?260:120,top>=4?900:600,{g:120});await gSleep(250)}
-  G.classList.remove('q1','q2','q3');
-  await gReveal(res);
-  GA.busy=false;GA.skip=false;gResult(res)}
+  G.classList.remove('q1','q2','q3')}
 function gRing(c){const r=$('gRing');if(!r)return;r.style.setProperty('--oc',c);r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
 function gFlash(a){const f=$('gFlash');f.style.setProperty('--fa',a);f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 async function gReveal(res){const many=res.length>10;
@@ -2811,13 +2829,53 @@ function gResult(res){const cnt=[0,0,0,0,0,0,0];res.forEach(x=>cnt[x.o.gl?6:x.o.
    <div class="gbtns"><button class="gbtn" data-g="lobby"><b>もどる</b></button><button class="gbtn g10" data-g="${Math.min(n,m)}" ${m>=1?'':'disabled'}><b>もう一度 ${Math.max(1,Math.min(n,m))}連</b><small>◆${GC.cost*Math.max(1,Math.min(n,m))}</small></button></div></div>`}
 $('gacha').addEventListener('click',e=>{if(GA.cutWait){GA.cutWait=false;return}
   const s=e.target.closest('#gSkip');if(s){GA.skip=true;return}
-  const b=e.target.closest('[data-g]');if(b&&!b.disabled){gse('tap');if(b.dataset.g==='lobby')return gLobby();gRun(+b.dataset.g);return}
+  const b=e.target.closest('[data-g]');if(b&&!b.disabled){gse('tap');if(b.dataset.g==='lobby')return gLobby();if(b.dataset.g==='xc')return xcList();if(isNaN(+b.dataset.g))return;gRun(+b.dataset.g);return}
   if(e.target.closest('#gClose'))closeGacha()});
 document.addEventListener('keydown',e=>{if(!$('gacha').classList.contains('on'))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();if(GA.cutWait){GA.cutWait=false;return}if(GA.busy){GA.skip=true;return}}
   else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeGacha()}},true);
 $('gachaBtn').onclick=()=>{se('ui');openGacha()};
+$('xcBtn').onclick=()=>{se('ui');openXc()};
 
+/* ===== ユニーク交換所 ===== */
+const XC={on:false,tab:'u',sel:null,hov:null,mats:new Set(),N:10};
+function xcTargets(){return DEX.filter(e=>e.u&&!e.god&&(XC.tab==='x'?e.gw:!e.gw))}
+function xcOwned(){return S.inv.filter(w=>w.r===5&&w.u&&!w.god&&!w.o&&!w.g)}
+function xcOK(w){return !isEq(w.id)&&!w.fav}
+function xcHead(){gHead();XC.on=true;$('gacha').querySelector('.gt').textContent='EXCHANGE'}
+function xcSkill(w){const sk=SK[w.sk];return `<b>${sk.n}</b><span class="uqt">固有</span>${sk.ct?`　CT${sk.ct}秒`:''}<br>${trText(sk.tr)}：${sk.fx.map(f=>fxText(f,smOf(w))).join('、')}`}
+function xcPane(e){if(!e)return '<div class="xph">交換したいユニークを選んでください</div>';const w=e.w,T=TYPES[e.t],got=S.rec.dex[e.key];
+  return `<div class="xpn"><span class="dem">${wIcon(w)}</span><div><div class="dn">${wName(w)}</div><div class="small">${e.gw?'グリッチ':''}ユニーク　${T.n}${got?'　<span class="xgot">入手済み</span>':'　<span class="xnew">未入手</span>'}</div></div></div><div class="psk">${xcSkill(w)}</div>`}
+function xcList(){if(XC.tab==='x'&&!S.nm)XC.tab='u';xcHead();XC.sel=null;XC.hov=null;XC.mats.clear();
+  const L=xcTargets(),own=xcOwned(),ok=own.filter(xcOK).length;
+  $('gMain').innerHTML=`<div class="xc"><h2>ユニーク交換所</h2><p class="gnote">好きなユニークを、手持ちのユニーク（グリッチ含む）<b>${XC.N}本</b>と交換できます。　交換に使えるユニーク：<b class="${ok>=XC.N?'xok':'xng'}">${ok}</b> 本</p>
+   <div class="xtabs"><button data-xt="u" class="${XC.tab==='u'?'on':''}">ユニーク</button>${S.nm?`<button data-xt="x" class="glt ${XC.tab==='x'?'on':''}">グリッチ</button>`:''}</div>
+   <div class="xbody"><div class="xgrid">${L.map((e,i)=>`<button class="wc dxc" data-xk="${e.key}" style="--rc:${e.gw?GC.col[6]:RAR[5].c}">${wIcon(e.w)}<span class="lv">${i+1}</span>${S.rec.dex[e.key]?'<span class="xnb">済</span>':''}</button>`).join('')}</div>
+   <div class="xpane" id="xPane">${xcPane(null)}</div></div>
+   <div class="gbtns"><button class="gbtn" data-g="xclose"><b>もどる</b></button></div></div>`}
+function xcPick(key){const e=DEX.find(x=>x.key===key);if(!e)return;XC.sel=key;XC.mats.clear();xcPickR()}
+function xcPickR(){xcHead();const e=DEX.find(x=>x.key===XC.sel),own=xcOwned().sort((a,b)=>(a.gw?1:0)-(b.gw?1:0)||a.lv-b.lv||a.id-b.id),n=XC.mats.size;
+  $('gMain').innerHTML=`<div class="xc"><h2>素材を選ぶ</h2>
+   <div class="xtop"><div>${xcPane(e)}</div><div class="xcount"><div>素材 <b class="${n>=XC.N?'xok':''}">${n}</b> / ${XC.N}</div><div class="small">装備中・お気に入り（★）の武器は選べません</div></div></div>
+   <div class="xinv">${own.length?own.map(w=>{const ng=!xcOK(w),ck=XC.mats.has(w.id);return `<button class="wc ${ng?'xdim':''}" data-xw="${w.id}" style="--rc:${w.gw?GC.col[6]:RAR[5].c}" title="${esc(w.name)}">${wIcon(w)}<span class="lv">Lv${w.lv}</span>${isEq(w.id)?'<span class="eb">E</span>':w.fav?'<span class="eb">★</span>':''}${ck?'<span class="ck">✓</span>':''}</button>`}).join(''):'<div class="xph">ユニークを持っていません</div>'}</div>
+   <div class="xhov" id="xHov"></div>
+   <div class="gbtns"><button class="gbtn" data-g="xback"><b>もどる</b></button><button class="gbtn" data-g="xauto"><b>おまかせ選択</b><small>Lvの低い順に${XC.N}本</small></button><button class="gbtn g100" data-g="xgo" ${n===XC.N?'':'disabled'}><b>交換する</b><small>ユニーク${XC.N}本</small></button></div></div>`}
+async function xcGo(){if(GA.busy||XC.mats.size!==XC.N)return;const e=DEX.find(x=>x.key===XC.sel);if(!e)return;
+  const mats=[...XC.mats].map(byId).filter(w=>w&&xcOK(w)&&w.r===5&&w.u);if(mats.length!==XC.N)return xcPickR();
+  const ids=new Set(mats.map(w=>w.id));S.inv=S.inv.filter(w=>!ids.has(w.id));XC.mats.clear();
+  const w=wFromKey(e.key),isNew=!S.rec.dex[e.key];S.inv.push(w);S.rec.dex[dexKey(w)]=1;if(w.u&&!w.gw&&!w.god&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u);
+  S.rec.xc=(S.rec.xc||0)+1;save();
+  GA.busy=true;GA.skip=false;const x={o:{r:5,gl:!!w.gw},w,isNew};
+  await gAnim(w.gw?6:5);GA.skip=false;await gReveal([x]);await gSleep(500);
+  GA.busy=false;GA.skip=false;toast(`${wName(w)} を手に入れました`);xcList()}
+$('gacha').addEventListener('click',e=>{if(!XC.on||GA.busy)return;
+  const t=e.target.closest('[data-xt]');if(t){gse('tap');XC.tab=t.dataset.xt;return xcList()}
+  const k=e.target.closest('[data-xk]');if(k){gse('tap');return xcPick(k.dataset.xk)}
+  const m=e.target.closest('[data-xw]');if(m){const id=+m.dataset.xw,w=byId(id);if(!w)return;if(XC.mats.has(id))XC.mats.delete(id);else if(isEq(id))return toast('装備中の武器は使えません');else if(w.fav)return toast('お気に入りの武器は使えません');else if(XC.mats.size>=XC.N)return toast(`素材は${XC.N}本までです`);else XC.mats.add(id);gse('tap');return xcPickR()}
+  const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const g=b.dataset.g;
+  if(g==='xclose'){gse('tap');closeGacha()}else if(g==='xback'){gse('tap');xcList()}else if(g==='xauto'){gse('tap');const L=xcOwned().filter(xcOK).sort((a,b)=>(a.gw?1:0)-(b.gw?1:0)||a.lv-b.lv||a.id-b.id);XC.mats.clear();L.slice(0,XC.N).forEach(w=>XC.mats.add(w.id));if(XC.mats.size<XC.N)toast(`交換に使えるユニークが${XC.N}本ありません`);xcPickR()}else if(g==='xgo'){gse('tap');xcGo()}});
+$('gacha').addEventListener('pointerover',e=>{if(!XC.on||e.pointerType!=='mouse')return;const k=e.target.closest('[data-xk]');if(k&&$('xPane')){const en=DEX.find(x=>x.key===k.dataset.xk);$('xPane').innerHTML=xcPane(en)}
+  const m=e.target.closest('[data-xw]');if(m&&$('xHov')){const w=byId(+m.dataset.xw);$('xHov').innerHTML=w?`<b>${wName(w)}</b>　Lv${w.lv}　${SK[w.sk].n}`:''}});
 function dexVis(){return DEX.filter(e=>(!e.hid||S.rec.dex[e.key])&&(!e.nmh||S.nm))}
 const DX={sel:null,hov:null,f:'all'};
 function floorsOf(id){const fl=[];for(let f=1;f<=100;f++){const fi=floorInfo(f);if(fi.boss.id===id||fi.pool.some(d=>d.id===id))fl.push(f)}
