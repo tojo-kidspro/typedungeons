@@ -955,7 +955,7 @@ body.calm .rebfx .rbcore{animation:rbcoreC 4.4s ease both}@keyframes rbcoreC{0%{
 #hpet.walk img{animation:hpwalk .36s steps(2) infinite}@keyframes hpwalk{50%{translate:0 -4px}}
 #hpet.hop2 img{animation:hphop .6s ease}@keyframes hphop{0%,50%,100%{translate:0 0}25%{translate:0 -22px}75%{translate:0 -14px}}
 #hpet.held{cursor:grabbing}#hpet.held img{scale:1.1 .92}#hpet.bump img{animation:hpbump .25s ease}@keyframes hpbump{50%{scale:.8 1.15}}
-.hatch{position:fixed;inset:0;z-index:1500;background:rgba(8,4,16,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hfin .4s ease both}.hatch.out{animation:hfout .4s ease both}@keyframes hfin{from{opacity:0}}@keyframes hfout{to{opacity:0}}
+.hatch{position:fixed;inset:0;z-index:1500;background:#06030c;display:flex;flex-direction:column;align-items:center;justify-content:center}.hatch .hoya{animation:hfin 1s ease .3s both;letter-spacing:.2em}.hatch .hoya2{animation:hfin 1s ease .8s both;color:#cfc6ff}.hatch #hNext{animation:hfin .6s ease 1.2s both;min-width:140px}.hatch.out{animation:hfout .4s ease both}@keyframes hfin{from{opacity:0}}@keyframes hfout{to{opacity:0}}
 .hatch .hray{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,230,160,.12) 0 6deg,transparent 6deg 18deg);opacity:0;transition:opacity .4s}.hatch.burst .hray{opacity:1;animation:hray 8s linear infinite}@keyframes hray{to{transform:rotate(360deg)}}
 .hatch .hegg img{width:220px;image-rendering:pixelated;display:block}.hatch .hegg.w img{animation:hwob .45s ease}@keyframes hwob{20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
 .hatch.burst .hegg{animation:hpop2 .5s ease both}@keyframes hpop2{0%{transform:scale(1)}40%{transform:scale(1.3);filter:brightness(3)}100%{transform:scale(0);opacity:0}}
@@ -2494,7 +2494,7 @@ function abyssEnd(kind){if(!B||B.ended)return;const b=B;b.ended=1;b.over=1;let a
   h+=L.length?`<div class="mlab rlab">持ち帰った武器（${L.length}本）<span class="small">カーソルで詳細</span></div><div class="agrid">${L.map(w=>`<div class="agw${w._sold?' sold':''}" ${w._sold?`title="売却 ◆${w._sold}"`:`data-wid="${w.id}"`} style="--rc:${RAR[w.r].c}">${wIcon(w)}</div>`).join('')}</div>`:'<p class="small rline">持ち帰った武器はありません</p>';
   let PR={html:''};if(!b.test){const n0=Math.max(0,cl-((b.f0||1)-1));if(n0>0){petInit();const pp=petEq();if(pp&&pp.sp!=='egg')pp.hun=Math.max(0,(pp.hun||0)-petAbyssCost(n0));PR=petResult(Math.max(1,cl),'abyss',Math.min(5,1+Math.floor(n0/25)));save()}}h+=PR.html;
   h+=statsHTML(true);
-  if(PR.hatch)setTimeout(()=>hatchFx(PR.hatch),900);
+  if(PR.hatch)hatchFx(PR.hatch);
   modal(h,[{t:'拠点へ',key:'f',fn:()=>show('home')},kind==='suspend'?{t:'続きから潜る',key:' ',pri:true,fn:()=>startFloor(b.floor,{diff:'abyss',resume:1})}:{t:'もう一度潜る',key:' ',pri:true,fn:()=>startFloor(1,{diff:'abyss'})}])}
 function nextEnemy(){const ref=B,wasGl=B.enemy&&B.enemy.gl;setTimeout(()=>{if(B!==ref||B.over)return;if(B.abyss){const pr=S.prog.abyss;if(B.floor>pr.maxF)pr.maxF=B.floor;B.floor++;B.q.push(abyssEnemy(B.floor));abPersist(B.floor);save()}B.qi++;if(B.qi>=B.q.length)floorClear();
   else if(B.q[B.qi].boss){if(!B.abyss&&!B.glDone&&!B.test&&!B.q[B.qi].gl){const g=glPick(true,B.diff);if(g){B.glDone=1;B.q.splice(B.qi,0,{d:g,boss:true,gl:true})}}bossAlert()}
@@ -2559,7 +2559,7 @@ function floorClear(){
   h+=statsHTML(true);
   const ro=B.opt,b=[{t:'拠点へ',key:'f',fn:()=>show('home')},{t:'もう一度',key:' ',fn:()=>startFloor(f,ro)}];if(f<100&&!B.test)b.push({t:'次の層へ',key:'j',pri:true,fn:()=>startFloor(f+1)});
   if(tutStage()==='waitclear'){tutSet('post');b.length=0;b.push({t:'拠点へ もどる',key:'f',pri:true,fn:()=>{show('home');setTimeout(()=>tutRun('post'),350)}})}
-  modal(h,b);save();if(PR.hatch)setTimeout(()=>hatchFx(PR.hatch),900);
+  if(PR.hatch)hatchFx(PR.hatch);modal(h,b);save();
 }
 function defeat(){if(B&&B.abyss)return abyssEnd('dead');if(!B||B.over)return;B.over=1;
   const ro=B.opt;kbGlitch(false);wordNoise(false);$('stage').classList.remove('gl');B.active=false;W=null;renderWord();playBgm(null);se('lose');commitRec();save();
@@ -2794,10 +2794,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='3.0.10-beta';
+const VERSION='3.0.12-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abSeen==='function'&&abSeen()):false}
 const CHANGELOG=[
- ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
+ ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -2873,7 +2873,7 @@ function petResult(f,d,n){petInit();const p=petEq();if(!p)return{html:''};n=n||1
   const got=[];for(let i=0;i<n;i++){const r=petPick(f,d,L0);got.push(r);if(r.gp)S.petBag.gp+=r.gp;else S.petBag.w.push(r.w)}
   const gain=Math.max(1,Math.round((1.5+Math.min(f,100)*.08)*dm*(d==='abyss'?Math.min(4,1+(n-1)*.5):1)));const before=p.aff||0;p.aff=Math.min(AFFN.reduce((a,b)=>a+b,0),before+gain);const L=petLv(p);
   const gtxt=got.map(r=>r.gp?`<b class="rgp">◆${fmt(r.gp)} GP</b>`:`<b style="color:${RAR[r.w.r].c}">${esc(r.w.name)}</b>`).join('、');
-  return{html:`<div class="petres"><img src="${petImg(p)}" alt=""><div><b>${esc(p.name)}</b> が ${gtxt} を拾ってきた！<div class="small">（ペット画面で受け取れます）</div><div>なつき度 ${heartsHTML(L.l,L.l>L0?'up':'')}${L.l>L0?' <b class="hup">UP!</b>':''}<span class="small">　+${p.aff-before}</span>　<span class="small">空腹度 ${p.hun}/100</span></div></div></div>`}}
+  return{html:`<div class="petres"><img src="${petImg(p)}" alt=""><div><b>${esc(p.name)}</b> が ${gtxt} を拾ってきた！<div class="small">（ペット画面で受け取れます）</div><div>なつき度 ${heartsHTML(L.l,L.l>L0?'up':'')}${L.l>L0?' <b class="hup">UP!</b>':''}<span class="small">　+${p.aff-before}</span></div><div class="small pres-hun">空腹度 <b class="${p.hun<=20?'hungry':''}">${p.hun}/100</b></div></div></div>`}}
 function petAbyssCost(n){return Math.min(40,4+Math.round(n*.3))}
 
 /* ===== ペット画面 ===== */
@@ -3013,13 +3013,16 @@ function pvTick(t){PV.raf=requestAnimationFrame(pvTick);const dt=Math.min(.1,(t-
   if(f.left<=0){const p=petEq(),F=FOODS[f.k];S.food[f.k]=Math.max(0,(S.food[f.k]||0)-1);p.hun=Math.min(100,(p.hun||0)+F.v);save();pvFoodClear();pvHop();pvHeart();setTimeout(pvHeart,200);se('drop',3);toast(`${p.name}は${F.n}をたいらげた！　空腹度 ${p.hun}/100`);setTimeout(()=>{if(PV.mode==='main'&&$('petv').classList.contains('on'))pvMain()},700)}}
 
 /* ===== 孵化演出 ===== */
-function hatchFx(p){const sp=PETSP[p.sp],ov=document.createElement('div');ov.className='hatch';ov.innerHTML=`<div class="hray"></div><div class="hegg" id="hEgg"><img src="${eggImg(0)}" alt=""></div><div class="hpet"><img style="--pw:${petPW(p)}" src="${sp.img}" alt=""></div><div class="htxt"></div>`;document.body.appendChild(ov);
-  const eg=ov.querySelector('#hEgg'),im=eg.querySelector('img'),T=(ms,fn)=>setTimeout(fn,ms);const kb=e=>{if(!e.target||e.target.id!=='hName'){e.stopImmediatePropagation();e.preventDefault()}};document.addEventListener('keydown',kb,true);HP.hide=1;
+function hatchFx(p){const sp=PETSP[p.sp],ov=document.createElement('div');ov.className='hatch';ov.innerHTML=`<div class="hray"></div><div class="hegg" id="hEgg"><img src="${eggImg(0)}" alt=""></div><div class="hpet"><img style="--pw:${petPW(p)}" src="${sp.img}" alt=""></div><div class="htxt"><h2 class="hoya">おや…？</h2><p class="hoya2">タマゴの様子が…</p><div class="pvbtns"><button class="btn pri" id="hNext">次へ</button></div></div>`;document.body.appendChild(ov);
+  const eg=ov.querySelector('#hEgg'),im=eg.querySelector('img'),T=(ms,fn)=>setTimeout(fn,ms);let st=0;const kb=e=>{if(!e.target||e.target.id!=='hName'){e.stopImmediatePropagation();e.preventDefault();if(!st&&!e.repeat&&(e.key===' '||e.key==='Enter'))go()}};document.addEventListener('keydown',kb,true);HP.hide=1;
+  const idle=setInterval(()=>{if(st)return;eg.classList.remove('w');void eg.offsetWidth;eg.classList.add('w')},1600);
+  const go=()=>{if(st)return;st=1;clearInterval(idle);se('ui');ov.querySelector('.htxt').innerHTML='';
   [0,700,1300,1800].forEach((ms,i)=>T(ms+300,()=>{eg.classList.remove('w');void eg.offsetWidth;eg.classList.add('w');if(i===1)im.src=eggImg(1);if(i>=2)im.src=eggImg(2);se('ui')}));
   T(2500,()=>{ov.classList.add('burst');se('drop',5);for(let i=0;i<18;i++){const s=document.createElement('i');s.className='hsp';s.style.setProperty('--a',(i*20)+'deg');s.style.setProperty('--d',(120+Math.random()*160)+'px');ov.appendChild(s)}});
   T(3000,()=>{ov.classList.add('born');se('clear');ov.querySelector('.htxt').innerHTML=`<h2>${sp.n}が生まれた！</h2><p>名前をつけてあげよう</p><input class="inp" id="hName" maxlength="12" value="${esc(sp.n)}"><div class="pvbtns"><button class="btn pri" id="hOk">決定</button></div>`;
     const inp=$('hName');inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('hOk').click()});setTimeout(()=>{inp.focus();inp.select()},50);
-    $('hOk').onclick=()=>{p.name=(inp.value||'').trim().slice(0,12)||sp.n;save();ov.classList.add('out');document.removeEventListener('keydown',kb,true);HP.hide=$('petv').classList.contains('on')?1:0;T(400,()=>ov.remove());toast(`${p.name}が仲間になった！`)}})}
+    $('hOk').onclick=()=>{p.name=(inp.value||'').trim().slice(0,12)||sp.n;save();ov.classList.add('out');document.removeEventListener('keydown',kb,true);HP.hide=$('petv').classList.contains('on')?1:0;T(400,()=>ov.remove());toast(`${p.name}が仲間になった！`)}})};
+  ov.querySelector('#hNext').onclick=go}
 
 /* ===== 拠点を歩き回るペット ===== */
 const HP={el:null,x:200,y:300,vx:0,vy:0,mode:'walk',t:0,dir:1,hide:0,last:0,drag:null,hist:[],face:1};
