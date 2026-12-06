@@ -925,6 +925,62 @@ body.calm #gFlash.go{animation-duration:.8s!important;opacity:.35}
 @keyframes rebin{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}@keyframes rbray{0%{transform:scale(.2) rotate(0);opacity:0}45%{opacity:1}100%{transform:scale(1) rotate(25deg);opacity:.6}}
 @keyframes rebt{0%,40%{opacity:0;transform:scale(.8)}55%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
 body.calm .rebfx .rbcore{animation:rbcoreC 4.4s ease both}@keyframes rbcoreC{0%{transform:scale(0)}30%{transform:scale(1.3)}100%{transform:scale(1);opacity:.4}}
+.gxrow .petb,.gxrow .shopb{flex:1;height:48px;font-size:18px;letter-spacing:.2em}.petb{border-color:#ff9ec7!important;color:#ffd0e4!important;background:rgba(255,158,199,.08)}.shopb{border-color:#ffd166!important;color:#ffe9a0!important;background:rgba(255,209,102,.08)}
+#petv{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 40%,#2a1838 0%,#0d0814 65%,#000 100%);color:#fff;overflow:hidden}#petv.on{display:flex}
+#petv .gtop{width:100%;max-width:1100px}#petv .gtop .gt{color:#ffb3d6;text-shadow:0 0 12px #ff7eb6}#pvGP{margin-left:auto;color:#7fe3ff;font-size:18px}#pvMain{flex:1;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;padding:0 12px 14px;box-sizing:border-box}
+.pvwrap{display:flex;gap:14px;width:100%;flex:1;min-height:0}.pvside{width:290px;flex:none;border:2px solid #4a3560;background:rgba(0,0,0,.4);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pvname{display:flex;align-items:center;gap:8px;font-size:20px;color:#ffd0e4}.pvren{border:1px solid #6a5080;padding:0 6px;font-size:14px;color:#ffd0e4}
+.pvst{display:flex;align-items:center;gap:10px;margin-top:6px}.pvst>span{min-width:5em;color:#cfc6ff;font-size:14px}
+.pbar2{height:10px;border:2px solid #5a4a7a;background:#120a1c;position:relative}.pbar2 i{position:absolute;inset:0 auto 0 0;background:#b98cff;transition:width .4s}.pbar2.pink i{background:#ff7eb6}.pbar2.grn i{background:#5fd38a}.pbar2.red i{background:#ff5a5a}
+.phearts{letter-spacing:2px;font-size:20px}.phearts i{font-style:normal;color:#4a3560}.phearts i.on{color:#ff5fa2;text-shadow:0 0 6px rgba(255,95,162,.7)}.phearts.sm{font-size:13px}.phearts.up i.on:last-of-type{animation:hpop .6s ease 2}
+@keyframes hpop{50%{transform:scale(1.6)}}.hup{color:#ff5fa2}.hungry{color:#ff8a8a}
+.pvstage{flex:1;position:relative;border:2px solid #4a3560;background:radial-gradient(ellipse at 50% 80%,#3a2650 0%,#140c20 70%);overflow:hidden;touch-action:none;min-height:320px}
+.pvpet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:grab;user-select:none;touch-action:none}.pvpet img{width:300px;image-rendering:pixelated;display:block;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}.pvpet.egg img{width:200px}
+.pvpet.hop img{animation:pvhop .45s cubic-bezier(.3,.7,.4,1)}@keyframes pvhop{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-46px) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}}
+.pvpet.wob img{animation:pvwob .5s ease}@keyframes pvwob{25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.pvpet.eat img{animation:pveat .28s steps(2) infinite}@keyframes pveat{50%{transform:translateY(5px) scale(1.03,.97)}}
+.pvhint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#9a90c8;pointer-events:none}.pvempty{position:absolute;inset:0;display:grid;place-items:center;font-size:80px;opacity:.3}
+.pvheart{position:absolute;font-style:normal;font-size:30px;color:#ff5fa2;text-shadow:0 0 8px #fff;pointer-events:none;animation:pvhr 1.2s ease-out both}@keyframes pvhr{0%{transform:translateY(10px) scale(.4);opacity:0}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{transform:translateY(-90px) scale(1);opacity:0}}
+.pvfd{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1));cursor:grab;touch-action:none;z-index:5}.pvfd img{width:84px;image-rendering:pixelated;display:block;pointer-events:none}.pvfd.held{cursor:grabbing;filter:drop-shadow(0 8px 4px rgba(0,0,0,.5))}
+.pvcrumb{position:absolute;width:6px;height:6px;background:#c08040;pointer-events:none;animation:pvcr .6s ease-in both}@keyframes pvcr{to{transform:translate(var(--dx),40px);opacity:0}}
+.pvbag{display:flex;flex-direction:column;gap:8px;min-height:40px}.pvbw{display:flex;flex-wrap:wrap;gap:4px}.pvbw .wc{width:34px;height:34px}
+.pvfoods{display:flex;flex-direction:column;gap:6px}.pvfood{display:flex;align-items:center;gap:8px;border:2px solid #5a4a7a;padding:4px 8px;color:#fff;text-align:left}.pvfood img{width:40px;image-rendering:pixelated}.pvfood span{flex:1}.pvfood:disabled{opacity:.4}
+.pvgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,120px);grid-auto-rows:150px;gap:10px;overflow:auto;align-content:start;justify-content:center;padding:4px}
+.pvcard{position:relative;border:2px solid #4a3560;background:rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;padding:6px}.pvcard img{width:64px;image-rendering:pixelated}.pvcard.on{border-color:#ffd0e4;box-shadow:0 0 12px rgba(255,158,199,.5)}.pvcard.eq{border-color:#5fd38a}
+.pvcard .peq{position:absolute;top:2px;left:2px;font-size:10px;background:#5fd38a;color:#000;padding:0 4px}.pvselimg{width:140px;image-rendering:pixelated;align-self:center}.pvbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.pvconf{position:absolute;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:20}.pvcbox{background:#1a1028;border:3px solid #ffd0e4;padding:18px 24px;text-align:center;max-width:420px}.pvcbox img{width:110px;image-rendering:pixelated}.pvcbox .inp{width:100%;margin-top:8px}
+.shop{display:flex;flex-direction:column;gap:10px;width:100%;max-width:760px;overflow:auto;flex:1}.shopit{display:flex;align-items:center;gap:14px;border:2px solid #4a3560;background:rgba(0,0,0,.4);padding:10px 14px}.shopit img{width:64px;image-rendering:pixelated;flex:none}.shopit .sinfo{flex:1}.shopit .sinfo b{font-size:17px;color:#ffe9a0}.sbuy{display:flex;gap:6px}.sbuy .btn{min-width:84px;line-height:1.2}
+.petres{display:flex;align-items:center;gap:12px;margin:10px auto;padding:8px 12px;border:2px solid #ff9ec7;background:rgba(255,158,199,.07);max-width:560px;text-align:left}.petres img{width:56px;image-rendering:pixelated;flex:none}.petres .pbar2{width:220px;margin:4px 0}
+#hpet{position:fixed;left:0;top:0;z-index:30;cursor:grab;touch-action:none;user-select:none;display:none}#hpet img{width:80px;image-rendering:pixelated;display:block;pointer-events:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}#hpet.egg img{width:52px}
+#hpet.walk img{animation:hpwalk .36s steps(2) infinite}@keyframes hpwalk{50%{translate:0 -4px}}
+#hpet.hop2 img{animation:hphop .6s ease}@keyframes hphop{0%,50%,100%{translate:0 0}25%{translate:0 -22px}75%{translate:0 -14px}}
+#hpet.held{cursor:grabbing}#hpet.held img{scale:1.1 .92}#hpet.bump img{animation:hpbump .25s ease}@keyframes hpbump{50%{scale:.8 1.15}}
+.hatch{position:fixed;inset:0;z-index:1500;background:rgba(8,4,16,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hfin .4s ease both}.hatch.out{animation:hfout .4s ease both}@keyframes hfin{from{opacity:0}}@keyframes hfout{to{opacity:0}}
+.hatch .hray{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,230,160,.12) 0 6deg,transparent 6deg 18deg);opacity:0;transition:opacity .4s}.hatch.burst .hray{opacity:1;animation:hray 8s linear infinite}@keyframes hray{to{transform:rotate(360deg)}}
+.hatch .hegg img{width:220px;image-rendering:pixelated;display:block}.hatch .hegg.w img{animation:hwob .45s ease}@keyframes hwob{20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
+.hatch.burst .hegg{animation:hpop2 .5s ease both}@keyframes hpop2{0%{transform:scale(1)}40%{transform:scale(1.3);filter:brightness(3)}100%{transform:scale(0);opacity:0}}
+.hatch .hpet{position:absolute;opacity:0;transform:scale(.3)}.hatch .hpet img{width:260px;image-rendering:pixelated}.hatch.born .hpet{position:relative;opacity:1;animation:hborn .7s cubic-bezier(.3,1.6,.5,1) both}.hatch.born .hegg{display:none}@keyframes hborn{0%{transform:scale(.3) translateY(40px)}100%{transform:scale(1)}}
+.hatch .hsp{position:absolute;left:50%;top:50%;width:10px;height:10px;background:#ffe9a0;box-shadow:0 0 8px #fff;animation:hsp .9s ease-out both}@keyframes hsp{from{transform:rotate(var(--a)) translateX(0)}to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+.hatch .htxt{position:relative;text-align:center;min-height:130px;margin-top:10px}.hatch .htxt h2{color:#ffe9a0;letter-spacing:.1em}.hatch .htxt .inp{font-size:20px;text-align:center;width:260px}
+body.calm .hatch.burst .hegg{animation:none;opacity:0}body.calm .hatch.burst .hray{animation:none}
+.pbub{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);white-space:nowrap;background:#fff;color:#1a1028;border:3px solid #1a1028;padding:3px 10px;font-size:15px;font-weight:bold;pointer-events:none;z-index:6;animation:pbub 1.5s ease both}
+.pbub::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#1a1028}.pbub.red{background:#ffe0e0;color:#a00}.pbub.pink{background:#ffe6f2;color:#c2185b}
+@keyframes pbub{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}12%{opacity:1;transform:translate(-50%,-6px) scale(1.08)}20%{transform:translate(-50%,-6px) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+#pvPet .pbub{font-size:24px;padding:6px 16px;bottom:92%}
+.rx-hop2{animation:rxhop2 .6s ease!important}@keyframes rxhop2{0%,50%,100%{translate:0 0}25%{translate:0 -22%}75%{translate:0 -12%}}
+.rx-jump{animation:rxjump .55s cubic-bezier(.3,.7,.4,1)!important}@keyframes rxjump{0%,100%{translate:0 0;scale:1}15%{scale:1.1 .85}50%{translate:0 -45%;scale:.92 1.1}85%{scale:1.08 .92}}
+.rx-grr{animation:rxgrr .9s steps(12)!important;filter:drop-shadow(0 0 8px rgba(255,40,40,.8)) brightness(.9) sepia(.4) hue-rotate(-30deg)!important}@keyframes rxgrr{0%,100%{translate:0 0}25%{translate:-2px 0}50%{translate:2px 1px}75%{translate:-1px -1px}}
+.rx-tilt{animation:rxtilt 1.1s ease!important}@keyframes rxtilt{0%,100%{rotate:0deg}30%,70%{rotate:-14deg}}
+.rx-spin{animation:rxspin .6s ease!important}@keyframes rxspin{0%{rotate:0deg;translate:0 0}50%{translate:0 -18%}100%{rotate:360deg;translate:0 0}}
+.rx-shake{animation:rxshake .6s steps(10)!important}@keyframes rxshake{0%,100%{translate:0 0}20%,60%{translate:-6% 0}40%,80%{translate:6% 0}}
+.rx-stare{animation:rxstare 1.1s ease!important}@keyframes rxstare{0%,100%{scale:1}20%,80%{scale:1.12}}
+.rx-bounce{animation:rxbounce .9s ease!important}@keyframes rxbounce{0%,33%,66%,100%{translate:0 0}16%,50%,83%{translate:0 -16%}}
+.rx-wob{animation:rxwob .5s ease!important}@keyframes rxwob{25%{rotate:-10deg}50%{rotate:8deg}75%{rotate:-4deg}}
+.rx-slump{animation:rxslump 1.1s ease!important}@keyframes rxslump{0%,100%{scale:1;translate:0 0}40%,70%{scale:1.08 .86;translate:0 7%}}
+#bpet{position:absolute;z-index:4;display:none;cursor:pointer}#bpet .bpin{transform-origin:50% 100%}#bpet img{width:clamp(48px,9vh,84px);image-rendering:pixelated;display:block;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4));animation:bpidle .8s steps(2) infinite}#bpet.egg img{width:clamp(34px,6vh,54px);animation:none}
+@keyframes bpidle{50%{translate:0 -3px}}#bpet.sleep img{animation:none;scale:1.06 .9;translate:0 4%;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4)) saturate(.6)}#bpet .pbub{font-size:13px}
+.bpbam{position:absolute;z-index:6;font-style:normal;font-weight:bold;font-size:20px;color:#ffd43b;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;pointer-events:none;transform:translate(-50%,-50%);animation:bpbam .6s ease-out both}@keyframes bpbam{0%{transform:translate(-50%,-50%) scale(.4) rotate(-12deg)}30%{transform:translate(-50%,-70%) scale(1.25) rotate(-6deg)}100%{transform:translate(-50%,-110%) scale(1);opacity:0}}
+.bpknk{animation:bpknk .25s ease}@keyframes bpknk{40%{translate:10px 0;rotate:4deg}}
 .abrun{margin:8px 0 2px;padding:6px 10px;border:2px solid #6a4cff;background:rgba(60,30,140,.35);color:#d9ccff;font-size:13px}.abrun b{color:#fff}.abrun .small{display:block;color:#b9a8ff}
 .abinfo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.abinfo>div{border:2px solid #3a1060;padding:6px 10px;text-align:center}.abinfo b{display:block;font-size:24px;font-weight:400;color:#d9b8ff;text-shadow:0 0 8px #6a1aa8}.abinfo small{font-size:12px;margin-left:2px;color:var(--dim)}
 .abinfo b.abend{font-size:22px;letter-spacing:.2em;color:#d9b8ff;text-shadow:0 0 12px #7a2bd6;animation:abglow 2s ease-in-out infinite}@keyframes abglow{50%{text-shadow:0 0 18px #b04dff,0 0 4px #fff}}.abinfo b.abend small{display:block;font-size:10px;letter-spacing:.35em;margin:0 0 2px;color:#d9b8ff}
@@ -1273,6 +1329,7 @@ button.chip.dis{opacity:.3;text-decoration:line-through}
       <div class="hsec"><div class="hlab">装備中の武器<span class="small" id="hSlotTxt"></span></div><div class="heqs" id="hSlots"></div></div>
       <div class="armbtns"><button class="big" data-arm="equip">装備</button><button class="big" data-arm="enh">強化</button><button class="big" data-arm="syn">合成</button><button class="big decb" data-arm="evo" hidden>デコード</button><button class="big" data-arm="sell">売却</button></div>
       <div class="gxrow"><button class="big gachab" id="gachaBtn">ガチャ</button><button class="big xcb" id="xcBtn">交換</button></div>
+      <div class="gxrow"><button class="big petb" id="petBtn">ペット</button><button class="big shopb" id="shopBtn">ショップ</button></div>
       <div class="statgrid" id="hStats"></div>
       <div class="hsec"><div class="hlab">冒険の記録</div>
         <div class="prog"><span>踏破</span><div class="pbar"><i id="hProg"></i></div><b id="hProgT"></b></div>
@@ -1350,6 +1407,7 @@ button.chip.dis{opacity:.3;text-decoration:line-through}
 </section>
 
 <div id="gacha"><canvas id="gfx"></canvas><div id="gFlash"></div><div class="gtop"><span class="gt">GACHA</span><span id="gGP"></span><button id="gClose">✕ 閉じる</button></div><div id="gMain"></div><div class="gcut" id="gCut"></div></div>
+<div id="petv"><div class="gtop"><span class="gt" id="pvTitle">PET</span><span class="ggp" id="pvGP"></span></div><div id="pvMain"></div></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 <div class="ctx" id="ctx"></div>
@@ -1890,7 +1948,7 @@ let S;
 function freshRec(){return{kills:0,hits:0,dmg:0,keys:0,maxCombo:0,bestKps:0,time:0,clears:0,uniq:[],dex:{}}}
 function dexKey(w){return w.o?'o:'+w.o:w.god?'d:'+w.u:w.g?'g:'+w.g:w.gw?'x:'+(w.u?'u:'+w.u:'c:'+w.c):w.u?'u:'+w.u:w.c?'c:'+w.c:`t${w.t}r${w.r}`}
 function freshProg(){return{easy:{maxF:0,lastF:1},normal:{maxF:0,lastF:1},hard:{maxF:0,lastF:1},nightmare:{maxF:0,lastF:1},abyss:{maxF:0,lastF:1}}}
-function fresh(){return{exp:0,inv:[],eq:[null,null,null,null,null],nid:1,diff:'normal',prog:freshProg(),rec:freshRec(),tut:{stage:'intro'},tseen:{}}}
+function fresh(){return{pets:[],petEq:null,petBag:{gp:0,w:[]},food:{},exp:0,inv:[],eq:[null,null,null,null,null],nid:1,diff:'normal',prog:freshProg(),rec:freshRec(),tut:{stage:'intro'},tseen:{}}}
 function PG(){return S.prog[S.diff]||S.prog.normal}
 const DIFF={easy:{n:'イージー',c:'#3fa9ff',hp:.8,atk:.5,int:1.8,exp:1,desc:'キー入力に慣れていない人向け。1文字打つごとに攻撃でき、言葉を打ち終えるととどめの一撃。短い言葉が中心で、敵の攻撃もゆっくり・弱め。レジェンダリーやユニーク武器はめったに出ません。'},
  normal:{n:'ノーマル',c:'#22c55e',hp:1,atk:1,int:1.2,exp:1,desc:'標準の難易度。言葉は最大10文字まで。'},
@@ -2154,7 +2212,7 @@ const DUMMY={id:'dummy',e:'🎯',n:'練習用ダミー',px:44};
 function startPractice(){if(typeof TUT!=='undefined'&&TUT.on)return;startFloor(1,{diff:'normal',prac:1,q:[{d:DUMMY,boss:false}]})}
 function startFloor(f,opt){if(!document.querySelector('#stage .abvx')){const v=document.createElement('div');v.className='abvx';$('stage').prepend(v)}
   const st=calcStats(),fi=floorInfo(f),band=fi.band%10,pool=fi.pool;
-  const dif=(opt&&opt.diff)||S.diff,mp=it=>it.gl||dif!=='nightmare'?it:Object.assign({},it,{d:nmE(it.d)});
+  const dif=(opt&&opt.diff)||S.diff;if(dif!=='abyss'&&!(opt&&(opt.prac||opt.q)))petSortie(f,dif);const mp=it=>it.gl||dif!=='nightmare'?it:Object.assign({},it,{d:nmE(it.d)});
   let q=fi.mobs.map(d=>({d,boss:false}));for(let i=q.length-1;i>0;i--){const j=rand(i+1);[q[i],q[j]]=[q[j],q[i]]}q.push({d:fi.boss,boss:true});
   if(dif==='abyss'&&!(opt&&opt.q))q=[abyssEnemy(f)];if(opt&&opt.q)q=opt.q;q=q.map(mp);kbGlitch(false);
   B={opt,prac:!!(opt&&opt.prac),f0:f,abyss:dif==='abyss',axp:0,best0:(S.prog.abyss||{}).maxF||0,diff:(opt&&opt.diff)||S.diff,test:!!(opt&&opt.q),rank0:rankInfo().r,gxp:0,floor:f,q,qi:0,st,hp:st.hp,maxHp:st.hp,shield:0,combo:0,maxCombo:0,keys:0,miss:0,tt:0,chain:0,chainDmg:0,chainT:0,at:[],buffs:[],drops:[],active:false,enemy:null,lt:0,lastWord:null,
@@ -2182,7 +2240,7 @@ function spawn(){
   $('ename').innerHTML=(it.boss?`<span class="bs">${gl?'B縺SS':'BOSS'}</span>`:'')+it.d.n;
   $('floorLbl').innerHTML=B.abyss?`<span class="dtag" style="--dc:${DIFF.abyss.c}">アビス</span>${B.floor>=ABEND?'深淵の果て':`第${B.floor}層`}${B.floor>=ABEND?'':B.floor%50===0?'　◉':B.floor%5===0?'　BOSS':''}`:`<span class="dtag" style="--dc:${DIFF[B.diff].c}">${DIFF[B.diff].n}</span>${B.floor}層　${gl||nmB?'繧\uFFFD/\uFFFDｼ':`${B.qi+1}/${B.q.length}`}`;
   if(B.prac){B.enemy.hp=B.enemy.max=999999;B.enemy.atk=0;B.enemy.int=1e12;B.enemy.timer=0;$('floorLbl').innerHTML='<span class="dtag" style="--dc:#5fd38a">練習</span>ホームポジション練習';$('ename').textContent=DUMMY.n}
-  B.active=!B.paused;nextWord();abEnd(!!it.fin);if(B.abyss&&!it.boss&&!gl&&!nmB)playBgm(bgmFor(false));if(nmB&&!gl){playBgm(null);se('glitch')}else if(gl){playBgm(null);se('glitch');blog('\uFFFD\uFFFD 繧ｨ繝ｩ繝ｼ縺檎匱逕溘＠縺ｾ縺励◆ \uFFFD\uFFFD','gl')}else if(it.boss)playBgm(bgmFor(true));requestAnimationFrame(()=>{measureEnemy();fxLayout()});
+  B.active=!B.paused;nextWord();abEnd(!!it.fin);setTimeout(bpetSync,60);if(B.abyss&&!it.boss&&!gl&&!nmB)playBgm(bgmFor(false));if(nmB&&!gl){playBgm(null);se('glitch')}else if(gl){playBgm(null);se('glitch');blog('\uFFFD\uFFFD 繧ｨ繝ｩ繝ｼ縺檎匱逕溘＠縺ｾ縺励◆ \uFFFD\uFFFD','gl')}else if(it.boss)playBgm(bgmFor(true));requestAnimationFrame(()=>{measureEnemy();fxLayout()});
 }
 function wordBand(){
   const f=B.diff==='nightmare'||B.diff==='abyss'?Math.max(50,B.floor):B.floor,boss=B.enemy&&B.enemy.boss,rr=Math.random(),dif=B.diff;let lo,hi;
@@ -2331,6 +2389,7 @@ function hitEnemy(h){
   if(en.gl&&!window.DEVOP){const d=h.skill?(h.crit?1:0):(h.crit?2:1);if(!d){pop('MISS','',Math.max(8,Math.min(92,ER.x+(Math.random()-.5)*30)),Math.max(fxTop,ER.y),18);return}h=Object.assign({},h,{d})}
   en.hp-=h.d;if(B.prac)en.hp=en.max;S.rec.hits++;S.rec.dmg+=h.d;if(!h.chip||h.crit)se(h.crit?'crit':'hit');
   const px=Math.max(8,Math.min(92,ER.x+(Math.random()-.5)*Math.max(ER.w*1.5,34))),py=Math.max(fxTop,Math.min(90,ER.y+(Math.random()-.5)*Math.max(ER.h*1.3,24)));
+  if(!h.chip&&!h.skill)bpetAtk();
   pop(fmt(h.d)+(h.crit?'!':''),(h.crit?'crit':'')+(h.skill?' sdmg':''),px,py,h.chip?(h.crit?24:14+Math.random()*4):h.crit?34+Math.random()*12:20+Math.random()*10);
   B.chain++;B.chainDmg+=h.d;B.chainT=performance.now();chainDirty=true;
   const now=performance.now();
@@ -2394,11 +2453,13 @@ function enemyHit(){if(B&&B.prac)return;
   if(B.shield>0){const a=Math.min(B.shield,d);B.shield-=a;d-=a}
   B.hp-=d;const eg=$('eg');eg.className='';void eg.offsetWidth;eg.className='atk';
   const c=$('console');c.classList.remove('hurt');void c.offsetWidth;c.classList.add('hurt');
+  if(Math.random()<.5){const T=petBT();if(T)bpetSay(T.hurt[rand(T.hurt.length)],'shake')}
   if(d>0){se('hurt');pop('-'+fmt(d),'pd',50,82);blog(`${fmt(d)}ダメージを受けた！`,'hurt')}else{se('block');blog('シールドで攻撃を防いだ！','heal')}
   if(B.hp<=0){B.hp=0;defeat();return}
   trig('hit');
 }
 function enemyDie(){
+  setTimeout(()=>{const T=petBT();if(T)bpetSay(T.win[rand(T.win.length)],['hop2','spin','bounce'][rand(3)],T.v)},350);
   const en=B.enemy;en.dead=true;B.active=false;W=null;renderWord();S.rec.kills++;trigKill();
   const eg=$('eg');eg.className='';void eg.offsetWidth;eg.className='die';
   blog(`${en.d.n}を倒した！`,'dmg');se('kill');
@@ -2431,7 +2492,9 @@ function abyssEnd(kind){if(!B||B.ended)return;const b=B;b.ended=1;b.over=1;let a
   const fl=n=>n>=ABEND?'深淵の果て':n>0?`第${n}層`:'記録なし',cl=kind==='clear'?ABEND:b.floor-1;h+=`<p class="rline">踏破 <b class="rxp">${fl(cl)}</b>${nr?'<span class="abnew">NEW RECORD</span>':''}<span class="small">（最高記録 ${fl(best)}）</span><br>経験値 <b class="rxp">+${fmt(b.axp+b.gxp)}</b>${agp?`<br>ガチャポイント <b class="rgp">◆+${fmt(agp)}</b>`:''}${b._as&&b._as.gp?`<br>自動売却 ${b._as.sold.length}本 <b class="rgp">◆+${fmt(b._as.gp)}</b>`:''}</p>`;
   const L=b.drops.slice().sort((x,y)=>y.r-x.r||(y.god?1:0)-(x.god?1:0));
   h+=L.length?`<div class="mlab rlab">持ち帰った武器（${L.length}本）<span class="small">カーソルで詳細</span></div><div class="agrid">${L.map(w=>`<div class="agw${w._sold?' sold':''}" ${w._sold?`title="売却 ◆${w._sold}"`:`data-wid="${w.id}"`} style="--rc:${RAR[w.r].c}">${wIcon(w)}</div>`).join('')}</div>`:'<p class="small rline">持ち帰った武器はありません</p>';
+  let PR={html:''};if(!b.test){const n0=Math.max(0,cl-((b.f0||1)-1));if(n0>0){petInit();const pp=petEq();if(pp&&pp.sp!=='egg')pp.hun=Math.max(0,(pp.hun||0)-petAbyssCost(n0));PR=petResult(Math.max(1,cl),'abyss',Math.min(5,1+Math.floor(n0/25)));save()}}h+=PR.html;
   h+=statsHTML(true);
+  if(PR.hatch)setTimeout(()=>hatchFx(PR.hatch),900);
   modal(h,[{t:'拠点へ',key:'f',fn:()=>show('home')},kind==='suspend'?{t:'続きから潜る',key:' ',pri:true,fn:()=>startFloor(b.floor,{diff:'abyss',resume:1})}:{t:'もう一度潜る',key:' ',pri:true,fn:()=>startFloor(1,{diff:'abyss'})}])}
 function nextEnemy(){const ref=B,wasGl=B.enemy&&B.enemy.gl;setTimeout(()=>{if(B!==ref||B.over)return;if(B.abyss){const pr=S.prog.abyss;if(B.floor>pr.maxF)pr.maxF=B.floor;B.floor++;B.q.push(abyssEnemy(B.floor));abPersist(B.floor);save()}B.qi++;if(B.qi>=B.q.length)floorClear();
   else if(B.q[B.qi].boss){if(!B.abyss&&!B.glDone&&!B.test&&!B.q[B.qi].gl){const g=glPick(true,B.diff);if(g){B.glDone=1;B.q.splice(B.qi,0,{d:g,boss:true,gl:true})}}bossAlert()}
@@ -2465,7 +2528,7 @@ function wordNoise(on){clearInterval(WNZ);WNZ=0;if(!on)return;const J='繝繧縺
     const n=ns[Math.floor(Math.random()*ns.length)],orig=n.data,ch=[...orig],i=Math.floor(Math.random()*ch.length);ch[i]=J[Math.floor(Math.random()*J.length)];
     const nz=ch.join(''),pe=n.parentElement;n.data=nz;if(pe!==$('wdisp'))pe.classList.add('wnz');
     setTimeout(()=>{if(n.data===nz)n.data=orig;pe.classList.remove('wnz')},90+Math.random()*70)},380)}
-function bossAlert(){
+function bossAlert(){setTimeout(()=>{const T=petBT();if(T)bpetSay(T.boss,'grr',T.g)},400);
   const it=B.q[B.qi],d=it.d,a=$('alert'),gl=!!it.gl||B.diff==='nightmare'||!!d.nm;B.alerting=true;$('aname').innerHTML=`<img src="${eSprite(d)}" alt="">${d.n}`;$('eg').innerHTML='';$('ename').innerHTML='';
   a.querySelector('.atxt').textContent=gl?'W\uFFFDRN1NG':'WARNING';a.querySelector('.asub').textContent=gl?'繝輔Ο繧｢繝懊せ謗･霑\uFFFD':'フロアボス接近';a.classList.toggle('gl',gl);
   $('floorLbl').textContent=B.abyss?`アビス 第${B.floor}層`:`${B.floor}層　${gl?'繧\uFFFD/\uFFFDｼ':`${B.qi+1}/${B.q.length}`}`;if(it.lord){a.querySelector('.atxt').textContent=it.fin?'THE END OF ABYSS':'ABYSS LORD';a.querySelector('.asub').textContent=it.fin?'深淵の果て ── 支配者が真の姿を現した':'深淵の支配者が顕現した';a.classList.add('gl')}
@@ -2492,10 +2555,11 @@ function floorClear(){
   h+=`<p class="rline">経験値 <b class="rxp">+${fmt(xp)}</b>${first?'<span class="small">（初回ボーナス×2）</span>':''}${B.gxp?`<br>経験値 <b class="rxp">+${fmt(B.gxp)}</b><span class="glt">（繧ｨ繝ｩ繝ｼ）</span>`:''}${gp?`<br>ガチャポイント <b class="rgp">◆+${fmt(gp)}</b>`:''}${AS.gp?`<br>自動売却 ${AS.sold.length}本 <b class="rgp">◆+${fmt(AS.gp)}</b>`:''}</p>`;
   const nd=B.drops.filter(w=>w!==nmb);if(nmb){h+=`<div class="nmbon" style="--rc:${RAR[nmb.r].c}"><div class="nmt">★ ノーミスボーナス ★</div>${dropHTML(nmb)}</div>`;setTimeout(()=>se('drop',Math.max(3,nmb.r)),350)}
   h+=nd.length?`<div class="mlab rlab">ドロップした武器（${nd.length}本）</div><div class="drops rdrops">${nd.slice().sort((a,b)=>b.r-a.r).map(dropHTML).join('')}</div>`:'<p class="small rline">武器のドロップはありませんでした</p>';
+  const PR=B.test?{html:''}:petResult(f,B.diff,1);h+=PR.html;
   h+=statsHTML(true);
   const ro=B.opt,b=[{t:'拠点へ',key:'f',fn:()=>show('home')},{t:'もう一度',key:' ',fn:()=>startFloor(f,ro)}];if(f<100&&!B.test)b.push({t:'次の層へ',key:'j',pri:true,fn:()=>startFloor(f+1)});
   if(tutStage()==='waitclear'){tutSet('post');b.length=0;b.push({t:'拠点へ もどる',key:'f',pri:true,fn:()=>{show('home');setTimeout(()=>tutRun('post'),350)}})}
-  modal(h,b);
+  modal(h,b);save();if(PR.hatch)setTimeout(()=>hatchFx(PR.hatch),900);
 }
 function defeat(){if(B&&B.abyss)return abyssEnd('dead');if(!B||B.over)return;B.over=1;
   const ro=B.opt;kbGlitch(false);wordNoise(false);$('stage').classList.remove('gl');B.active=false;W=null;renderWord();playBgm(null);se('lose');commitRec();save();
@@ -2730,10 +2794,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='3.0.0-beta';
+const VERSION='3.0.4-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abSeen==='function'&&abSeen()):false}
 const CHANGELOG=[
- ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
+ ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -2776,6 +2840,201 @@ $('mbox').addEventListener('click',async e=>{const b=e.target.closest('[data-srl
     catch(err){m.textContent=err.message||'受け取れませんでした';b.disabled=false}}});
 $('mbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='srlIn'){const b=$('mbox').querySelector('[data-srl=go]');if(b)b.click()}});
 $('srlBtn').onclick=()=>{srlRepair();showSerial()};$('srlBtn').hidden=!srlOn();
+/* ===== ペット ===== */
+const PETSP={mooden:{n:'ムーデン',img:'data:image/png;base64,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',w:43,h:40},deathchi:{n:'デスチワワ',img:'data:image/png;base64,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',w:50,h:55}};
+const EGG_N=30,PET_MAX=20,AFFN=[15,30,50,80,120];
+const FOODS={k:{n:'カリカリ',v:20,gp:100,d:'空腹度を 20 回復'},b:{n:'ほねガム',v:50,gp:225,d:'空腹度を 50 回復'},s:{n:'極上ステーキ',v:100,gp:400,d:'空腹度を 100 回復（満腹）'}};
+const EGG_GP=1000;
+let EGGIMG={},FOODIMG={};
+function petInit(){S.pets=S.pets||[];S.petBag=S.petBag||{gp:0,w:[]};S.petBag.w=S.petBag.w||[];S.food=S.food||{};if(S.petEq&&!S.pets.some(p=>p.id===S.petEq))S.petEq=null}
+function petEq(){return S&&S.pets?S.pets.find(p=>p.id===S.petEq)||null:null}
+function petSp(p){return p.sp==='egg'?null:PETSP[p.sp]}
+function petLv(p){let a=p.aff||0,l=0;while(l<5&&a>=AFFN[l]){a-=AFFN[l];l++}return{l,cur:a,need:l<5?AFFN[l]:0}}
+function heartsHTML(l,cls){return `<span class="phearts ${cls||''}">${[0,1,2,3,4].map(i=>`<i class="${i<l?'on':''}">♥</i>`).join('')}</span>`}
+function petImg(p,crack){return p.sp==='egg'?eggImg(crack||0):petSp(p).img}
+function eggImg(cr){if(EGGIMG[cr])return EGGIMG[cr];const W=22,H=27,g=[...Array(H)].map(()=>Array(W).fill(0)),cx=10.5,cy=14.5,a=9.2,bb=12.6;
+  const inside=(x,y)=>{const yy=(y-cy)/bb,ww=a*(1+.16*yy);return ((x-cx)/ww)**2+yy*yy<=1};
+  const spots=[[6,9,2.2],[14,6,1.6],[15,17,2.6],[5,19,1.7],[11,23,1.5],[17,11,1.2]];
+  const Q=['.ppp.','p...p','...p.','..p..','.....','..p..'];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!inside(x+.5,y+.5))continue;const l=((x-cx+3)**2+(y-cy+5)**2)**.5/14;let c=l<.45?1:l<.85?2:3;
+    if(spots.some(([sx,sy,r])=>(x-sx)**2+(y-sy)**2<=r*r))c=c===3?5:4;g[y][x]=c}
+  Q.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='p')g[11+j][8+i]=6}));
+  if(cr>=1){[[10,3],[9,4],[10,5],[11,6],[10,7],[12,7],[13,8]].forEach(([x,y])=>g[y][x]=7)}
+  if(cr>=2){[[4,13],[5,14],[6,13],[7,14],[8,15],[9,14],[15,14],[16,15],[17,14],[18,15],[14,15],[13,14]].forEach(([x,y])=>{if(g[y][x])g[y][x]=7})}
+  const o=[...Array(H)].map((_,y)=>[...Array(W)].map((_,x)=>{if(g[y][x])return g[y][x];return [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>g[y+dy]&&g[y+dy][x+dx])?8:0}));
+  return EGGIMG[cr]=pxPaint(W,H,o,{1:'#fffaf0',2:'#f3e6c8',3:'#d9c49a',4:'#b98cff',5:'#8a5bd6',6:'#6b3fc2',7:'#3b2410',8:'#3a2a55'})}
+function foodImg(k){if(FOODIMG[k])return FOODIMG[k];const A={
+  k:['...b.b..b.b...','..bkbkbbkbkb..','.bkbbkbkbbkbk.','oooooooooooooo','orrrrrrrrrrrro','orwrrrrrrrrrro','.orrrrrrrrrro.','..orrrrrrrro..','...oooooooo...'],
+  b:['.oo........oo.','owwo......owwo','owwwoooooowwwo','.owwwwwwwwwwo.','.owwwwwwwwwso.','owwwoooooowwwo','owwo......owso','.oo........oo.'],
+  s:['....oooooo....','..oorrrrrroo..','.orrrrrrrrrrro.','orrrffrrrrrrro','orrffwfrrrrrro','orrrffrrrrrdro','.orrrrrrrrddo.','..oorrrrrroo..','....oooooo....']}[k];
+  const pal={o:'#3a2420',b:'#a0642a',k:'#5e3612',r:k==='k'?'#d94040':'#b8323a',w:k==='k'?'#ff9a9a':'#fff6e8',s:'#d8cbb0',f:'#fff0e0',d:'#7a1f26'};
+  const W=Math.max(...A.map(r=>r.length));return FOODIMG[k]=pxPaint(W,A.length,A.map(r=>[...r.padEnd(W,'.')].map(c=>c==='.'?0:c)),pal)}
+function petCost(f){return 4+Math.round(f*.1)}
+function petDM(d){return {easy:.6,normal:1,hard:1.5,nightmare:2,abyss:2}[d]||1}
+function petSortie(f,d){const p=petEq();if(!p||p.sp==='egg')return;p.hun=Math.max(0,(p.hun==null?100:p.hun)-petCost(f))}
+function petPick(f,d,lv){const pool=floorInfo(Math.min(100,Math.max(1,f))).pool;
+  if(Math.random()<.3+.05*lv){let best=null;for(let i=0;i<1+Math.ceil(lv/2);i++){const w=rollWeapon(Math.min(100,f),pool[rand(pool.length)],false);if(!best||w.r>best.r)best=w}return{w:best}}
+  return{gp:Math.max(1,Math.round((3+Math.min(f,999)*.4)*(GDM[d]||1)*(1+.2*lv)*(.8+Math.random()*.4)))}}
+/* リザルト用：n回拾う / f=到達階層 */
+function petResult(f,d,n){petInit();const p=petEq();if(!p)return{html:''};n=n||1;const dm=petDM(d);
+  if(p.sp==='egg'){p.hx=(p.hx||0)+Math.max(3,Math.round((3+Math.min(f,100)*.12)*dm));
+    if(p.hx>=EGG_N){const ks=Object.keys(PETSP),sp=ks[rand(ks.length)];p.sp=sp;p.name=PETSP[sp].n;p.hun=100;p.aff=0;p.born=Date.now();save();
+      return{html:`<div class="petres egg"><img src="${eggImg(2)}" alt=""><div><b>タマゴの様子が…!?</b></div></div>`,hatch:p}}
+    return{html:`<div class="petres egg"><img src="${eggImg(p.hx>=EGG_N*.66?1:0)}" alt=""><div><b>ミステリーエッグ</b><div class="pbar2"><i style="width:${Math.min(100,p.hx/EGG_N*100)}%"></i></div><span class="small">${p.hx>=EGG_N*.66?'中から音がする…もうすぐ生まれそう！':p.hx>=EGG_N*.33?'ときどき動いている…':'あたたかい…'}</span></div></div>`}}
+  const L0=petLv(p).l;
+  if(!(p.hun>0))return{html:`<div class="petres"><img src="${petImg(p)}" alt=""><div><b>${esc(p.name)}</b><div class="small hungry">おなかがすいて動けない…（ペット画面でごはんをあげよう）</div></div></div>`};
+  const got=[];for(let i=0;i<n;i++){const r=petPick(f,d,L0);got.push(r);if(r.gp)S.petBag.gp+=r.gp;else S.petBag.w.push(r.w)}
+  const gain=Math.max(1,Math.round((1.5+Math.min(f,100)*.08)*dm*(d==='abyss'?Math.min(4,1+(n-1)*.5):1)));const before=p.aff||0;p.aff=Math.min(AFFN.reduce((a,b)=>a+b,0),before+gain);const L=petLv(p);
+  const gtxt=got.map(r=>r.gp?`<b class="rgp">◆${fmt(r.gp)} GP</b>`:`<b style="color:${RAR[r.w.r].c}">${esc(r.w.name)}</b>`).join('、');
+  return{html:`<div class="petres"><img src="${petImg(p)}" alt=""><div><b>${esc(p.name)}</b> が ${gtxt} を拾ってきた！<div class="small">（ペット画面で受け取れます）</div><div>なつき度 ${heartsHTML(L.l,L.l>L0?'up':'')}${L.l>L0?' <b class="hup">UP!</b>':''}<span class="small">　+${p.aff-before}</span>　<span class="small">空腹度 ${p.hun}/100</span></div></div></div>`}}
+function petAbyssCost(n){return Math.min(40,4+Math.round(n*.3))}
+
+/* ===== ペット画面 ===== */
+const PV={mode:'main',sel:null,food:null,stroke:null,raf:0,last:0};
+function pvOpen(m){petInit();PV.mode=m||'main';PV.from=m==='shop'?'home':null;PV.sel=null;$('petv').classList.add('on');HP.hide=1;pvRender();if(!PV.raf)PV.raf=requestAnimationFrame(pvTick)}
+function pvClose(){$('petv').classList.remove('on');pvFoodClear();HP.hide=0;cancelAnimationFrame(PV.raf);PV.raf=0;renderHome();save()}
+function pvHead(t){$('pvTitle').textContent=t;$('pvGP').textContent='◆ '+fmt(S.gp||0)+' GP'}
+function pvRender(){pvFoodClear();if(PV.mode==='list')return pvList();if(PV.mode==='shop')return pvShop();pvMain()}
+function pvMain(){pvHead('PET');const p=petEq(),bag=S.petBag,bw=bag.w.length;
+  let L='';if(p){const egg=p.sp==='egg',lv=petLv(p);
+    L=`<div class="pvname"><b>${esc(p.name)}</b>${egg?'':`<button class="pvren" data-pv="ren" title="名前を変える">✎</button>`}</div><div class="small">${egg?'ミステリーエッグ':PETSP[p.sp].n}</div>
+     ${egg?`<div class="pvst"><span>孵化まで</span><div class="pbar2"><i style="width:${Math.min(100,(p.hx||0)/EGG_N*100)}%"></i></div></div><p class="small">ペットスロットにセットしてダンジョンをクリアすると、だんだん育って孵化します。</p>`:
+     `<div class="pvst"><span>なつき度</span>${heartsHTML(lv.l)}</div>${lv.l<5?`<div class="pbar2 pink"><i style="width:${lv.cur/lv.need*100}%"></i></div>`:'<div class="small">なつき度MAX！</div>'}
+      <div class="pvst"><span>空腹度</span><b class="${p.hun<=0?'hungry':''}">${p.hun}/100</b></div><div class="pbar2 ${p.hun<=20?'red':'grn'}"><i style="width:${p.hun}%"></i></div>
+      <p class="small">出撃するたびに空腹度が減ります。0になると、ペットはアイテムを拾ってこなくなります。</p>`}`}
+  const FD=Object.keys(FOODS).map(k=>`<button class="pvfood" data-food="${k}" ${(S.food[k]||0)>0&&p&&p.sp!=='egg'?'':'disabled'}><img src="${foodImg(k)}" alt=""><span>${FOODS[k].n}</span><b>×${S.food[k]||0}</b></button>`).join('');
+  $('pvMain').innerHTML=`<div class="pvwrap">
+   <div class="pvside">${p?L:'<p>ペットスロットが空いています。</p><p class="small">ショップでミステリーエッグを買って、ペット一覧からセットしましょう。</p>'}</div>
+   <div class="pvstage" id="pvStage">${p?`<div class="pvpet${p.sp==='egg'?' egg':''}" id="pvPet"><img src="${petImg(p,p.sp==='egg'&&(p.hx||0)>=EGG_N*.66?1:0)}" alt="" draggable="false"></div><div class="pvhint small">${p.sp==='egg'?'なでるとゆれる…':'クリックすると反応します／クリックしたまま左右に動かすと、なでられます'}</div>`:'<div class="pvempty">🐾</div>'}</div>
+   <div class="pvside">
+     <div class="mlab">拾い物</div><div class="pvbag">${bag.gp||bw?`${bag.gp?`<div class="rgp">◆ ${fmt(bag.gp)} GP</div>`:''}${bw?`<div class="pvbw">${bag.w.slice(0,40).map(w=>`<span class="wc" style="--rc:${RAR[w.r].c}" title="${esc(w.name)}">${wIcon(w)}</span>`).join('')}${bw>40?`<span class="small">ほか${bw-40}本</span>`:''}</div>`:''}<button class="btn pri" data-pv="take">すべて受け取る</button>`:'<div class="small">ペットが拾ってきたものがここにたまります</div>'}</div>
+     <div class="mlab">ごはん <span class="small">選ぶと画面に出てきます。ペットのところまで運ぼう</span></div><div class="pvfoods">${FD}</div>
+   </div></div>
+   <div class="gbtns"><button class="gbtn" data-pv="close"><b>もどる</b></button><button class="gbtn" data-pv="list"><b>ペット一覧</b><small>${S.pets.length} / ${PET_MAX}</small></button><button class="gbtn" data-pv="shop"><b>ショップ</b></button></div>`}
+function pvList(){pvHead('PETS');const sel=S.pets.find(p=>p.id===PV.sel)||null;
+  $('pvMain').innerHTML=`<div class="pvwrap"><div class="pvgrid">${S.pets.length?S.pets.map(p=>{const lv=p.sp==='egg'?null:petLv(p);return `<button class="pvcard${p.id===PV.sel?' on':''}${p.id===S.petEq?' eq':''}" data-pid="${p.id}"><img src="${petImg(p)}" alt=""><b>${esc(p.name)}</b>${lv?heartsHTML(lv.l,'sm'):'<span class="small">タマゴ</span>'}${p.id===S.petEq?'<span class="peq">セット中</span>':''}</button>`}).join(''):'<p class="small">ペットを持っていません。ショップでミステリーエッグを買いましょう。</p>'}</div>
+   <div class="pvside">${sel?`<div class="pvname"><b>${esc(sel.name)}</b></div><img class="pvselimg" src="${petImg(sel)}" alt=""><div class="small">${sel.sp==='egg'?'ミステリーエッグ':PETSP[sel.sp].n}${sel.sp==='egg'?'':`　空腹度 ${sel.hun}/100`}</div>${sel.sp==='egg'?'':heartsHTML(petLv(sel).l)}
+     <div class="pvbtns">${sel.id===S.petEq?'<button class="btn" data-pv="unset">スロットから外す</button>':'<button class="btn pri" data-pv="set">ペットスロットにセット</button>'}${sel.sp==='egg'?'':'<button class="btn" data-pv="ren">名前を変える</button>'}<button class="btn danger" data-pv="rel">逃がす</button></div>`:'<p class="small">ペットを選んでください</p>'}</div></div>
+   <div class="gbtns"><button class="gbtn" data-pv="main"><b>もどる</b></button></div>`}
+function pvShop(){pvHead('SHOP');
+  const it=(k,img,n,d,gp,own,btns)=>`<div class="shopit"><img src="${img}" alt=""><div class="sinfo"><b>${n}</b><div class="small">${d}</div><div class="small">所持：${own}</div></div><div class="sbuy">${btns.map(([q,l])=>`<button class="btn${(S.gp||0)>=gp*q?' pri':''}" data-buy="${k}" data-q="${q}" ${(S.gp||0)>=gp*q?'':'disabled'}>${l}<br><small>◆${fmt(gp*q)}</small></button>`).join('')}</div></div>`;
+  const ne=S.pets.length>=PET_MAX;
+  $('pvMain').innerHTML=`<div class="shop"><p class="gnote">GPでペットのタマゴやごはんが買えます。</p>
+   ${it('egg',eggImg(0),'ミステリーエッグ','何が生まれるかはお楽しみ。ペットスロットにセットして、ダンジョンをクリアすると孵化します。'+(ne?'<br><span class="lostp">ペットがいっぱいです（最大'+PET_MAX+'匹）</span>':''),EGG_GP,S.pets.filter(p=>p.sp==='egg').length+'個',ne?[]:[[1,'買う']])}
+   ${Object.keys(FOODS).map(k=>it(k,foodImg(k),FOODS[k].n,FOODS[k].d,FOODS[k].gp,(S.food[k]||0)+'個',[[1,'1個'],[10,'10個']])).join('')}</div>
+   <div class="gbtns"><button class="gbtn" data-pv="${PV.from==='home'?'close':'main'}"><b>もどる</b></button></div>`}
+function pvBuy(k,q){if(k==='egg'){if((S.gp||0)<EGG_GP||S.pets.length>=PET_MAX)return;S.gp-=EGG_GP;const p={id:Date.now()+rand(1000),sp:'egg',name:'ミステリーエッグ',hx:0};S.pets.push(p);if(!S.petEq)S.petEq=p.id;toast(S.petEq===p.id?'ミステリーエッグを買いました（ペットスロットにセットしました）':'ミステリーエッグを買いました（ペット一覧からセットできます）')}
+  else{const F=FOODS[k],c=F.gp*q;if((S.gp||0)<c)return;S.gp-=c;S.food[k]=(S.food[k]||0)+q;toast(`${F.n}を${q}個買いました`)}
+  se('drop',2);save();pvRender()}
+function pvTake(){const b=S.petBag;if(!b.gp&&!b.w.length)return;const g=b.gp,n=b.w.length;S.gp=(S.gp||0)+g;b.w.forEach(w=>{S.inv.push(w);S.rec.dex[dexKey(w)]=1;if(w.u&&!w.gw&&!w.god&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u)});S.petBag={gp:0,w:[]};save();se('drop',3);toast(`拾い物を受け取りました${g?`　◆+${fmt(g)} GP`:''}${n?`　武器${n}本`:''}`);pvRender()}
+function pvRename(p){const box=document.createElement('div');box.className='pvconf';box.innerHTML=`<div class="pvcbox"><h2>名前を変える</h2><img src="${petImg(p)}" alt=""><input class="inp" id="pvRn" maxlength="12" value="${esc(p.name)}"><div class="pvbtns"><button class="btn" data-c="n">やめる</button><button class="btn pri" data-c="y">決定</button></div></div>`;$('petv').appendChild(box);
+  const inp=box.querySelector('#pvRn');inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')box.querySelector('[data-c=y]').click();if(e.key==='Escape')box.remove()});setTimeout(()=>{inp.focus();inp.select()},30);
+  box.onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;if(c.dataset.c==='y'){p.name=(inp.value||'').trim().slice(0,12)||PETSP[p.sp].n;save()}box.remove();pvRender()}}
+$('petv').addEventListener('click',e=>{const b=e.target.closest('[data-pv],[data-pid],[data-buy],[data-food]');if(!b||b.disabled)return;
+  if(b.dataset.pid){PV.sel=+b.dataset.pid;se('ui');return pvList()}
+  if(b.dataset.buy)return pvBuy(b.dataset.buy,+b.dataset.q);
+  if(b.dataset.food)return pvFoodSpawn(b.dataset.food);
+  const a=b.dataset.pv;se('ui');
+  if(a==='close')return pvClose();if(a==='main'||a==='list'||a==='shop'){PV.mode=a;PV.sel=null;if(a!=='shop')PV.from=null;return pvRender()}
+  if(a==='take')return pvTake();
+  const p=PV.mode==='list'?S.pets.find(x=>x.id===PV.sel):petEq();if(!p)return;
+  if(a==='ren')return pvRename(p);
+  if(a==='set'){S.petEq=p.id;save();toast(`${p.name}をペットスロットにセットしました`);return pvList()}
+  if(a==='unset'){S.petEq=null;save();return pvList()}
+  if(a==='rel')return pvRelease(p)});
+function pvRelease(p){const box=document.createElement('div');box.className='pvconf';box.innerHTML=`<div class="pvcbox"><h2>${esc(p.name)}を逃がしますか？</h2><img src="${petImg(p)}" alt=""><p>逃がしたペットは戻ってきません。</p><div class="pvbtns"><button class="btn" data-c="n">やめる</button><button class="btn danger" data-c="y">逃がす</button></div></div>`;$('petv').appendChild(box);
+  box.onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;box.remove();if(c.dataset.c==='y'){S.pets=S.pets.filter(x=>x.id!==p.id);if(S.petEq===p.id)S.petEq=null;PV.sel=null;save();toast(`${p.name}は元気に去っていった…`);pvList()}}}
+document.addEventListener('keydown',e=>{if(!$('petv').classList.contains('on')||e.target.tagName==='INPUT')return;if(e.key==='Escape'){e.preventDefault();if($('petv').querySelector('.pvconf'))return $('petv').querySelector('.pvconf').remove();if(PV.mode==='main'||PV.from==='home')pvClose();else{PV.mode='main';pvRender()}}},true);
+/* なでる・ジャンプ・ハート */
+const PETBT={deathchi:{win:['ワンワン！','ワン！','ワンワンワン！！'],boss:'ガルルル…',hurt:['キャン！','ウゥ…'],v:()=>{barkSE(0,0);barkSE(0,.16)},g:()=>grrSE()},
+  mooden:{win:['ブォー！','ムーン！','フンスッ！'],boss:'ブモォォ…',hurt:['ブフッ','ムゥ…'],v:()=>mooSE(),g:()=>mooSE(1)}};
+const PETRX={mooden:[
+  {t:'ブォー！',a:'hop2',moo:1},{t:'ムーン♪',a:'tilt',moo:1,heart:1},{t:'ブモォォ…',a:'grr',mooG:1},{t:'フンスッ！',a:'stare',puff:1},{t:'（ゴロン）',a:'spin'},{t:'ぷしゅ〜',a:'slump',puff:1},{t:'ムッ！',a:'jump',moo:1},{t:'モグモグ…',a:'shake'}],
+ deathchi:[
+  {t:'ワンワン！',a:'hop2',snd:[0,.16]},{t:'キャンッ！',a:'jump',snd:[0],hi:1},{t:'ガルルル…',a:'grr',grr:1},{t:'クゥ〜ン♥',a:'tilt',whine:1,heart:1},{t:'ワン！',a:'spin',snd:[0]},{t:'ブルブルッ',a:'shake'},{t:'……（じっ）',a:'stare'},{t:'ワンワンワン！！',a:'bounce',snd:[0,.14,.28]}]};
+function barkSE(hi,dl){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime+(dl||0),f=hi?1150:820;tone('square',f,t,.11,.07,AU.se,f*.55);tone('sawtooth',f*.5,t,.09,.05,AU.se,f*.3);const n=C.createBufferSource(),bf=C.createBuffer(1,C.sampleRate*.08,C.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=bf;const bp=C.createBiquadFilter(),g=C.createGain();bp.type='bandpass';bp.frequency.value=1400;g.gain.value=.12;n.connect(bp).connect(g).connect(AU.se);n.start(t)}
+function mooSE(low){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,f=low?70:120;tone('sawtooth',f,t,.45,.09,AU.se,f*.7);tone('triangle',f*2,t,.4,.05,AU.se,f*1.3);if(low){tone('sawtooth',f*.98,t+.05,.7,.06,AU.se,f*.6)}}
+function puffSE(){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,n=C.createBufferSource(),bf=C.createBuffer(1,C.sampleRate*.35,C.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);n.buffer=bf;const bp=C.createBiquadFilter(),g=C.createGain();bp.type='lowpass';bp.frequency.value=900;g.gain.value=.18;n.connect(bp).connect(g).connect(AU.se);n.start(t)}
+function grrSE(){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,o=C.createOscillator(),l=C.createOscillator(),lg=C.createGain(),g=C.createGain();o.type='sawtooth';o.frequency.value=95;l.frequency.value=28;lg.gain.value=30;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.1);g.gain.linearRampToValueAtTime(0,t+.9);o.connect(g).connect(AU.se);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)}
+function whineSE(){if(!AU.ctx||!AU.opt.se)return;const t=AU.ctx.currentTime;tone('triangle',900,t,.5,.06,AU.se,1300)}
+function petBubble(host,txt,cls){const old=host.querySelector('.pbub');if(old)old.remove();const b=document.createElement('div');b.className='pbub '+(cls||'');b.textContent=txt;host.appendChild(b);setTimeout(()=>b.remove(),1500)}
+function petReact(host,anim,p){if(!p)return;const tgt=anim||host;let r;
+  if(p.sp==='egg'){r={t:['コトコト…','……？','ピキッ…'][rand(3)],a:'wob'};se('ui')}
+  else if(!(p.hun>0)){r={t:'おなかすいた…',a:'slump'};whineSE()}
+  else{const L=PETRX[p.sp]||[{t:'！',a:'hop2'}];do{r=L[rand(L.length)]}while(L.length>1&&r===host._lastRx);host._lastRx=r;
+    if(r.snd)r.snd.forEach(d=>barkSE(r.hi,d));if(r.grr)grrSE();if(r.whine)whineSE();if(r.moo)mooSE();if(r.mooG)mooSE(1);if(r.puff)puffSE();if(!r.snd&&!r.grr&&!r.whine&&!r.moo&&!r.mooG&&!r.puff)se('ui')}
+  tgt.classList.remove('rx-hop2','rx-jump','rx-grr','rx-tilt','rx-spin','rx-shake','rx-stare','rx-bounce','rx-wob','rx-slump');void tgt.offsetWidth;tgt.classList.add('rx-'+r.a);clearTimeout(tgt._rxT);tgt._rxT=setTimeout(()=>tgt.classList.remove('rx-'+r.a),1200);
+  petBubble(host,r.t,r.grr||r.mooG?'red':r.heart?'pink':'');if(r.heart&&host.id==='pvPet')pvHeart()}
+/* ===== バトル中のペット ===== */
+const BP={el:null,busy:0,zz:0};
+function bpetEl(){if(BP.el&&BP.el.isConnected)return BP.el;const el=BP.el=document.createElement('div');el.id='bpet';el.innerHTML='<div class="bpin"><img alt="" draggable="false"></div>';$('stage').appendChild(el);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();const p=petEq();if(p)petReact(el,el.querySelector('img'),p)});return el}
+function bpetSync(){const el=bpetEl(),p=petEq();if(!p||!B){el.style.display='none';return}el.style.display='block';
+  const src=petImg(p,p.sp==='egg'&&(p.hx||0)>=EGG_N*.66?1:0),img=el.querySelector('img');if(img.getAttribute('src')!==src)img.src=src;el.classList.toggle('egg',p.sp==='egg');el.classList.toggle('sleep',p.sp!=='egg'&&!(p.hun>0));bpetPlace()}
+function bpetPlace(){const el=BP.el;if(!el||el.style.display==='none')return;const st=$('stage').getBoundingClientRect(),eg=$('eg').getBoundingClientRect();if(!eg.width)return;
+  const w=el.offsetWidth,h=el.offsetHeight;let x=eg.left-st.left-w-Math.max(30,eg.width*.25),y=eg.bottom-st.top-h;x=Math.max(8,x);y=Math.max(40,Math.min(st.height-h-4,y));el.style.left=x+'px';el.style.top=y+'px'}
+function petBT(){const p=petEq();return p&&p.sp!=='egg'?PETBT[p.sp]||PETBT.deathchi:null}
+function bpetSay(t,a,snd){const el=BP.el,p=petEq();if(!el||!p||el.style.display==='none'||p.sp==='egg'||!(p.hun>0))return;const img=el.querySelector('img');petBubble(el,t,a==='grr'?'red':'');img.classList.remove('rx-'+a);void img.offsetWidth;img.classList.add('rx-'+a);clearTimeout(img._rxT);img._rxT=setTimeout(()=>img.classList.remove('rx-'+a),1100);if(snd)snd()}
+function bpetAtk(){const el=BP.el,p=petEq();if(!el||!p||!B||el.style.display==='none'||BP.busy)return;
+  if(p.sp==='egg'){const i=el.querySelector('img');i.classList.remove('rx-wob');void i.offsetWidth;i.classList.add('rx-wob');return}
+  if(!(p.hun>0)){if(++BP.zz%4===1)petBubble(el,'Zzz…','');return}
+  const eg=$('eg').getBoundingClientRect(),pr=el.getBoundingClientRect();if(!eg.width)return;BP.busy=1;
+  const dx=eg.left+eg.width*.28-(pr.left+pr.width*.7),dy=Math.max(-60,Math.min(60,(eg.top+eg.height*.62)-(pr.top+pr.height*.55))),pin=el.querySelector('.bpin'),hi=-Math.min(110,40+Math.abs(dx)*.25);
+  const a=pin.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:'translate(0,6px) scale(1.12,.86)',offset:.1},{transform:`translate(${dx*.5}px,${hi}px) rotate(18deg) scale(.95,1.08)`,offset:.35},{transform:`translate(${dx}px,${dy}px) rotate(8deg) scale(.82,1.12)`,offset:.52},{transform:`translate(${dx*.7}px,${hi*.5}px) rotate(-14deg)`,offset:.72},{transform:'translate(0,0) scale(1.1,.9)',offset:.9},{transform:'translate(0,0) rotate(0) scale(1)'}],{duration:640,easing:'cubic-bezier(.3,.6,.4,1)'});
+  setTimeout(()=>{if(!B)return;const st=$('stage').getBoundingClientRect(),b=document.createElement('i');b.className='bpbam';b.textContent=['BAM!','ドンッ','ガブッ','POW!'][rand(4)];b.style.left=(eg.left-st.left+eg.width*.28)+'px';b.style.top=(eg.top-st.top+eg.height*.5)+'px';$('stage').appendChild(b);setTimeout(()=>b.remove(),600);const e2=$('enemy');if(e2){e2.classList.remove('bpknk');void e2.offsetWidth;e2.classList.add('bpknk')}},330);
+  a.onfinish=a.oncancel=()=>{BP.busy=0}}
+addEventListener('resize',()=>{if(screen==='battle')bpetPlace()});
+function pvHop(){const el=$('pvPet');if(!el)return;el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}
+function pvHeart(){const st=$('pvStage'),pe=$('pvPet');if(!st||!pe)return;const r=pe.getBoundingClientRect(),s=st.getBoundingClientRect(),h=document.createElement('i');h.className='pvheart';h.textContent='♥';h.style.left=(r.left-s.left+r.width/2-14+(Math.random()*60-30))+'px';h.style.top=(r.top-s.top-10)+'px';st.appendChild(h);setTimeout(()=>h.remove(),1200)}
+$('petv').addEventListener('pointerdown',e=>{const pe=e.target.closest('#pvPet');if(!pe)return;e.preventDefault();PV.stroke={x:e.clientX,acc:0,tot:0,t:performance.now()};pe.setPointerCapture(e.pointerId)});
+$('petv').addEventListener('pointermove',e=>{const s=PV.stroke;if(!s)return;const dx=e.clientX-s.x;s.x=e.clientX;s.acc+=Math.abs(dx);s.tot+=Math.abs(dx);if(s.acc>=90){s.acc=0;const p=petEq();if(p&&p.sp==='egg'){const el=$('pvPet');el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob');se('ui')}else{pvHop();pvHeart();se('drop',1)}}});
+['pointerup','pointercancel'].forEach(ev=>$('petv').addEventListener(ev,e=>{const s=PV.stroke;PV.stroke=null;if(ev==='pointerup'&&s&&s.tot<8&&performance.now()-s.t<400&&$('pvPet'))petReact($('pvPet'),$('pvPet').querySelector('img'),petEq())}));
+/* ごはん */
+function pvFoodClear(){if(PV.food&&PV.food.el)PV.food.el.remove();PV.food=null;const pe=$('pvPet');if(pe)pe.classList.remove('eat')}
+function pvFoodSpawn(k){const p=petEq();if(!p||p.sp==='egg'||!(S.food[k]>0))return;if(PV.food){toast('ごはんはひとつずつあげよう');return}const st=$('pvStage');if(!st)return;
+  const el=document.createElement('div');el.className='pvfd';el.innerHTML=`<img src="${foodImg(k)}" alt="" draggable="false">`;st.appendChild(el);const s=st.getBoundingClientRect();
+  PV.food={k,el,x:s.width*.12+Math.random()*s.width*.12,y:s.height*.7,left:1,drag:null};pvFoodPos();se('ui');
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);PV.food.drag={dx:e.clientX-PV.food.x,dy:e.clientY-PV.food.y};el.classList.add('held')});
+  el.addEventListener('pointermove',e=>{const f=PV.food;if(!f||!f.drag)return;const s=st.getBoundingClientRect();f.x=Math.max(20,Math.min(s.width-20,e.clientX-f.drag.dx));f.y=Math.max(20,Math.min(s.height-20,e.clientY-f.drag.dy));pvFoodPos()});
+  ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(PV.food){PV.food.drag=null;el.classList.remove('held')}}))}
+function pvFoodPos(){const f=PV.food;if(!f)return;f.el.style.left=f.x+'px';f.el.style.top=f.y+'px';f.el.style.setProperty('--s',Math.max(.15,f.left))}
+function pvTick(t){PV.raf=requestAnimationFrame(pvTick);const dt=Math.min(.1,(t-(PV.last||t))/1000);PV.last=t;const f=PV.food,pe=$('pvPet');if(!f||!pe)return;
+  const pr=pe.getBoundingClientRect(),fr=f.el.getBoundingClientRect(),ov=!(fr.right<pr.left+pr.width*.15||fr.left>pr.right-pr.width*.15||fr.bottom<pr.top+pr.height*.35||fr.top>pr.bottom);
+  pe.classList.toggle('eat',ov);if(!ov)return;f.left-=dt*.33;if(Math.random()<dt*6){const c=document.createElement('i');c.className='pvcrumb';const s=$('pvStage').getBoundingClientRect();c.style.left=(fr.left-s.left+fr.width/2)+'px';c.style.top=(fr.top-s.top+fr.height/2)+'px';c.style.setProperty('--dx',(Math.random()*60-30)+'px');$('pvStage').appendChild(c);setTimeout(()=>c.remove(),600)}
+  if(Math.random()<dt*2.5)se('ui');pvFoodPos();
+  if(f.left<=0){const p=petEq(),F=FOODS[f.k];S.food[f.k]=Math.max(0,(S.food[f.k]||0)-1);p.hun=Math.min(100,(p.hun||0)+F.v);save();pvFoodClear();pvHop();pvHeart();setTimeout(pvHeart,200);se('drop',3);toast(`${p.name}は${F.n}をたいらげた！　空腹度 ${p.hun}/100`);setTimeout(()=>{if(PV.mode==='main'&&$('petv').classList.contains('on'))pvMain()},700)}}
+
+/* ===== 孵化演出 ===== */
+function hatchFx(p){const sp=PETSP[p.sp],ov=document.createElement('div');ov.className='hatch';ov.innerHTML=`<div class="hray"></div><div class="hegg" id="hEgg"><img src="${eggImg(0)}" alt=""></div><div class="hpet"><img src="${sp.img}" alt=""></div><div class="htxt"></div>`;document.body.appendChild(ov);
+  const eg=ov.querySelector('#hEgg'),im=eg.querySelector('img'),T=(ms,fn)=>setTimeout(fn,ms);const kb=e=>{if(!e.target||e.target.id!=='hName'){e.stopImmediatePropagation();e.preventDefault()}};document.addEventListener('keydown',kb,true);HP.hide=1;
+  [0,700,1300,1800].forEach((ms,i)=>T(ms+300,()=>{eg.classList.remove('w');void eg.offsetWidth;eg.classList.add('w');if(i===1)im.src=eggImg(1);if(i>=2)im.src=eggImg(2);se('ui')}));
+  T(2500,()=>{ov.classList.add('burst');se('drop',5);for(let i=0;i<18;i++){const s=document.createElement('i');s.className='hsp';s.style.setProperty('--a',(i*20)+'deg');s.style.setProperty('--d',(120+Math.random()*160)+'px');ov.appendChild(s)}});
+  T(3000,()=>{ov.classList.add('born');se('clear');ov.querySelector('.htxt').innerHTML=`<h2>${sp.n}が生まれた！</h2><p>名前をつけてあげよう</p><input class="inp" id="hName" maxlength="12" value="${esc(sp.n)}"><div class="pvbtns"><button class="btn pri" id="hOk">決定</button></div>`;
+    const inp=$('hName');inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('hOk').click()});setTimeout(()=>{inp.focus();inp.select()},50);
+    $('hOk').onclick=()=>{p.name=(inp.value||'').trim().slice(0,12)||sp.n;save();ov.classList.add('out');document.removeEventListener('keydown',kb,true);HP.hide=$('petv').classList.contains('on')?1:0;T(400,()=>ov.remove());toast(`${p.name}が仲間になった！`)}})}
+
+/* ===== 拠点を歩き回るペット ===== */
+const HP={el:null,x:200,y:300,vx:0,vy:0,mode:'walk',t:0,dir:1,hide:0,last:0,drag:null,hist:[],face:1};
+function hpInit(){const el=HP.el=document.createElement('div');el.id='hpet';el.innerHTML='<img alt="" draggable="false">';document.body.appendChild(el);HP.x=innerWidth*.3;HP.y=innerHeight*.75;hpNewDir();
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);HP.drag={sx:e.clientX,sy:e.clientY,ox:e.clientX-HP.x,oy:e.clientY-HP.y,moved:false,t:performance.now()};HP.hist=[[performance.now(),e.clientX,e.clientY]]});
+  el.addEventListener('pointermove',e=>{const d=HP.drag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.moved=true;HP.mode='drag';el.classList.add('held')}if(d.moved){HP.x=e.clientX-d.ox;HP.y=e.clientY-d.oy;HP.hist.push([performance.now(),e.clientX,e.clientY]);if(HP.hist.length>6)HP.hist.shift()}});
+  const up=()=>{const d=HP.drag;if(!d)return;HP.drag=null;el.classList.remove('held');if(!d.moved){hpHop();return}const h=HP.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[0]-a[0])/1000;HP.vx=Math.max(-2400,Math.min(2400,(b[1]-a[1])/dt));HP.vy=Math.max(-2400,Math.min(2400,(b[2]-a[2])/dt));HP.mode=Math.hypot(HP.vx,HP.vy)>120?'fling':'walk';if(HP.mode==='walk')hpNewDir()};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);requestAnimationFrame(hpTick)}
+function hpNewDir(){const p=petEq(),sp=p&&p.sp==='egg'?14:(p&&p.hun<=0?18:46),a=Math.random()*Math.PI*2;HP.idle=Math.random()<.3;HP.vx=HP.idle?0:Math.cos(a)*sp;HP.vy=HP.idle?0:Math.sin(a)*sp*.6;HP.t=1.5+Math.random()*3}
+function hpHop(){petReact(HP.el,HP.el.querySelector('img'),petEq())}
+function hpTick(t){requestAnimationFrame(hpTick);const el=HP.el,p=petEq(),show=p&&screen==='home'&&!HP.hide&&!$('gacha').classList.contains('on');el.style.display=show?'block':'none';if(!show){HP.last=t;return}
+  const img=el.firstChild,src=petImg(p,p.sp==='egg'&&(p.hx||0)>=EGG_N*.66?1:0);if(img.getAttribute('src')!==src){img.src=src;el.classList.toggle('egg',p.sp==='egg')}
+  const dt=Math.min(.05,(t-(HP.last||t))/1000);HP.last=t;const W=el.offsetWidth,H=el.offsetHeight,mx=innerWidth-W,my=innerHeight-H;
+  if(HP.mode==='fling'){HP.x+=HP.vx*dt;HP.y+=HP.vy*dt;const k=Math.pow(.25,dt);HP.vx*=k;HP.vy*=k;
+    if(HP.x<0){HP.x=0;HP.vx=Math.abs(HP.vx)*.8;hpBump()}if(HP.x>mx){HP.x=mx;HP.vx=-Math.abs(HP.vx)*.8;hpBump()}if(HP.y<0){HP.y=0;HP.vy=Math.abs(HP.vy)*.8;hpBump()}if(HP.y>my){HP.y=my;HP.vy=-Math.abs(HP.vy)*.8;hpBump()}
+    if(Math.hypot(HP.vx,HP.vy)<40){HP.mode='walk';hpNewDir()}}
+  else if(HP.mode==='walk'){HP.t-=dt;if(HP.t<=0)hpNewDir();HP.x+=HP.vx*dt;HP.y+=HP.vy*dt;if(HP.x<0||HP.x>mx){HP.vx=-HP.vx;HP.x=Math.max(0,Math.min(mx,HP.x))}if(HP.y<innerHeight*.12||HP.y>my){HP.vy=-HP.vy;HP.y=Math.max(innerHeight*.12,Math.min(my,HP.y))}}
+  if(Math.abs(HP.vx)>5&&HP.mode!=='drag')HP.face=HP.vx<0?-1:1;
+  el.style.transform=`translate(${HP.x}px,${HP.y}px)`;img.style.transform=`scaleX(${HP.face})`;el.classList.toggle('walk',HP.mode==='walk'&&!HP.idle)}
+function hpBump(){const el=HP.el;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+
+hpInit();
+
 /* ===== 売却 ===== */
 const SELLGP=[1,2,5,12,30,100,300];
 function sellGP(w){return SELLGP[Math.min(6,w.r)]||1}
@@ -2895,6 +3154,7 @@ document.addEventListener('keydown',e=>{if(!$('gacha').classList.contains('on'))
   else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeGacha()}},true);
 $('gachaBtn').onclick=()=>{se('ui');openGacha()};
 $('xcBtn').onclick=()=>{se('ui');openXc()};
+$('petBtn').onclick=()=>{se('ui');pvOpen('main')};$('shopBtn').onclick=()=>{se('ui');pvOpen('shop')};
 
 /* ===== ユニーク交換所 ===== */
 const XC={on:false,tab:'u',sel:null,hov:null,mats:new Set(),N:10};
