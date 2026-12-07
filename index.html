@@ -1546,9 +1546,10 @@ function buildSpecs(){
   CAT.slice().sort((a,b)=>b.r-a.r).forEach(e=>{const h=hashS(e.c),pal=e.pal?e.pal:e.r===0?['wood','iron','rust'][e.t%3]:e.r===1?(e.name.startsWith('鉄')?'iron':e.name.startsWith('鋼')?'steel':'bronze'):['fire','ice','thunder','dark','holy'][e.el];
     take('c:'+e.c,e.t,e.r,pal,h%4,(h>>>3)%4)});
 }
-function specKey(w){return w.o?'o:'+w.o:w.god?'d:'+w.u:w.gw?'x:'+(w.u?'u:'+w.u:w.c?'c:'+w.c:w.name==='旅立ちの短剣'?'s:starter':'i:'+w.id):w.g?'g:'+w.g:w.name==='旅立ちの短剣'?'s:starter':w.u?'u:'+w.u:w.c?'c:'+w.c:'i:'+w.id}
+function specKey(w){return w.o==='cw'&&w.cw?'cw:'+w.cw.id:w.o?'o:'+w.o:w.god?'d:'+w.u:w.gw?'x:'+(w.u?'u:'+w.u:w.c?'c:'+w.c:w.name==='旅立ちの短剣'?'s:starter':'i:'+w.id):w.g?'g:'+w.g:w.name==='旅立ちの短剣'?'s:starter':w.u?'u:'+w.u:w.c?'c:'+w.c:'i:'+w.id}
 const mix=(a,b,k)=>a.map((x,i)=>Math.round(x*(1-k)+b[i]*k));
 function wSprite(w){
+  if(w.o==='cw'&&w.cw)return cwSprite(w);
   if(!SPEC)buildSpecs();
   const key=specKey(w),ck=key+':'+w.r;if(SPR[ck])return SPR[ck];if(key==='o:origin'&&!SPEC[key]){if(!PALS.origin)PALS.origin={m:[[255,255,240],[150,220,255],[30,60,120]],g:[255,215,90]};SPEC[key]={t:0,r:6,pal:'origin',v:3,g:2,seed:hashS('the-origin')}}if(key==='o:wakaba'&&!SPEC[key]){if(!PALS.wakaba)PALS.wakaba={m:[[214,255,170],[96,196,72],[26,84,34]],g:[255,226,90]};SPEC[key]={t:6,r:4,pal:'wakaba',v:1,g:1,seed:hashS('wakaba-shield')}}if(key==='d:abyss'&&!SPEC[key]){if(!PALS.void)PALS.void={m:[[214,170,255],[104,40,170],[24,6,44]],g:[170,70,255]};SPEC[key]={t:LORD.ut,r:6,pal:'void',v:3,g:2,seed:hashS('void-requiem')}}
   let sp=SPEC[key];if(!sp&&key.startsWith('d:')){const b=SPEC['u:'+key.slice(2)];if(b){const pk='dv_'+b.pal,bp=PALS[b.pal]||PALS.gold;if(!PALS[pk])PALS[pk]={m:bp.m.map((c,i)=>mix(c,PALS.divine.m[i],.45)),g:bp.g};sp=SPEC[key]=Object.assign({},b,{pal:pk,seed:b.seed+7,gl:false})}}if(!sp&&key.startsWith('x:')){const b=SPEC[key.slice(2)];if(b)sp=SPEC[key]=Object.assign({},b,{gl:.65})}if(!sp){const h=hashS(key);sp={t:w.t,r:w.r,pal:['fire','ice','thunder','dark','holy','iron'][w.el??5],v:h%4,g:(h>>>3)%4,seed:h}}
@@ -1779,6 +1780,7 @@ const OWPN={origin:{name:ORIGIN.name,t:0,r:6,sk:'x_origin',god:1},wakaba:{name:'
 function makeOW(k){const o=OWPN[k];const w=makeW({t:o.t,r:o.r,f:1,name:o.name,sk:o.sk});w.o=k;if(o.god)w.god=1;return w}
 function makeOrigin(){return makeOW('origin')}
 function migrateW(w){
+  if(w.o==='cw'){if(w.cw){cwNorm(w.cw);cwReg(w);w.name=w.cw.name;w.t=w.cw.t;w.r=w.cw.r}if(!Array.isArray(w.aff))w.aff=genAff(RAR[w.r].slots,isDefT(w.t));w.u=null;w.c=null;return}
   if(w.o){const o=OWPN[w.o]||OWPN.origin;w.sk=o.sk;w.name=o.name;w.t=o.t;w.r=o.r;if(o.god)w.god=1;else delete w.god;w.u=null;w.c=null;return}
   if(w.gw&&!w.u){const e=EXPW[Math.min(4,w.r)];w.g=e.id;w.gw=0;w.c=null}
   if(w.g){if(GMAP[w.g])w.g=GMAP[w.g];const e=EXPI[w.g];if(e){w.r=e.r;w.t=e.t;w.name=e.wn;w.lv=Math.min(w.lv,RAR[e.r].cap)}w.aff=[];w.sk='g_'+w.g;return}
@@ -1946,7 +1948,7 @@ function tokenize(kana){
 /* ===== save ===== */
 let S;
 function freshRec(){return{kills:0,hits:0,dmg:0,keys:0,maxCombo:0,bestKps:0,time:0,clears:0,uniq:[],dex:{}}}
-function dexKey(w){return w.o?'o:'+w.o:w.god?'d:'+w.u:w.g?'g:'+w.g:w.gw?'x:'+(w.u?'u:'+w.u:'c:'+w.c):w.u?'u:'+w.u:w.c?'c:'+w.c:`t${w.t}r${w.r}`}
+function dexKey(w){return w.o==='cw'&&w.cw?'cw:'+w.cw.id:w.o?'o:'+w.o:w.god?'d:'+w.u:w.g?'g:'+w.g:w.gw?'x:'+(w.u?'u:'+w.u:'c:'+w.c):w.u?'u:'+w.u:w.c?'c:'+w.c:`t${w.t}r${w.r}`}
 function freshProg(){return{easy:{maxF:0,lastF:1},normal:{maxF:0,lastF:1},hard:{maxF:0,lastF:1},nightmare:{maxF:0,lastF:1},abyss:{maxF:0,lastF:1}}}
 function fresh(){return{pets:[],petEq:null,petBag:{gp:0,w:[]},food:{},exp:0,inv:[],eq:[null,null,null,null,null],nid:1,diff:'normal',prog:freshProg(),rec:freshRec(),tut:{stage:'intro'},tseen:{}}}
 function PG(){return S.prog[S.diff]||S.prog.normal}
@@ -1978,7 +1980,7 @@ function rollWeapon0(f,d,boss,bo){
   return makeW({t:e.t,r,f,el:e.el,name:e.name,sk:e.sk,c:e.c});
 }
 const WBASE=[8,16,30,55,95,160,300];
-function wBase(w){if(w.g)return{atk:1,hp:1,def:1};const T=TYPES[w.t],b=WBASE[w.r]*(1+.025*(w.lv-1))*(w.gw?1.6:1);return{atk:Math.round(b*T.a),hp:Math.round(b*5*T.h),def:Math.round(b*.6*T.d)}}
+function wBase(w){if(w.o==='cw'&&w.cw&&w.cw.st){cwNorm(w.cw);return{atk:CW.statAt(w.cw,'atk',w.lv),hp:CW.statAt(w.cw,'hp',w.lv),def:CW.statAt(w.cw,'def',w.lv)}}if(w.g)return{atk:1,hp:1,def:1};const T=TYPES[w.t],b=WBASE[w.r]*(1+.025*(w.lv-1))*(w.gw?1.6:1);return{atk:Math.round(b*T.a),hp:Math.round(b*5*T.h),def:Math.round(b*.6*T.d)}}
 function affVal(w,a){return r1(a.v*(1+(a.k==='cr'||a.k==='cd'?.025:.015)*(w.lv-1))*(w.gw?1.25:w.god?1.4:1))}
 function affTxt(w,a){return `${AFFD[a.k].n}+${affVal(w,a)}%`}
 function needXP(w,L){if(w.r>=6&&L>=100)return 200000;return Math.floor(15*L*(1+w.r*.3))}
@@ -2612,7 +2614,7 @@ const CL={db:null,uid:null,ready:false,pid:null,name:null,timer:null,writing:fal
 try{const ss=JSON.parse(localStorage.getItem('td_session')||'null');if(ss&&ss.pid){CL.pid=ss.pid;CL.name=ss.name}}catch(e){}
 function curKey(){return CL.pid?'td_save_'+CL.pid:SAVE_KEY}
 function pref(pid){return CL.db.doc(`data/users/${CL.uid}/p_${pid}`)}
-function adopt(d){S=Object.assign(fresh(),d);if(!d.tut)S.tut={stage:((d.exp||0)>0||(d.maxF||0)>0||(d.prog&&Object.values(d.prog).some(x=>x.maxF>0)))?'done':'intro'};if(!d.prog){S.prog=freshProg();S.prog.normal={maxF:d.maxF||0,lastF:d.lastF||1}}S.prog=Object.assign(freshProg(),S.prog);if(!DIFF[S.diff]||(S.diff==='nightmare'&&!S.nm))S.diff='normal';if(S.diff==='abyss'&&!(S.titles||[]).includes('xn100')&&!S.abOpen)S.diff='normal';S.rec=Object.assign(freshRec(),d.rec||{});S.rec.dex=Object.assign({},S.rec.dex||{});for(const k in GMAP)if(S.rec.dex['g:'+k])S.rec.dex['g:'+GMAP[k]]=1;S.inv.forEach(w=>{migrateW(w);if(w.u&&!w.god&&!w.gw&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u);S.rec.dex[dexKey(w)]=1});S.rec.uniq.forEach(u=>S.rec.dex['u:'+u]=1);if(S.abRun&&S.abRun.drops)S.abRun.drops.forEach(migrateW);S.inv.concat(S.abRun&&S.abRun.drops||[]).forEach(w=>{if(!SK[w.sk])w.sk=isDefT(w.t)?'guard':'rush';const ct=capTotal(w);if((w.tx||0)>ct)w.tx=ct})}
+function adopt(d){S=Object.assign(fresh(),d);if(!d.tut)S.tut={stage:((d.exp||0)>0||(d.maxF||0)>0||(d.prog&&Object.values(d.prog).some(x=>x.maxF>0)))?'done':'intro'};if(!d.prog){S.prog=freshProg();S.prog.normal={maxF:d.maxF||0,lastF:d.lastF||1}}S.prog=Object.assign(freshProg(),S.prog);if(!DIFF[S.diff]||(S.diff==='nightmare'&&!S.nm))S.diff='normal';if(S.diff==='abyss'&&!(S.titles||[]).includes('xn100')&&!S.abOpen)S.diff='normal';S.rec=Object.assign(freshRec(),d.rec||{});S.rec.dex=Object.assign({},S.rec.dex||{});for(const k in GMAP)if(S.rec.dex['g:'+k])S.rec.dex['g:'+GMAP[k]]=1;S.inv.forEach(w=>{migrateW(w);if(w.o==='cw')return;if(w.u&&!w.god&&!w.gw&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u);S.rec.dex[dexKey(w)]=1});for(const k in S.rec.dex)if(k.startsWith('cw:'))delete S.rec.dex[k];S.rec.uniq.forEach(u=>S.rec.dex['u:'+u]=1);if(S.abRun&&S.abRun.drops)S.abRun.drops.forEach(migrateW);S.inv.concat(S.abRun&&S.abRun.drops||[]).forEach(w=>{if(!SK[w.sk])w.sk=isDefT(w.t)?'guard':'rush';const ct=capTotal(w);if((w.tx||0)>ct)w.tx=ct})}
 function newGame(){S=fresh();const w=makeW({t:0,r:0,f:1,name:'旅立ちの短剣',sk:CATI.c0_0_0.sk,c:'c0_0_0'});S.inv.push(w);S.eq[0]=w.id;S.rec.dex[dexKey(w)]=1}
 function readLocal(key){try{const d=JSON.parse(localStorage.getItem(key));if(d&&Array.isArray(d.inv))return d}catch(e){}return null}
 async function hashPw(pass,salt){const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
@@ -2794,10 +2796,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='3.0.12-beta';
+const VERSION='3.0.15-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abSeen==='function'&&abSeen()):false}
 const CHANGELOG=[
- ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
+ ['3.0.15-beta',['オリジナル武器が成長するように（強化・合成のベースにできます。追加能力は受け取り時にランダムで付きます）']], ['3.0.14-beta',['「ぶきメーカー」のオリジナル武器を新しい形式に対応（ステータス・スキルが自由に設定された武器を、シリアルコードで受け取れます）','オリジナル武器は図鑑や記録には登録されず、強化・合成・デコード・売却（GP）には使えません']], ['3.0.13-beta',['「ぶきメーカー」で作られたオリジナル武器を、シリアルコードで受け取れるように']], ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -2808,12 +2810,90 @@ DEX.push({key:'d:abyss',t:LORD.ut,r:6,u:'abyss',d:LORD,boss:true,god:true,nmh:tr
 EXPW.forEach(e=>DEX.push({key:'g:'+e.id,t:e.t,r:e.r,g:e.id,d:e.src,ex:e,boss:!!(e.src&&e.src.boss),hid:true}));
 DEX.forEach((e,i)=>{e.w={id:700000+i,t:e.t,r:e.r,f:1,lv:1,xp:0,tx:0,el:e.cat?e.cat.el:5,u:e.u||null,c:e.cat?e.cat.c:null,g:e.g||null,gw:e.gw?1:0,god:e.god?1:0,aff:[],sk:e.g?'g_'+e.g:e.u?e.d.us:e.cat.sk,name:e.g?e.ex.wn:e.god?godName(e.u):e.u?e.d.un:e.cat.name};if(e.gw)e.w.name=garble(e.w.name,.3)});
 /* ===== serial code (Firestore) ===== */
-const SERIAL_FB={apiKey:FB.key,projectId:FB.project},SRL_LV=3;
+const SERIAL_FB={apiKey:FB.key,projectId:FB.project},SRL_LV=5;
 /* 古い版で「受け取り済み」だけ記録され、報酬が入らなかった配布を受け取り直せるようにする */
 function srlRepair(){if(!S.srl||!S.srl.length)return;const ok=S.srlOk||{},broken={origin_gift_2026:()=>!S.inv.some(w=>w.o==='origin')&&!(S.eq||[]).some(id=>{const w=S.inv.find(x=>x.id===id);return w&&w.o})};S.srl=S.srl.filter(c=>!(broken[c]&&!ok[c]&&broken[c]()))}
 function srlOn(){return !!(SERIAL_FB.apiKey&&SERIAL_FB.projectId)}
 function srlNorm(c){return (c||'').toUpperCase().replace(/[^0-9A-Z]/g,'')}
 async function srlHash(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('TDSERIAL:'+srlNorm(c)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* ===== オリジナル武器（CW）共通ルール v2：メーカーとゲームで同じものを使う ===== */
+const CW={
+ V:2,
+ SM:[1,1.2,1.45,1.75,2.1,2.6],
+ RN:['コモン','アンコモン','レア','エピック','レジェンダリー','ユニーク'],
+ RC:['#ffffff','#3dff6e','#3fa9ff','#c77dff','#ffd43b','#ff3b3b'],
+ TY:['剣','大剣','斧','槍','弓','杖','盾','鎚','大盾','籠手','護符'],
+ TE:['🗡️','⚔️','🪓','🔱','🏹','🪄','🛡️','🔨','🛡️','🥊','📿'],
+ ST:[['atk','攻撃力','',0,99999,100,1000],['hp','HP','',0,99999,300,3000],['def','防御力','',0,99999,50,500]],
+ CAP:[20,30,40,60,80,100],
+ GR:{early:['早熟','序盤から一気に伸びる'],normal:['普通','レベルに比例して伸びる'],late:['晩成','終盤に大きく伸びる']},
+ AFF:[['atk','攻撃力',''],['hp','HP',''],['def','防御力',''],['cr','クリ率',''],['cd','クリダメ',''],['ctr','CT軽減',''],['mh','連撃率',''],['sp','スキル威力','']],
+ AFFMAX:999,
+ TR:{
+  every:{k:'攻撃回数',a:[['n',1,999,1,3]],j:'{n}回攻撃ごと'},
+  win:{k:'連続攻撃',a:[['n',1,99,1,5],['s',1,60,1,6]],j:'{s}秒以内に{n}回攻撃'},
+  combo:{k:'コンボ',a:[['n',1,999,1,10]],j:'{n}コンボごと'},
+  crit:{k:'クリティカル',a:[],j:'クリティカル時'},
+  hit:{k:'被ダメージ',a:[],j:'被ダメージ時'},
+  kill:{k:'撃破',a:[],j:'敵を倒した時'}},
+ FX:{
+  dmg:{k:'追撃',c:'#ff5a5a',a:[['v',.1,99999,.1,20]],j:'攻撃力×{v}の追撃'},
+  multi:{k:'連撃',c:'#ffb020',a:[['v',.1,9999,.1,1],['n',1,50,1,10]],j:'攻撃力×{v}の{n}連撃'},
+  heal:{k:'回復',c:'#3dff6e',a:[['v',1,100,1,10]],j:'最大HPの{v}%回復'},
+  shield:{k:'シールド',c:'#3fa9ff',a:[['v',1,1000,1,20]],j:'最大HPの{v}%のシールド'},
+  delay:{k:'停止',c:'#c77dff',a:[['v',.5,6,.5,2]],j:'敵の行動を{v}秒停止'},
+  drain:{k:'吸収',c:'#ff5fa2',a:[['v',1,1000,1,50]],j:'与えたダメージの{v}%を吸収'},
+  atkbuf:{k:'攻撃力アップ',c:'#ff8a1f',a:[['v',1,9999,1,50],['dur',1,60,1,8]],j:'{dur}秒間 攻撃力+{v}%'},
+  critbuf:{k:'クリ率アップ',c:'#ffe600',a:[['v',1,999,1,20],['dur',1,60,1,8]],j:'{dur}秒間 クリ率+{v}%'},
+  defbuf:{k:'被ダメージ減少',c:'#9aa0b4',a:[['v',1,75,1,20],['dur',1,60,1,8]],j:'{dur}秒間 被ダメージ-{v}%'},
+  ctcut:{k:'CT短縮',c:'#22e0d0',a:[['v',.5,60,.5,2]],j:'他の武器のCTを{v}秒短縮'}},
+ CT:[1,120],GUIFX:3,MAXFX:6,NAMEMAX:16,
+ PXMAX:64,PALMAX:64,IX:'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/'
+};
+CW.clampN=(x,lo,hi,st)=>{x=+x;if(!isFinite(x))x=lo;x=Math.min(hi,Math.max(lo,x));const r=+(Math.round(x/st)*st).toFixed(2);return Math.min(hi,Math.max(lo,r))};
+/* 画面で見える数字（ゲームでの本当の効果）→ ゲーム内部の基本値 */
+CW.base=(f,r)=>{const m=CW.SM[r],q=Math.sqrt(m);switch(f.t){
+  case'multi':{const n=f.n/(1+(m-1)*.6);return{t:'multi',v:f.v*f.n/(m*n),n}}
+  case'delay':case'ctcut':return{t:f.t,v:f.v/q};
+  case'atkbuf':case'critbuf':case'defbuf':return{t:f.t,v:f.v/m,dur:f.dur};
+  default:return{t:f.t,v:f.v/m}}};
+CW.grow=(g,p)=>{p=Math.max(0,Math.min(1,p));return g==='early'?1-Math.pow(1-p,2.2):g==='late'?Math.pow(p,2.2):p};
+CW.statAt=(d,k,lv)=>{const a=d.st[k],cap=CW.CAP[d.r]||100,p=cap>1?(lv-1)/(cap-1):1;return Math.round(a[0]+(a[1]-a[0])*CW.grow(d.g,p))};
+CW.trText=tr=>{const T=CW.TR[tr.type];return T?T.j.replace(/\{(\w+)\}/g,(_,k)=>tr[k]):''};
+CW.fxText=f=>{const F=CW.FX[f.t];return F?F.j.replace(/\{(\w+)\}/g,(_,k)=>f[k]):''};
+CW.desc=d=>{const s=d.sk;if(!s||!s.fx.length)return'';return `${CW.trText(s.tr)}：${s.fx.map(CW.fxText).join('、')}`};
+CW.clean=t=>String(t==null?'':t).replace(/[<>&"'`\\\u0000-\u001f]/g,'').trim();
+/* チェックと整え（ゲームでも同じ判定をする） */
+CW.san=(d0,maxfx)=>{const E=[];let d;try{d=typeof d0==='string'?JSON.parse(d0):JSON.parse(JSON.stringify(d0))}catch(e){return{ok:false,err:['データが壊れています']}}
+  if(!d||typeof d!=='object')return{ok:false,err:['データがありません']};
+  const o={v:2,id:CW.clean(d.id).replace(/[^0-9A-Za-z]/g,'').slice(0,24),name:CW.clean(d.name).slice(0,CW.NAMEMAX),by:CW.clean(d.by).slice(0,12),t:Math.floor(+d.t),r:Math.floor(+d.r)};
+  if(!o.name)E.push('武器名がありません');
+  if(!(o.t>=0&&o.t<CW.TY.length)){E.push('種類が不正です');o.t=0}
+  if(!(o.r>=0&&o.r<=5)){E.push('レアリティが不正です');o.r=0}
+  const st=d.st||{};o.st={};CW.ST.forEach(([k,,,lo,hi])=>{const v=Array.isArray(st[k])?st[k]:[st[k],st[k]];o.st[k]=[Math.round(CW.clampN(v[0],lo,hi,1)),Math.round(CW.clampN(v[1],lo,hi,1))]});
+  o.g=CW.GR[d.g]?d.g:'normal';
+  const p=d.px||{};const w=Math.floor(+p.w),h=Math.floor(+p.h),pal=(p.p||[]).filter(c=>/^#[0-9a-fA-F]{6}$/.test(c)).slice(0,CW.PALMAX),dd=String(p.d||'');
+  if(!(w>=1&&w<=CW.PXMAX&&h>=1&&h<=CW.PXMAX)||dd.length!==w*h)E.push('画像データが不正です');
+  else{let n=0;for(const ch of dd){if(ch==='.')continue;const i=CW.IX.indexOf(ch);if(i<0||i>=pal.length){E.push('画像の色データが不正です');break}n++}if(n<4)E.push('画像を描いてください')}
+  o.px={w,h,p:pal,d:dd};
+  const s=d.sk||{},tr=s.tr||{},T=CW.TR[tr.type];o.sk={n:CW.clean(s.n).slice(0,CW.NAMEMAX)||'名もなき技',tr:{type:T?tr.type:'every'},ct:CW.clampN(s.ct,CW.CT[0],CW.CT[1],.5),fx:[]};
+  if(!T){E.push('スキルの発動条件が不正です');CW.TR.every.a.forEach(([k,,,,df])=>o.sk.tr[k]=df)}else T.a.forEach(([k,lo,hi,st])=>o.sk.tr[k]=CW.clampN(tr[k],lo,hi,st));
+  const mf=maxfx||CW.MAXFX;(Array.isArray(s.fx)?s.fx:[]).slice(0,mf).forEach(f=>{const F=CW.FX[f&&f.t];if(!F){E.push('不明な効果があります');return}const x={t:f.t};F.a.forEach(([k,lo,hi,st])=>x[k]=CW.clampN(f[k],lo,hi,st));o.sk.fx.push(x)});
+  if((s.fx||[]).length>mf)E.push(`効果は${mf}個までです`);
+  if(!o.sk.fx.length)E.push('スキルの効果を1つ以上設定してください');
+  return{ok:!E.length,err:E,def:o}};
+/* 絵を表示する */
+CW.toCanvas=(px,scale)=>{const S=Math.max(px.w,px.h,1),sc=scale||1,c=document.createElement('canvas');c.width=S*sc;c.height=S*sc;const x=c.getContext('2d'),ox=Math.floor((S-px.w)/2),oy=Math.floor((S-px.h)/2);
+  for(let j=0;j<px.h;j++)for(let i=0;i<px.w;i++){const ch=px.d[j*px.w+i];if(ch==='.'||ch==null)continue;x.fillStyle=px.p[CW.IX.indexOf(ch)]||'#000';x.fillRect((ox+i)*sc,(oy+j)*sc,sc,sc)}return c};
+
+/* ゲーム側：オリジナル武器 */
+const CWSPR={};
+function cwReg(w){const d=w.cw;if(!d||!d.sk)return;const k='cw_'+d.id;SK[k]={n:d.sk.n,uq:true,tr:Object.assign({},d.sk.tr),ct:d.sk.ct,fx:d.sk.fx.map(f=>CW.base(f,d.r))};w.sk=k}
+function wFromCW(def){const r=CW.san(def);if(!r.ok||!r.def.id)return null;const d=r.def;const k='cw_'+d.id;
+  SK[k]={n:d.sk.n,uq:true,tr:Object.assign({},d.sk.tr),ct:d.sk.ct,fx:d.sk.fx.map(f=>CW.base(f,d.r))};
+  const w=makeW({t:d.t,r:d.r,f:1,name:d.name,sk:k});w.o='cw';w.cw=d;return w}
+function cwNorm(c){if(!c||!c.st)return;CW.ST.forEach(([k])=>{const v=c.st[k];if(!Array.isArray(v))c.st[k]=[+v||0,+v||0]});if(!CW.GR[c.g])c.g='normal'}
+function cwSprite(w){const id=w.cw.id;if(CWSPR[id])return CWSPR[id];let u='';try{u=CW.toCanvas(w.cw.px,1).toDataURL()}catch(e){}return CWSPR[id]=u}
 function wFromKey(k,o){o=o||{};if(k.startsWith('o:')&&OWPN[k.slice(2)]){const w=makeOW(k.slice(2));if(o.lv==='max')w.lv=RAR[w.r].cap;else if(o.lv>1)w.lv=Math.min(RAR[w.r].cap,Math.floor(o.lv));if(o.aff==='max')w.aff.forEach(a=>a.v=AFFD[a.k].max);return w}const en=DEX.find(x=>x.key===k);if(!en)return null;let w;
   if(en.g)w=glMat(EXPI[en.g],1);else if(en.god){w=k==='d:abyss'?voidWeapon(0):makeW({t:en.t,r:6,f:1,name:godName(en.u),sk:en.d.us,u:en.u});w.god=1}
   else if(en.u){w=makeW({t:en.t,r:5,f:1,name:en.d.un,sk:en.d.us,u:en.u});if(en.gw)gwify(w)}else w=makeW({t:en.t,r:en.r,f:1,name:en.cat.name,sk:en.cat.sk,c:en.cat.c,el:en.cat.el});
@@ -2821,14 +2901,15 @@ function wFromKey(k,o){o=o||{};if(k.startsWith('o:')&&OWPN[k.slice(2)]){const w=
 async function srlRedeem(code){
   const c=srlNorm(code);if(c.length<8)throw new Error('コードの形式が正しくありません');
   const h=await srlHash(c),base=`https://firestore.googleapis.com/v1/projects/${SERIAL_FB.projectId}/databases/(default)/documents`,name=`projects/${SERIAL_FB.projectId}/databases/(default)/documents/serials/${h}`;
-  const g=await fetch(`${base}/serials/${h}?key=${SERIAL_FB.apiKey}`);if(g.status===404)throw new Error('このコードは無効か、すでに使われています');if(!g.ok)throw new Error('通信に失敗しました（'+g.status+'）');
+  let g=await fetch(`${base}/serials/${h}?key=${SERIAL_FB.apiKey}`),isCW=false;if(g.status===404){g=await fetch(`${base}/cwserial/${h}?key=${SERIAL_FB.apiKey}`);isCW=true}if(g.status===404||(isCW&&g.status===403))throw new Error('このコードは無効か、すでに使われています');if(!g.ok)throw new Error('通信に失敗しました（'+g.status+'）');
   const doc=await g.json();let rw;try{rw=JSON.parse(doc.fields.r.stringValue)}catch(e){throw new Error('コードのデータが壊れています')}
+  if(isCW){const ws=(rw.w||[]).filter(x=>x&&x.cw).slice(0,1);if(!ws.length||!/^cw_[0-9A-Za-z]{4,24}$/.test(rw.cid||''))throw new Error('コードのデータが壊れています');rw={cid:rw.cid,multi:true,need:rw.need,msg:CW.clean(rw.msg).slice(0,60),w:ws}}
   S.srl=S.srl||[];if(rw.cid&&S.srl.includes(rw.cid))throw new Error('この配布の報酬は、このアカウントですでに受け取っています');
   if(rw.multi&&!rw.cid)throw new Error('コードのデータが壊れています');
-  if((rw.need||0)>SRL_LV||(rw.w||[]).some(x=>!wFromKey(x.k,{})))throw new Error('ゲームが古いバージョンです。ページを再読み込みしてから、もう一度入力してください');
+  if((rw.need||0)>SRL_LV||(rw.w||[]).some(x=>x.cw?!CW.san(x.cw).ok:!wFromKey(x.k,{})))throw new Error('ゲームが古いバージョンです。ページを再読み込みしてから、もう一度入力してください');
   if(!rw.multi){const d=await fetch(`${base}:commit?key=${SERIAL_FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{delete:name,currentDocument:{exists:true}}]})});
   if(!d.ok)throw new Error(d.status===400||d.status===404||d.status===409?'このコードはすでに使われています':'通信に失敗しました（'+d.status+'）')}
-  const got=(rw.w||[]).map(x=>{const w=wFromKey(x.k,x);if(w){S.inv.push(w);S.rec.dex[dexKey(w)]=1;if(w.u&&!w.god&&!w.gw&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u)}return w}).filter(Boolean);
+  const got=(rw.w||[]).map(x=>{const w=x.cw?wFromCW(x.cw):wFromKey(x.k,x);if(w){S.inv.push(w);if(w.o!=='cw')S.rec.dex[dexKey(w)]=1;if(w.u&&!w.god&&!w.gw&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u)}return w}).filter(Boolean);
   const gp=Math.max(0,Math.floor(+rw.gp||0));if(gp)S.gp=(S.gp||0)+gp;
   if(rw.cid){S.srl.push(rw.cid);S.srlOk=S.srlOk||{};S.srlOk[rw.cid]=VERSION}save();return {rw,got,gp}}
 function showSerial(){accBox(`<h2>シリアルコード</h2><p class="small">配布されたシリアルコードを入力すると、報酬を受け取れます。<br>コードは1回だけ使えます。</p><input class="inp" id="srlIn" placeholder="TD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="width:100%;text-transform:uppercase;letter-spacing:.08em"><p class="small" id="srlMsg" style="min-height:1.4em"></p><div class="mbtns"><button class="btn" data-srl="close">閉じる</button><button class="btn pri" data-srl="go">受け取る</button></div>`);setTimeout(()=>{const i=$('srlIn');if(i)i.focus()},50)}
@@ -3048,7 +3129,7 @@ hpInit();
 
 /* ===== 売却 ===== */
 const SELLGP=[1,2,5,12,30,100,300];
-function sellGP(w){return SELLGP[Math.min(6,w.r)]||1}
+function sellGP(w){if(w.o==='cw')return 0;return SELLGP[Math.min(6,w.r)]||1}
 function asOn(w){const a=S.as||{};return !!(a.r&&a.r[w.r]&&w.r<=5&&!w.god&&!w.o&&(!w.g||a.g))}
 function autoSell(drops){const keep=[],sold=[];let gp=0;drops.forEach(w=>{if(asOn(w)){w._sold=sellGP(w);gp+=w._sold;sold.push(w)}else keep.push(w)});if(gp)S.gp=(S.gp||0)+gp;if(sold.length)S.rec.sold=(S.rec.sold||0)+sold.length;return{keep,sold,gp}}
 /* ===== ガチャ ===== */
@@ -3608,6 +3689,7 @@ function openCtx(id,x,y,detail){armTipOff();
 function tapCard(id,x,y,pt){
   if(A.tab==='equip'){A.sel=id;renderArmory();openCtx(id,x,y,pt&&pt!=='mouse');return}
   const w=byId(id);if(!w)return;
+  if(w.o==='cw'){const tid=A.tab==='enh'||A.tab==='syn'?A.target:null;if(A.tab==='evo'||(tid&&tid!==id&&!A.mats.has(id)&&A.synMat!==id)){toast(A.tab==='evo'?'オリジナル武器はデコードできません':'オリジナル武器は素材にできません（強化・合成のベースにはできます）');return}}
   if(A.tab==='sell'){if(A.mats.has(id))A.mats.delete(id);else if(isEq(id))toast('装備中の武器は売却できません');else if(w.fav)toast('お気に入りの武器は売却できません（解除すると売れます）');else A.mats.add(id);renderArmory();return}
   if(A.tab==='enh'){
     if(id===A.target){A.target=null;A.mats.clear()}
@@ -3658,7 +3740,7 @@ $('actions').onclick=e=>{
   else if(a==='sell'){const sel=[...A.mats].map(byId).filter(w=>w&&!isEq(w.id)&&!w.fav),tot=sel.reduce((s,w)=>s+sellGP(w),0),hi=sel.filter(w=>w.r>=4).length;if(!sel.length)return;
     const go=()=>{const ids=new Set(sel.map(w=>w.id));S.inv=S.inv.filter(w=>!ids.has(w.id));S.gp=(S.gp||0)+tot;S.rec.sold=(S.rec.sold||0)+sel.length;A.mats.clear();save();se('drop',2);toast(`${sel.length}本を売却しました　◆+${fmt(tot)} GP`);renderArmory()};
     if(hi||sel.length>=20)return modal(`<h2>売却しますか？</h2><p>${sel.length}本を売却して <b class="rgp">◆${fmt(tot)} GP</b> を受け取ります。</p>${hi?`<p class="lostp">レジェンダリー以上が ${hi}本 含まれています。売却すると元に戻せません。</p>`:''}`,[{t:'やめる',key:'f'},{t:'売却する',key:' ',pri:true,fn:go}]);go();return}
-  else if(a==='bulk0'||a==='bulk1'){const mr=a==='bulk0'?0:1;invList().forEach(w=>{if(w.id!==A.target&&!isEq(w.id)&&!w.fav&&w.r<=mr)A.mats.add(w.id)})}
+  else if(a==='bulk0'||a==='bulk1'){const mr=a==='bulk0'?0:1;invList().forEach(w=>{if(w.id!==A.target&&!isEq(w.id)&&!w.fav&&w.o!=='cw'&&w.r<=mr)A.mats.add(w.id)})}
   else if(a==='enh'){
     const t=byId(A.target),mats=[...A.mats].map(byId).filter(Boolean),g=mats.reduce((s,m)=>s+matExp(m),0),from=t.lv,cap=RAR[t.r].cap;
     if(!b.dataset.ok&&t.lv<cap&&g>capRemain(t)){const lb=t.g?'圧縮':'強化';modal(`<h2>${lb}しますか？</h2><p>上限を超えた ${fmt(g-capRemain(t))}EXP は失われます。</p>`,[{t:'やめる',key:'f'},{t:lb+'する',key:' ',pri:true,fn:()=>{b.dataset.ok=1;b.click()}}]);return}
