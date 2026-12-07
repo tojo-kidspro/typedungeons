@@ -76,6 +76,9 @@ h2{font-size:20px;font-weight:normal;letter-spacing:.12em;margin-bottom:4px}.lea
 .tcode{background:#0a0a0a;border:1px solid var(--faint);padding:8px 10px;margin:6px 0;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;white-space:pre;overflow:auto;color:#d8d8d8}
 .tcode .kw{color:#ff8a1f}.tcode .st{color:#3dff6e}.tcode .nb{color:#3fa9ff}.tcode .cm{color:#666}.tcode .fn{color:#ffe600}
 #tutList{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}
+.bud{margin-top:10px}.budl{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}.budl b{font-weight:normal;color:var(--fg)}.budl b.ov{color:#ff3b3b}
+.budb{height:8px;border:2px solid var(--faint);margin:3px 0}.budb i{display:block;height:100%;background:var(--sel)}.capn{font-size:11px;margin-top:2px}
+.freen{border:2px solid #ff8a1f;padding:8px 10px;margin-bottom:10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* mine */
 .mrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--faint)}.micon{width:56px;height:56px;display:grid;place-items:center;border:3px solid var(--rc);flex:none}.micon canvas{width:44px;height:44px;image-rendering:pixelated}
 .minfo{flex:1}.code{color:var(--sel);letter-spacing:.08em}
@@ -89,21 +92,22 @@ h2{font-size:20px;font-weight:normal;letter-spacing:.12em;margin-bottom:4px}.lea
   <button class="tool" id="mirrorB">左右対称</button><button class="tool" id="flipB">左右反転</button><button class="tool" id="undoB">元に戻す</button><button class="tool" id="clearB">全消去</button></div>
   <div class="tag">カラー（＋で色を追加）</div><div id="pal"></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0"><span class="small">キャンバス</span><select id="sizeSel"><option value="16">16×16</option><option value="24">24×24</option><option value="32">32×32</option><option value="48">48×48</option><option value="64">64×64</option></select><button class="btn sm" id="sampleB">サンプル</button></div>
-  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span class="small">背景</span><button class="chip" data-bg="light">市松（明）</button><button class="chip" data-bg="dark">市松（暗）</button><button class="chip" data-bg="white">白</button><button class="chip" data-bg="black">黒</button><button class="chip" data-bg="gray">グレー</button><span class="small">※ 背景は表示用です。描いていないマスは透明になります</span></div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span class="small">背景</span><button class="chip" data-bg="light">明</button><button class="chip" data-bg="dark">暗</button><button class="chip" data-bg="gray">グレー</button><span class="small">※ 背景は表示用です。描いていないマスは透明になります</span></div>
   <div class="sec"><div class="tag">画像の読み込み</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="impB">画像を読み込む</button><label class="small"><input type="checkbox" id="impWhite" checked style="width:auto"> 白い背景を透明にする</label></div><input type="file" id="impF" accept="image/*" hidden><div class="small" style="margin-top:4px">64pxを超える画像は縮小し、色数は最大64色にまとめます。</div></div>
+  <div class="sec"><div class="tag">画像の書き出し</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="expB">PNGで書き出す</button></div><div class="small" style="margin-top:4px">背景は透明で保存されます。書き出した画像は「画像を読み込む」でそのまま元に戻せます。</div></div>
   <div class="sec"><div class="tag">ゲーム内での表示</div><div class="pvrow"><div class="pvtile pvslot"></div></div></div>
  </div></div></section>
 
 <section class="pg" id="p_stat" hidden><h2>ステータス</h2><p class="lead">Lv1の値と最大レベルの値を決めます。途中のレベルは成長タイプに合わせて自動で計算されます。追加能力は、受け取った時にランダムで付きます。</p>
  <div class="g2"><div class="pane"><div class="tag">武器名（16文字まで）</div><input type="text" id="nmIn" maxlength="16" placeholder="例：ドラゴンブレード">
    <div class="sec"><div class="tag">種類</div><div class="chips" id="tyBox"></div></div><div class="sec"><div class="tag">レアリティ</div><div class="chips" id="rrBox"></div><div class="small" id="capNote" style="margin-top:6px"></div></div></div>
- <div class="pane"><div class="tag">基本ステータス</div><table class="sttab"><thead><tr><th></th><th>Lv1</th><th id="lvMax"></th></tr></thead><tbody id="stBox"></tbody></table>
+ <div class="pane"><div id="stFree"></div><div class="tag">基本ステータス</div><table class="sttab"><thead><tr><th></th><th>Lv1</th><th id="lvMax"></th></tr></thead><tbody id="stBox"></tbody></table><div id="stBud"></div>
    <div class="sec"><div class="tag">成長タイプ</div><div class="chips" id="grBox"></div><div class="grrow"><canvas id="grCv" width="160" height="100"></canvas><table class="stprev" id="stPrev"></table></div></div></div></div></section>
 
 <section class="pg" id="p_skill" hidden><h2>スキル</h2><p class="lead">発動条件と効果を選んで、固有スキルを作ります。</p>
- <div class="g2"><div class="pane"><div class="tag">スキル名</div><input type="text" id="skN" maxlength="16" placeholder="例：竜の怒り">
+ <div class="g2"><div class="pane"><div id="skFree"></div><div class="tag">スキル名</div><input type="text" id="skN" maxlength="16" placeholder="例：竜の怒り">
    <div class="sec"><div class="tag">発動条件</div><div class="chips" id="trBox"></div><div id="trDet"></div><div id="ctBox"></div></div></div>
- <div class="pane"><div class="tag">効果</div><div id="fxList"></div><div class="small" id="fxNote"></div><div id="fxAdd"></div><div id="skDesc"></div></div></div></section>
+ <div class="pane"><div class="tag">効果</div><div id="fxList"></div><div class="small" id="fxNote"></div><div id="fxAdd"></div><div id="skBud"></div><div id="skDesc"></div></div></div></section>
 
 <section class="pg" id="p_done" hidden><h2>完成</h2><p class="lead">内容を確認して、シリアルコードを発行します。コードは何人でも使えます（1アカウント1回）。</p>
  <div class="g2"><div class="pane" id="card"></div>
@@ -225,11 +229,12 @@ const PAL0=['#000000','#5f574f','#9ea0a8','#ffffff','#7e2553','#ff004d','#ff77a8
 const SIZES=[16,24,32,48,64];
 
 /* ---------- データ ---------- */
-const D0=()=>({name:'',t:0,r:5,st:{atk:[100,1000],hp:[300,3000],def:[50,500]},gr:'normal',N:32,g:null,cols:PAL0.slice(),sk:{n:'',tr:{type:'every',n:3},ct:8,fx:[{t:'dmg',v:20}]},js:null});
+const D0=()=>({name:'',t:0,r:5,st:{atk:[180,620],hp:[250,900],def:[30,100]},gr:'normal',N:32,g:null,cols:PAL0.slice(),sk:{n:'',tr:{type:'every',n:3},ct:8,fx:[{t:'dmg',v:20}]},js:null});
 let D=ST.get('draft',null)||D0();
 if(!D.st||!Array.isArray(D.st.atk))D=D0();if(!CW.GR[D.gr])D.gr='normal';
 if(!SIZES.includes(D.N))D.N=32;if(!D.g||D.g.length!==D.N*D.N)D.g=Array(D.N*D.N).fill(-1);D.cols=D.cols||PAL0.slice();
 let PAGE='draw';
+queueMicrotask(()=>{BAL.fit();saveD()});
 function saveD(){ST.set('draft',D)}
 const hex2=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
 const dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
@@ -254,8 +259,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 /* ---------- 画像 ---------- */
 const DR={tool:'pen',col:0,mirror:false,undo:[],down:false,last:-1};
 const cv=$('cv'),cx=cv.getContext('2d');
-const BGS={dark:['#151515','#0b0b0b','rgba(255,255,255,.08)'],light:['#ffffff','#e6e6e6','rgba(0,0,0,.1)'],black:['#000000','#000000','rgba(255,255,255,.1)'],white:['#ffffff','#ffffff','rgba(0,0,0,.12)'],gray:['#7a7a7a','#6e6e6e','rgba(255,255,255,.12)']};
-let BG=ST.get('bg','light');
+const BGS={dark:['#151515','#0b0b0b','rgba(255,255,255,.08)'],light:['#ffffff','#e6e6e6','rgba(0,0,0,.1)'],gray:['#7a7a7a','#6e6e6e','rgba(255,255,255,.12)']};
+let BG=ST.get('bg','light');if(!BGS[BG])BG='light';
 function drawGrid(){const N=D.N,S=cv.width,c=S/N,B=BGS[BG]||BGS.light;cx.clearRect(0,0,S,S);
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=D.g[j*N+i];cx.fillStyle=v>=0?D.cols[v]:(((i+j)%2)?B[0]:B[1]);cx.fillRect(i*c,j*c,c+.5,c+.5)}
   if(c>=6){cx.strokeStyle=B[2];cx.lineWidth=1;cx.beginPath();for(let k=0;k<=N;k++){cx.moveTo(Math.round(k*c)+.5,0);cx.lineTo(Math.round(k*c)+.5,S);cx.moveTo(0,Math.round(k*c)+.5);cx.lineTo(S,Math.round(k*c)+.5)}cx.stroke()}
@@ -291,26 +296,79 @@ $('sampleB').onclick=async()=>{if(D.g.some(v=>v>=0)&&!await ask('現在の画像
 $('impB').onclick=()=>$('impF').click();
 $('impF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
   img.onload=()=>{URL.revokeObjectURL(url);importImg(img)};img.onerror=()=>toast('画像を読み込めませんでした',1);img.src=url};
-function importImg(img){let w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;const big=Math.max(w,h)>CW.PXMAX;
+function blockScale(img){const w=img.naturalWidth,h=img.naturalHeight;if(Math.max(w,h)<=CW.PXMAX)return 1;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,w,h).data;
+  for(let k=32;k>=2;k--){if(w%k||h%k||Math.max(w,h)/k>CW.PXMAX)continue;let ok=true;for(let j=0;j<h&&ok;j++)for(let i=0;i<w;i++){const a=(j*w+i)*4,b=((j-j%k)*w+(i-i%k))*4;if(d[a]!==d[b]||d[a+1]!==d[b+1]||d[a+2]!==d[b+2]||d[a+3]!==d[b+3]){ok=false;break}}if(ok)return k}return 1}
+function importImg(img){let w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;const sc=blockScale(img);if(sc>1){w/=sc;h/=sc}const big=Math.max(w,h)>CW.PXMAX;
   if(big){const k=CW.PXMAX/Math.max(w,h);w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k))}
   const N=SIZES.find(s=>s>=Math.max(w,h))||64,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=big;x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
   const px=x.getImageData(0,0,w,h).data,rmWhite=$('impWhite').checked,cnt=new Map(),cells=[];
   for(let i=0;i<w*h;i++){if(px[i*4+3]<128){cells.push(null);continue}const c=[px[i*4],px[i*4+1],px[i*4+2]];cells.push(c);const k=((c[0]>>3)<<10)|((c[1]>>3)<<5)|(c[2]>>3);cnt.set(k,(cnt.get(k)||0)+1)}
   if(rmWhite){const isW=i=>cells[i]&&cells[i][0]>235&&cells[i][1]>235&&cells[i][2]>235,st=[];for(let i=0;i<w;i++)st.push(i,(h-1)*w+i);for(let j=0;j<h;j++)st.push(j*w,j*w+w-1);
     const seen=new Uint8Array(w*h);while(st.length){const q=st.pop();if(q<0||q>=w*h||seen[q]||!isW(q))continue;seen[q]=1;cells[q]=null;const i=q%w;if(i>0)st.push(q-1);if(i<w-1)st.push(q+1);st.push(q-w,q+w)}}
-  const keys=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)).slice(0,CW.PALMAX),pal=keys.map(k=>[(k>>10&31)*8+4,(k>>5&31)*8+4,(k&31)*8+4]);
+  const ex=new Map();cells.forEach(c=>{if(c)ex.set(c.join(','),c)});let pal;
+  if(ex.size<=CW.PALMAX)pal=[...ex.values()];else{const keys=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)).slice(0,CW.PALMAX);pal=keys.map(k=>[(k>>10&31)*8+4,(k>>5&31)*8+4,(k&31)*8+4])}
   const toHex=c=>'#'+c.map(v=>Math.min(255,v).toString(16).padStart(2,'0')).join('');
   pushUndo();D.N=N;D.cols=PAL0.concat(pal.map(toHex));D.g=Array(N*N).fill(-1);const ox=Math.floor((N-w)/2),oy=Math.floor((N-h)/2);
   cells.forEach((c,i)=>{if(!c)return;let best=0,bd=1e9;pal.forEach((p,k)=>{const dd=dist(c,p);if(dd<bd){bd=dd;best=k}});D.g[(oy+Math.floor(i/w))*N+ox+i%w]=PAL0.length+best});
   saveD();renderDraw();toast(`画像を読み込みました（${w}×${h}）`)}
+function dl(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const fname=ext=>(CW.clean(D.name||'').replace(/[\\/:*?"<>|\s]/g,'_')||'original_weapon')+ext;
+function exportPNG(k){const N=D.N;if(!D.g.some(v=>v>=0))return toast('書き出す画像がありません');const c=document.createElement('canvas');c.width=c.height=N*k;const x=c.getContext('2d');
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=D.g[j*N+i];if(v>=0){x.fillStyle=D.cols[v];x.fillRect(i*k,j*k,k,k)}}
+  c.toBlob(b=>{dl(b,fname('.png'));toast('画像を書き出しました')},'image/png')}
+$('expB').onclick=()=>exportPNG(1);
 function renderDraw(){$('sizeSel').value=D.N;renderTools();renderBg();const box=$('cvBox'),avail=Math.min(560,box.clientWidth-16||520,innerHeight-210),c=Math.max(3,Math.floor(avail/D.N));cv.width=cv.height=c*D.N;drawGrid()}
 addEventListener('resize',()=>{if(PAGE==='draw')renderDraw()});
 
 /* ---------- 数値入力 ---------- */
 const NUM={};
 function numIn(key,v,lo,hi,st,w){return `<span class="num"><button data-dn="${key}">−</button><input type="number" inputmode="decimal" data-nk="${key}" min="${lo}" max="${hi}" step="${st}" value="${v}" style="width:${w||72}px"><button data-up="${key}">＋</button></span>`}
-function bindNum(root,after){root.addEventListener('click',e=>{const b=e.target.closest('[data-up],[data-dn]');if(!b)return;const k=b.dataset.up||b.dataset.dn,n=NUM[k];if(!n)return;n.set(CW.clampN(+n.get()+(b.dataset.up?n.st:-n.st),n.lo,n.hi,n.rd||n.st));saveD();after()});
-  root.addEventListener('change',e=>{const k=e.target.dataset.nk,n=NUM[k];if(!n)return;n.set(CW.clampN(e.target.value,n.lo,n.hi,n.rd||n.st));saveD();after()})}
+function setNum(n,x){const hi=n.hi,lo=n.lo,v=CW.clampN(x,lo,hi,n.rd||n.st);if(+x>hi+1e-9&&!D.free&&+n.get()>=hi-1e-9)toast(`これ以上は上げられません（上限 ${hi}）`);else if(+x>hi+1e-9)toast(`上限の ${hi} にしました`);n.set(v)}
+function bindNum(root,after){root.addEventListener('click',e=>{const b=e.target.closest('[data-up],[data-dn]');if(!b)return;const k=b.dataset.up||b.dataset.dn,n=NUM[k];if(!n)return;setNum(n,+n.get()+(b.dataset.up?n.st:-n.st));saveD();after()});
+  root.addEventListener('change',e=>{const k=e.target.dataset.nk,n=NUM[k];if(!n)return;setNum(n,e.target.value);saveD();after()})}
+
+/* ---------- バランス上限（画面での作成時のみ。JSエディタは自由） ---------- */
+const BAL={
+ WB:[8,16,30,55,95,160],MUL:{atk:1,hp:5,def:.6},PT:{atk:1.4,hp:1.3,def:1.4},W:{atk:1.5,hp:1,def:1},BUD:2.8,
+ CN:{dmg:3.95,multi:3.48,heal:9,shield:28,delay:2.7,drain:48,atkbuf:34.4,critbuf:25,defbuf:22.5,ctcut:2},
+ CU:{dmg:78,multi:48.7,heal:29,shield:40,delay:3.7,drain:60,atkbuf:183.4,critbuf:56.25,defbuf:35.75,ctcut:5}};
+const fl=(x,st)=>+(Math.floor(x/st+1e-9)*st).toFixed(2);
+BAL.unit=(r,z)=>BAL.WB[r]*(z?1+.025*(CW.CAP[r]-1):1);
+BAL.su=(k,z)=>BAL.unit(D.r,z)*BAL.MUL[k];
+BAL.cost=(z,skip)=>CW.ST.reduce((s,[k])=>k===skip?s:s+BAL.W[k]*D.st[k][z]/BAL.su(k,z),0);
+BAL.sCap=(k,z)=>Math.floor(BAL.PT[k]*BAL.su(k,z));
+BAL.sHi=(k,z)=>{const rem=BAL.BUD-BAL.cost(z,k);let hi=Math.floor(Math.max(0,Math.min(BAL.PT[k],rem/BAL.W[k]))*BAL.su(k,z));if(z===0)hi=Math.min(hi,D.st[k][1]);return Math.max(0,hi)};
+BAL.fitStats=()=>{[1,0].forEach(z=>{CW.ST.forEach(([k])=>{D.st[k][z]=Math.max(0,Math.min(D.st[k][z],BAL.sCap(k,z)))});const c=BAL.cost(z);if(c>BAL.BUD){const f=BAL.BUD/c;CW.ST.forEach(([k])=>D.st[k][z]=Math.floor(D.st[k][z]*f))}});
+  CW.ST.forEach(([k])=>{if(D.st[k][0]>D.st[k][1])D.st[k][0]=D.st[k][1]})};
+/* スキル */
+BAL.m=()=>CW.SM[D.r];
+BAL.fcap=t=>{const u=D.r>=5,b=(u?BAL.CU:BAL.CN)[t],m=u?2.6:BAL.m();return t==='delay'||t==='ctcut'?Math.min(t==='delay'?6:99,b*Math.sqrt(m)):b*m};
+BAL.ncap=()=>D.r>=5?40:Math.round(12*(1+(BAL.m()-1)*.6));
+BAL.pow=f=>f.t==='multi'?f.v*f.n:/buf$/.test(f.t)?f.v*f.dur/8:f.v;
+BAL.frac=f=>BAL.pow(f)/BAL.fcap(f.t);
+BAL.used=skip=>D.sk.fx.reduce((s,f,i)=>i===skip?s:s+BAL.frac(f),0);
+BAL.bud=()=>{const u=D.r>=5,F=u?2:1.5,rate=u?1.5:1.2,tm=D.sk.tr.type==='hit'?.35:1;return Math.min(F,rate*tm*D.sk.ct/10)};
+BAL.ctMin=()=>D.r>=5?5:6;BAL.fxMax=()=>D.r>=5?3:2;BAL.durMax=15;
+BAL.trLo=(type,a)=>type==='every'?3:type==='combo'?8:type==='win'&&a==='n'?3:1;
+BAL.trHi=(type,a,hi)=>type==='win'&&a==='s'?Math.min(hi,(D.sk.tr.n||3)+2):hi;
+BAL.spec=(t,a)=>CW.FX[t].a.find(x=>x[0]===a);
+/* 効果 i の引数 a の上限 */
+BAL.fHi=(i,a)=>{const f=D.sk.fx[i],[,lo,hi,st]=BAL.spec(f.t,a),P=Math.max(0,Math.min(1,BAL.bud()-BAL.used(i)))*BAL.fcap(f.t);let h;
+  if(f.t==='multi')h=a==='n'?Math.min(BAL.ncap(),Math.floor(P/f.v)):P/f.n;
+  else if(/buf$/.test(f.t))h=a==='dur'?Math.min(BAL.durMax,P*8/f.v):Math.min(P*8/f.dur,BAL.fcap(f.t)*8/5);
+  else h=P;
+  return Math.max(lo,Math.min(hi,fl(h,st)))};
+BAL.fitFx=(i,P)=>{const f=D.sk.fx[i],cap=BAL.fcap(f.t);if(f.t==='multi')f.n=Math.min(f.n,BAL.ncap());if(f.dur)f.dur=Math.min(f.dur,BAL.durMax);
+  const lim=Math.min(cap,P);const p=BAL.pow(f);if(p>lim){const[,lo,,st]=BAL.spec(f.t,'v');f.v=Math.max(lo,fl(f.v*lim/p,st))}};
+BAL.fitSkill=()=>{const s=D.sk,tr=s.tr;CW.TR[tr.type].a.forEach(([a,lo,hi])=>{tr[a]=Math.min(BAL.trHi(tr.type,a,hi),Math.max(BAL.trLo(tr.type,a),tr[a]))});
+  s.ct=Math.max(BAL.ctMin(),s.ct);if(s.fx.length>BAL.fxMax())s.fx.length=BAL.fxMax();
+  s.fx.forEach((f,i)=>BAL.fitFx(i,Infinity));const u=BAL.used(),b=BAL.bud();if(u>b)s.fx.forEach((f,i)=>BAL.fitFx(i,BAL.pow(f)*b/u))};
+BAL.rescale=(o,n)=>{CW.ST.forEach(([k])=>[0,1].forEach(z=>D.st[k][z]=Math.round(D.st[k][z]*BAL.unit(n,z)/BAL.unit(o,z))));
+  const caps=D.sk.fx.map(f=>BAL.fcap(f.t));D.r=n;D.sk.fx.forEach((f,i)=>{const st=BAL.spec(f.t,'v')[3],c=BAL.fcap(f.t)/caps[i];if(f.t==='multi'){f.n=Math.max(1,Math.round(f.n*Math.sqrt(c)));f.v=fl(f.v*Math.sqrt(c),st)||.1}else f.v=Math.max(BAL.spec(f.t,'v')[1],fl(f.v*c,st))});D.r=o};
+BAL.fit=()=>{if(D.free)return;BAL.fitStats();BAL.fitSkill()};
+BAL.bar=(p,lab,extra)=>`<div class="bud"><div class="budl"><span>${lab}</span><b class="${p>100.5?'ov':''}">${Math.round(p)}%</b></div><div class="budb"><i style="width:${Math.min(100,p)}%"></i></div>${extra?`<div class="small">${extra}</div>`:''}</div>`;
+function freeNote(){return D.free?`<div class="freen">JSエディタで設定した値のため、上限は適用されていません。<button class="btn sm" data-unfree="1">上限を適用する</button></div>`:''}
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-unfree]'))return;if(!await ask('本編の正規武器と同じ上限に合わせて数値を調整しますか？'))return;D.free=false;BAL.fit();saveD();go(PAGE);toast('上限を適用しました')});
 
 /* ---------- ステータス ---------- */
 function curve(){const c=$('grCv'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.strokeStyle='#333';x.lineWidth=1;x.strokeRect(.5,.5,W-1,H-1);
@@ -319,32 +377,37 @@ function renderStat(){$('nmIn').value=D.name;const cap=CW.CAP[D.r];
   $('tyBox').innerHTML=CW.TY.map((n,i)=>`<button class="chip${D.t===i?' on':''}" data-ty="${i}">${n}</button>`).join('');
   $('rrBox').innerHTML=CW.RN.map((n,i)=>`<button class="chip rr${D.r===i?' on':''}" data-rr="${i}" style="--rc:${CW.RC[i]}">${n}</button>`).join('');
   $('capNote').textContent=`最大レベル：Lv${cap}（${CW.RN[D.r]}）`;$('lvMax').textContent='Lv'+cap;
-  $('stBox').innerHTML=CW.ST.map(([k,n,,lo,hi])=>{[0,1].forEach(z=>NUM[`st.${k}.${z}`]={get:()=>D.st[k][z],set:v=>D.st[k][z]=Math.round(v),lo,hi,st:10,rd:1});
-    return `<tr><td>${n}</td><td>${numIn(`st.${k}.0`,D.st[k][0],lo,hi,10,90)}</td><td>${numIn(`st.${k}.1`,D.st[k][1],lo,hi,10,90)}</td></tr>`}).join('');
+  $('stFree').innerHTML=freeNote();
+  $('stBox').innerHTML=CW.ST.map(([k,n,,lo,hi])=>{[0,1].forEach(z=>NUM[`st.${k}.${z}`]={get:()=>D.st[k][z],set:v=>{D.st[k][z]=Math.round(v);if(z===1&&D.st[k][0]>D.st[k][1])D.st[k][0]=D.st[k][1]},lo,get hi(){return D.free?hi:BAL.sHi(k,z)},st:10,rd:1});
+    const cp=z=>D.free?'':`<div class="small capn">上限 ${BAL.sCap(k,z)}</div>`;
+    return `<tr><td>${n}</td><td>${numIn(`st.${k}.0`,D.st[k][0],lo,hi,10,90)}${cp(0)}</td><td>${numIn(`st.${k}.1`,D.st[k][1],lo,hi,10,90)}${cp(1)}</td></tr>`}).join('');
+  $('stBud').innerHTML=D.free?'':BAL.bar(BAL.cost(0)/BAL.BUD*100,'ステータス配分（Lv1）')+BAL.bar(BAL.cost(1)/BAL.BUD*100,`ステータス配分（Lv${cap}）`,'攻撃力・HP・防御力の合計の上限です。攻撃力は他より多くの配分を使います。');
   $('grBox').innerHTML=Object.entries(CW.GR).map(([k,[n,d]])=>`<button class="chip${D.gr===k?' on':''}" data-gr="${k}" title="${d}">${n}</button>`).join('')+`<span class="small" style="margin-left:6px">${CW.GR[D.gr][1]}</span>`;
   const d=defNow(),mid=Math.max(1,Math.round(cap/2));$('stPrev').innerHTML=`<tr><th></th><th>Lv1</th><th>Lv${mid}</th><th>Lv${cap}</th></tr>`+CW.ST.map(([k,n])=>`<tr><td>${n}</td>${[1,mid,cap].map(l=>`<td>${CW.statAt(d,k,l)}</td>`).join('')}</tr>`).join('');
   curve();drawPrev()}
 $('nmIn').addEventListener('input',e=>{D.name=CW.clean(e.target.value).slice(0,CW.NAMEMAX);saveD()});
 $('p_stat').addEventListener('click',e=>{const t=e.target.closest('[data-ty]'),r=e.target.closest('[data-rr]'),g=e.target.closest('[data-gr]');
-  if(t)D.t=+t.dataset.ty;else if(r)D.r=+r.dataset.rr;else if(g)D.gr=g.dataset.gr;else return;saveD();renderStat()});
+  if(t)D.t=+t.dataset.ty;else if(r){const o=D.r,n=+r.dataset.rr;if(!D.free&&o!==n)BAL.rescale(o,n);D.r=n;BAL.fit()}else if(g)D.gr=g.dataset.gr;else return;saveD();renderStat()});
 bindNum($('p_stat'),()=>renderStat());
 
 /* ---------- スキル ---------- */
 function fill2(j,obj,spec,pre){return esc(j).replace(/\{(\w+)\}/g,(_,a)=>{const sp=spec.find(x=>x[0]===a);return numIn(pre+a,obj[a],sp[1],sp[2],sp[3])})}
 function renderSkill(){const s=D.sk;$('skN').value=s.n;
   $('trBox').innerHTML=Object.entries(CW.TR).map(([k,T])=>`<button class="chip${s.tr.type===k?' on':''}" data-tr="${k}">${T.k}</button>`).join('');
-  const T=CW.TR[s.tr.type];T.a.forEach(([a,lo,hi,st])=>NUM['tr.'+a]={get:()=>s.tr[a],set:v=>s.tr[a]=v,lo,hi,st});
+  $('skFree').innerHTML=freeNote();const T=CW.TR[s.tr.type];T.a.forEach(([a,lo,hi,st])=>NUM['tr.'+a]={get:()=>s.tr[a],set:v=>{s.tr[a]=v;if(!D.free)BAL.fitSkill()},get lo(){return D.free?lo:BAL.trLo(s.tr.type,a)},get hi(){return D.free?hi:BAL.trHi(s.tr.type,a,hi)},st});
   $('trDet').innerHTML='発動条件：'+fill2(T.j,s.tr,T.a,'tr.');
-  NUM.ct={get:()=>s.ct,set:v=>s.ct=v,lo:CW.CT[0],hi:CW.CT[1],st:.5};$('ctBox').innerHTML=`CT ${numIn('ct',s.ct,CW.CT[0],CW.CT[1],.5)} 秒 <span class="small">（一度発動してから次に発動できるまでの時間）</span>`;
-  $('fxList').innerHTML=s.fx.map((f,i)=>{const F=CW.FX[f.t];F.a.forEach(([a,lo,hi,st])=>NUM[`fx${i}.${a}`]={get:()=>s.fx[i][a],set:v=>s.fx[i][a]=v,lo,hi,st});
+  NUM.ct={get:()=>s.ct,set:v=>{s.ct=v;if(!D.free)BAL.fitSkill()},get lo(){return D.free?CW.CT[0]:BAL.ctMin()},hi:CW.CT[1],st:.5};$('ctBox').innerHTML=`CT ${numIn('ct',s.ct,CW.CT[0],CW.CT[1],.5)} 秒 <span class="small">（一度発動してから次に発動できるまでの時間）</span>`;
+  $('fxList').innerHTML=s.fx.map((f,i)=>{const F=CW.FX[f.t];F.a.forEach(([a,lo,hi,st])=>NUM[`fx${i}.${a}`]={get:()=>s.fx[i][a],set:v=>s.fx[i][a]=v,lo,get hi(){return D.free?hi:BAL.fHi(i,a)},st});
     return `<div class="fxc" style="--bc:${F.c}"><b>${F.k}</b><span class="fxt">${fill2(F.j,f,F.a,`fx${i}.`)}</span><button class="x" data-rm="${i}" title="削除">✕</button></div>`}).join('')||'<p class="small">下のボタンから効果を追加してください</p>';
-  const full=s.fx.length>=CW.GUIFX;$('fxAdd').innerHTML=Object.entries(CW.FX).map(([k,F])=>`<button class="pblk" data-addfx="${k}" style="--bc:${F.c}" ${full?'disabled':''}>＋ ${F.k}</button>`).join('');
-  $('fxNote').textContent=full?`効果は${CW.GUIFX}個までです（JSエディタでは${CW.MAXFX}個まで設定できます）`:`あと${CW.GUIFX-s.fx.length}個追加できます`;
+  const mx=D.free?CW.GUIFX:BAL.fxMax(),full=s.fx.length>=mx;$('fxAdd').innerHTML=Object.entries(CW.FX).map(([k,F])=>`<button class="pblk" data-addfx="${k}" style="--bc:${F.c}" ${full?'disabled':''}>＋ ${F.k}</button>`).join('');
+  $('fxNote').textContent=full?`${D.free?'':CW.RN[D.r]+'の'}効果は${mx}個までです（JSエディタでは${CW.MAXFX}個まで設定できます）`:`あと${mx-s.fx.length}個追加できます`;
+  $('skBud').innerHTML=D.free?'':BAL.bar(BAL.used()/BAL.bud()*100,'スキルパワー',(()=>{const u=D.r>=5,full=Math.ceil((u?2:1.5)/((u?1.5:1.2)*(s.tr.type==='hit'?.35:1))*10);return s.ct>=full?'CTが十分に長いため、使えるスキルパワーは最大です。':`CTが長いほど、強い効果を付けられます（CT${full}秒以上で最大）。`+(s.tr.type==='hit'?'被ダメージ時は発動しやすいため控えめになります。':'')})());
   $('skDesc').innerHTML=s.fx.length?`<b>${esc(s.n||'名もなき技')}</b>　CT${s.ct}秒<br>${esc(CW.desc(defNow()))}`:'効果を設定してください'}
 $('skN').addEventListener('input',e=>{D.sk.n=CW.clean(e.target.value).slice(0,CW.NAMEMAX);saveD()});
 $('p_skill').addEventListener('click',e=>{const s=D.sk,t=e.target.closest('[data-tr]'),a=e.target.closest('[data-addfx]'),rm=e.target.closest('[data-rm]');
-  if(t){const k=t.dataset.tr;s.tr={type:k};CW.TR[k].a.forEach(([x,,,,d])=>s.tr[x]=d)}
-  else if(a){if(s.fx.length>=CW.GUIFX)return;const F=CW.FX[a.dataset.addfx],o={t:a.dataset.addfx};F.a.forEach(([x,,,,d])=>o[x]=d);s.fx.push(o)}
+  if(t){const k=t.dataset.tr;s.tr={type:k};CW.TR[k].a.forEach(([x,,,,d])=>s.tr[x]=d);if(!D.free)BAL.fitSkill()}
+  else if(a){if(s.fx.length>=(D.free?CW.GUIFX:BAL.fxMax()))return;const F=CW.FX[a.dataset.addfx],o={t:a.dataset.addfx};F.a.forEach(([x,,,,d])=>o[x]=d);
+    if(!D.free){const rem=BAL.bud()-BAL.used();if(rem<.05)return toast('スキルパワーが足りません（CTを長くするか、他の効果を弱めてください）',1);s.fx.push(o);BAL.fitFx(s.fx.length-1,rem*BAL.fcap(o.t))}else s.fx.push(o)}
   else if(rm)s.fx.splice(+rm.dataset.rm,1);else return;saveD();renderSkill()});
 bindNum($('p_skill'),()=>renderSkill());
 
@@ -468,7 +531,7 @@ async function livePrev(){const my=++LT;const r=await runJS(TA.value);if(my!==LT
 let LPT=0;TA.addEventListener('input',()=>{D.js=TA.value;saveD();edSync();clearTimeout(LPT);LPT=setTimeout(livePrev,500);acUpdate()});
 $('runB').onclick=()=>{if(!LAST)return;const o=LAST.o;D.name=o.name;D.t=o.t;D.r=o.r;D.gr=o.g;D.st=o.st;D.sk={n:o.sk.n,tr:o.sk.tr,ct:o.sk.ct,fx:o.sk.fx};
   if(LAST.img){const n=LAST.img.n,N=SIZES.find(s=>s>=n)||64,off=Math.floor((N-n)/2);pushUndo();D.N=N;D.g=Array(N*N).fill(-1);LAST.img.px.forEach((c,i)=>{if(c)D.g[(off+Math.floor(i/n))*N+off+i%n]=colIdx(c)})}
-  D.js=TA.value;D.jsSig=sig();saveD();drawPrev();out(`✔ 武器に反映しました：${o.name}（${CW.RN[o.r]} / ${CW.TY[o.t]}）`,'ok');toast('武器に反映しました')};
+  D.free=true;D.js=TA.value;D.jsSig=sig();saveD();drawPrev();out(`✔ 武器に反映しました：${o.name}（${CW.RN[o.r]} / ${CW.TY[o.t]}）`,'ok');toast('武器に反映しました')};
 
 /* --- 入力補完 --- */
 const AC=[
