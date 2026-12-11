@@ -79,13 +79,42 @@ h2{font-size:20px;font-weight:normal;letter-spacing:.12em;margin-bottom:4px}.lea
 .bud{margin-top:10px}.budl{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}.budl b{font-weight:normal;color:var(--fg)}.budl b.ov{color:#ff3b3b}
 .budb{height:8px;border:2px solid var(--faint);margin:3px 0}.budb i{display:block;height:100%;background:var(--sel)}.capn{font-size:11px;margin-top:2px}
 .freen{border:2px solid #ff8a1f;padding:8px 10px;margin-bottom:10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}body[data-ui=top] #topB,body[data-ui=top] #tabs{display:none}
+.topsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.topc{background:#000;color:var(--fg);border:4px solid var(--fg);padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;font:inherit;cursor:pointer;text-align:center}
+.topc:hover{border-color:var(--sel);color:var(--sel)}.topc b{font-size:22px;font-weight:normal}.topc .small{line-height:1.6}.ticon canvas{width:96px;height:96px;image-rendering:pixelated;display:block}
+.pstage{position:relative;height:320px;background:linear-gradient(#141428,#22223a 70%,#2b2b45 70%);border:2px solid var(--faint);overflow:hidden;user-select:none}
+.ppet{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);cursor:pointer;touch-action:none}.ppet img{width:calc(110px*var(--pw,1));image-rendering:pixelated;display:block;transform-origin:50% 100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.pshadow{position:absolute;left:50%;bottom:20%;width:110px;height:14px;margin-left:-55px;background:rgba(0,0,0,.35);border-radius:50%}.pshint{position:absolute;left:8px;bottom:6px}
+.pbub{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);white-space:nowrap;background:#fff;color:#1a1028;border:3px solid #1a1028;padding:3px 10px;font-size:15px;font-weight:bold;pointer-events:none;z-index:6;animation:pbub 1.5s ease both}
+.pbub::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#1a1028}.pbub.red{background:#ffe0e0;color:#a00}.pbub.pink{background:#ffe6f2;color:#c2185b}
+@keyframes pbub{0%{opacity:0;translate:0 8px}12%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -6px}}
+.pht{position:absolute;bottom:45%;color:#ff5fa2;font-size:22px;font-style:normal;animation:pht 1.4s ease-out both;pointer-events:none}@keyframes pht{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.2)}}
+.rx-hop2{animation:rxhop2 .6s ease!important}.rx-jump{animation:rxjump .55s cubic-bezier(.3,.7,.4,1)!important}.rx-grr{animation:rxgrr .9s steps(12)!important;filter:drop-shadow(0 0 8px rgba(255,40,40,.8)) brightness(.9) sepia(.4) hue-rotate(-30deg)!important}
+.rx-tilt{animation:rxtilt 1.1s ease!important}.rx-spin{animation:rxspin .6s ease!important}.rx-shake{animation:rxshake .6s steps(10)!important}.rx-stare{animation:rxstare 1.1s ease!important}.rx-bounce{animation:rxbounce .9s ease!important}.rx-slump{animation:rxslump 1.1s ease!important}
+@keyframes rxhop2{0%,50%,100%{translate:0 0}25%{translate:0 -22%}75%{translate:0 -12%}}
+@keyframes rxjump{0%,100%{translate:0 0;scale:1}15%{scale:1.1 .85}50%{translate:0 -45%;scale:.92 1.1}85%{scale:1.08 .92}}
+@keyframes rxgrr{0%,100%{translate:0 0}25%{translate:-2px 0}50%{translate:2px 1px}75%{translate:-1px -1px}}
+@keyframes rxtilt{0%,100%{rotate:0deg}30%,70%{rotate:-14deg}}
+@keyframes rxspin{0%{rotate:0deg;translate:0 0}50%{translate:0 -18%}100%{rotate:360deg;translate:0 0}}
+@keyframes rxshake{0%,100%{translate:0 0}20%,60%{translate:-6% 0}40%,80%{translate:6% 0}}
+@keyframes rxstare{0%,100%{scale:1}20%,80%{scale:1.12}}
+@keyframes rxbounce{0%,33%,66%,100%{translate:0 0}16%,50%,83%{translate:0 -16%}}
+@keyframes rxslump{0%,100%{scale:1;translate:0 0}40%,70%{scale:1.08 .86;translate:0 7%}}
+.prow{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.prow input[type=text]{flex:1;min-width:150px}.prow select{max-width:220px}.pno{color:var(--dim);width:16px}
+.pck{font-size:13px;display:flex;align-items:center;gap:3px;color:var(--dim)}.pck input{width:auto}.prow .x{color:var(--dim);width:26px;height:26px;border:2px solid var(--faint);background:none;cursor:pointer;font:inherit}.prow .x:hover{color:var(--ng);border-color:var(--ng)}
+.stick{position:sticky;top:0;align-self:start}
 /* mine */
 .mrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--faint)}.micon{width:56px;height:56px;display:grid;place-items:center;border:3px solid var(--rc);flex:none}.micon canvas{width:44px;height:44px;image-rendering:pixelated}
 .minfo{flex:1}.code{color:var(--sel);letter-spacing:.08em}
 </style></head><body>
-<header><div class="logo">武器メーカー<small>タイプダンジョンズ　オリジナル武器の作成</small></div></header>
+<header><div class="logo" id="logoT">武器メーカー<small id="logoS">タイプダンジョンズ　オリジナル武器の作成</small></div><button class="btn sm" id="topB" data-go="top">◀ トップへ</button></header>
 <div id="main">
-<section class="pg" id="p_draw" hidden><h2>画像</h2><p class="lead">ドット絵を描くか、画像を読み込んで編集します（最大64×64）。右上向きに描くと、ゲーム内の武器と向きが揃います。</p>
+<section class="pg" id="p_top" hidden><h2>何を作る？</h2><p class="lead">作りたいものを選んでください。作ったものはシリアルコードにして、ゲームで受け取れます。</p>
+ <div class="topsel"><button class="topc" data-mode="w"><b>武器を作る</b><span class="small">見た目・ステータス・固有スキルを決めて、オリジナル武器を作ります。JSエディタでの上級編集もできます。</span></button>
+ <button class="topc" data-mode="p"><b>ペットを作る</b><span class="small">見た目・名前・鳴き声、クリックした時やバトル中のセリフとモーションを決めて、オリジナルペットを作ります。</span></button></div>
+ <div class="pane" style="margin-top:16px"><div class="tag">これまでに作ったもの</div><div id="topMine" class="small"></div></div></section>
+
+<section class="pg" id="p_draw" hidden><h2>画像</h2><p class="lead" id="drawLead"></p>
  <div class="drawwrap"><div class="pane" id="cvBox"><canvas id="cv" width="480" height="480"></canvas></div>
  <div class="pane"><div class="tools">
   <button class="tool" data-tool="pen">ペン</button><button class="tool" data-tool="erase">消しゴム</button><button class="tool" data-tool="fill">塗りつぶし</button><button class="tool" data-tool="pick">スポイト</button>
@@ -109,7 +138,19 @@ h2{font-size:20px;font-weight:normal;letter-spacing:.12em;margin-bottom:4px}.lea
    <div class="sec"><div class="tag">発動条件</div><div class="chips" id="trBox"></div><div id="trDet"></div><div id="ctBox"></div></div></div>
  <div class="pane"><div class="tag">効果</div><div id="fxList"></div><div class="small" id="fxNote"></div><div id="fxAdd"></div><div id="skBud"></div><div id="skDesc"></div></div></div></section>
 
-<section class="pg" id="p_done" hidden><h2>完成</h2><p class="lead">内容を確認して、シリアルコードを発行します。コードは何人でも使えます（1アカウント1回）。</p>
+<section class="pg" id="p_pinfo" hidden><h2>プロフィール</h2><p class="lead">ペットの名前・大きさ・鳴き声を決めます。右のペットをクリックすると、ゲームと同じように反応します。</p>
+ <div class="g2"><div class="pane"><div class="tag">名前（12文字まで）</div><input type="text" id="pnIn" maxlength="12" placeholder="例：もちうさ">
+   <div class="sec"><div class="tag">大きさ</div><div class="chips" id="pszBox"></div></div>
+   <div class="sec"><div class="tag">鳴き声（押すと音が鳴ります）</div><div class="chips" id="pvoBox"></div></div>
+   <div class="sec"><div class="tag">おなかがすいた時のセリフ（20文字まで）</div><div class="prow"><input type="text" id="phgIn" maxlength="20" placeholder="例：おなかすいた…"><button class="btn sm" id="phgB">▶</button></div></div></div>
+ <div class="pane"><div class="tag">プレビュー</div><div id="pStage1"></div></div></div></section>
+
+<section class="pg" id="p_pline" hidden><h2>セリフ・モーション</h2><p class="lead">クリックした時は、登録したものからランダムで1つ反応します。▶ で動きを確認できます。セリフは20文字までです。</p>
+ <div class="g2"><div class="pane"><div class="tag">クリックした時 <span id="prxNote"></span></div><div class="small" style="margin-bottom:6px">♥：ハートが出ます　鳴く：鳴き声が鳴ります</div><div id="prxList"></div><button class="btn sm" id="prxAdd">＋ 追加</button>
+   <div class="sec"><div class="tag" style="font-size:14px;color:var(--fg)">バトル中</div><div id="pbtBox"></div></div></div>
+ <div class="pane stick"><div class="tag">プレビュー</div><div id="pStage2"></div></div></div></section>
+
+<section class="pg" id="p_done" hidden><h2>完成</h2><p class="lead" id="doneLead">内容を確認して、シリアルコードを発行します。コードは何人でも使えます（1アカウント1回）。</p>
  <div class="g2"><div class="pane" id="card"></div>
   <div class="pane"><div class="tag">チェック</div><ul id="chk"></ul><div class="tag">作者名（任意・12文字まで）</div><input type="text" id="nickIn" maxlength="12" placeholder="ニックネーム" style="width:100%">
    <div style="margin-top:14px"><button class="btn pri big" id="mkB">▶ シリアルコードを発行</button></div>
@@ -144,7 +185,7 @@ h2{font-size:20px;font-weight:normal;letter-spacing:.12em;margin-bottom:4px}.lea
 
 <section class="pg" id="p_mine" hidden><h2>発行履歴</h2><p class="lead">この端末で発行したシリアルコードの一覧です。</p><div class="pane" id="mineList"></div></section>
 </div>
-<nav class="cmd" id="tabs"><button data-go="draw">画像</button><button data-go="stat">ステータス</button><button data-go="skill">スキル</button><button data-go="done">完成</button><button data-go="code">JSエディタ</button><button data-go="mine">発行履歴</button></nav>
+<nav class="cmd" id="tabs"></nav>
 <div id="toast"></div><div id="askBox" hidden><div class="askin"><p id="askMsg"></p><div class="edbar" style="justify-content:center"><button class="btn" id="askNg">やめる</button><button class="btn pri" id="askOk">OK</button></div></div></div>
 <script>
 /* ===== オリジナル武器（CW）共通ルール v2：メーカーとゲームで同じものを使う ===== */
@@ -216,8 +257,35 @@ CW.san=(d0,maxfx)=>{const E=[];let d;try{d=typeof d0==='string'?JSON.parse(d0):J
 /* 絵を表示する */
 CW.toCanvas=(px,scale)=>{const S=Math.max(px.w,px.h,1),sc=scale||1,c=document.createElement('canvas');c.width=S*sc;c.height=S*sc;const x=c.getContext('2d'),ox=Math.floor((S-px.w)/2),oy=Math.floor((S-px.h)/2);
   for(let j=0;j<px.h;j++)for(let i=0;i<px.w;i++){const ch=px.d[j*px.w+i];if(ch==='.'||ch==null)continue;x.fillStyle=px.p[CW.IX.indexOf(ch)]||'#000';x.fillRect((ox+i)*sc,(oy+j)*sc,sc,sc)}return c};
+/* ===== オリジナルペット（共通ルール） ===== */
+CW.PM={hop2:['ぴょん','小さく2回はねる'],jump:['ジャンプ','大きく跳ぶ'],bounce:['ぴょんぴょん','3回はねる'],spin:['くるっ','1回転する'],tilt:['かしげる','首をかしげる'],shake:['ふりふり','左右にゆれる'],stare:['じっ','ぐっと近づく'],grr:['うなる','赤く光ってふるえる'],slump:['しょんぼり','ぺたんとつぶれる']};
+CW.PV={none:'なし',roar:'がおー',bark:'ワンワン',chirp:'ぴよぴよ',bub:'ぷくぷく',moo:'ブォー',puff:'ふしゅー',whine:'クゥ〜ン'};
+CW.PSZ=[['小',.8],['中',1],['大',1.25]];
+CW.PNAMEMAX=12;CW.PTXT=20;CW.PRXMAX=8;CW.PBTMAX=4;
+CW.pexact=(px)=>{const c=document.createElement('canvas');c.width=px.w;c.height=px.h;const x=c.getContext('2d');for(let j=0;j<px.h;j++)for(let i=0;i<px.w;i++){const ch=px.d[j*px.w+i];if(ch==='.'||ch==null)continue;x.fillStyle=px.p[CW.IX.indexOf(ch)]||'#000';x.fillRect(i,j,1,1)}return c};
+CW.chkPx=(p,E)=>{p=p||{};const w=Math.floor(+p.w),h=Math.floor(+p.h),pal=(p.p||[]).filter(c=>/^#[0-9a-fA-F]{6}$/.test(c)).slice(0,CW.PALMAX),dd=String(p.d||'');
+  if(!(w>=1&&w<=CW.PXMAX&&h>=1&&h<=CW.PXMAX)||dd.length!==w*h)E.push('画像データが不正です');
+  else{let n=0;for(const ch of dd){if(ch==='.')continue;const i=CW.IX.indexOf(ch);if(i<0||i>=pal.length){E.push('画像の色データが不正です');break}n++}if(n<4)E.push('画像を描いてください')}
+  return{w,h,p:pal,d:dd}};
+CW.psan=d0=>{const E=[];let d;try{d=typeof d0==='string'?JSON.parse(d0):JSON.parse(JSON.stringify(d0))}catch(e){return{ok:false,err:['データが壊れています']}}
+  if(!d||typeof d!=='object')return{ok:false,err:['データがありません']};
+  const T=x=>CW.clean(x).slice(0,CW.PTXT);
+  const o={v:1,id:CW.clean(d.id).replace(/[^0-9A-Za-z]/g,'').slice(0,24),name:CW.clean(d.name).slice(0,CW.PNAMEMAX),by:CW.clean(d.by).slice(0,12),sz:[0,1,2].includes(+d.sz)?+d.sz:1,vo:CW.PV[d.vo]?d.vo:'none',hg:T(d.hg)||'おなかすいた…'};
+  if(!o.name)E.push('ペットの名前がありません');
+  o.px=CW.chkPx(d.px,E);
+  o.rx=(Array.isArray(d.rx)?d.rx:[]).slice(0,CW.PRXMAX).map(r=>({t:T(r&&r.t),a:CW.PM[r&&r.a]?r.a:'hop2',h:r&&r.h?1:0,s:r&&r.s===0?0:1})).filter(r=>r.t);
+  if(!o.rx.length)E.push('クリックした時のセリフを1つ以上設定してください');
+  const L=a=>(Array.isArray(a)?a:[]).slice(0,CW.PBTMAX).map(T).filter(Boolean);
+  o.win=L(d.win);o.hurt=L(d.hurt);o.boss=T(d.boss);
+  if(!o.win.length)E.push('敵を倒した時のセリフを1つ以上設定してください');
+  if(!o.hurt.length)E.push('ダメージを受けた時のセリフを1つ以上設定してください');
+  if(!o.boss)E.push('ボスが出た時のセリフを設定してください');
+  return{ok:!E.length,err:E,def:o}};
+/* 鳴き声（ゲームとメーカーの両方にある効果音関数を使う） */
+CW.voice=(vo,k)=>{const F={roar:[()=>roarSE(),()=>{roarSE(1);grrSE()}],bark:[()=>{barkSE(0,0,.8);barkSE(0,.18,.8)},()=>grrSE()],chirp:[()=>chirpSE(2),()=>chirpSE(1)],bub:[()=>bubSE(),()=>bubSE(1)],
+  moo:[()=>mooSE(),()=>mooSE(1)],puff:[()=>puffSE(),()=>{puffSE();grrSE()}],whine:[()=>whineSE(),()=>grrSE()]}[vo];return F?F[k||0]:null};
 
-/* ===== 武器メーカー v3 ===== */
+/* ===== 武器・ペットメーカー ===== */
 const FBK={key:'AIzaSyDClAr5V2VjZyvmhSX3s8sCCekjdynwen0',project:'type-dungeons-cloud'};
 const FSB=`https://firestore.googleapis.com/v1/projects/${FBK.project}/databases/(default)/documents`;
 const $=id=>document.getElementById(id);
@@ -230,12 +298,14 @@ const SIZES=[16,24,32,48,64];
 
 /* ---------- データ ---------- */
 const D0=()=>({name:'',t:0,r:5,st:{atk:[180,620],hp:[250,900],def:[30,100]},gr:'normal',N:32,g:null,cols:PAL0.slice(),sk:{n:'',tr:{type:'every',n:3},ct:8,fx:[{t:'dmg',v:20}]},js:null});
-let D=ST.get('draft',null)||D0();
-if(!D.st||!Array.isArray(D.st.atk))D=D0();if(!CW.GR[D.gr])D.gr='normal';
-if(!SIZES.includes(D.N))D.N=32;if(!D.g||D.g.length!==D.N*D.N)D.g=Array(D.N*D.N).fill(-1);D.cols=D.cols||PAL0.slice();
-let PAGE='draw';
+const P0=()=>({kind:'p',name:'',sz:1,vo:'none',hg:'おなかすいた…',rx:[{t:'やあ！',a:'hop2',h:0,s:1},{t:'えへへ♥',a:'tilt',h:1,s:1},{t:'くるっ！',a:'spin',h:0,s:1}],win:['やったね！','かった〜！'],boss:'つよそう…！',hurt:['いたっ！','うぅ…'],N:32,g:null,cols:PAL0.slice()});
+const fixImg=d=>{if(!SIZES.includes(d.N))d.N=32;if(!d.g||d.g.length!==d.N*d.N)d.g=Array(d.N*d.N).fill(-1);d.cols=d.cols||PAL0.slice();return d};
+let DW=ST.get('draft',null)||D0();if(!DW.st||!Array.isArray(DW.st.atk))DW=D0();if(!CW.GR[DW.gr])DW.gr='normal';fixImg(DW);
+let DP=ST.get('pdraft',null)||P0();if(!Array.isArray(DP.rx))DP=P0();fixImg(DP);
+let D=DW,MODE='w';
+let PAGE='top';
 queueMicrotask(()=>{BAL.fit();saveD()});
-function saveD(){ST.set('draft',D)}
+function saveD(){ST.set(MODE==='p'?'pdraft':'draft',D)}
 const hex2=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
 const dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
 function toPx(){let used=[...new Set(D.g.filter(i=>i>=0))];
@@ -251,9 +321,14 @@ function ask(msg){return new Promise(res=>{const m=$('askBox');$('askMsg').textC
 const colIdx=c=>{c=c.toLowerCase();let i=D.cols.findIndex(x=>x.toLowerCase()===c);if(i<0){D.cols.push(c);i=D.cols.length-1}return i};
 
 /* ---------- ページ ---------- */
-function go(p){PAGE=p;document.querySelectorAll('section.pg').forEach(s=>s.hidden=s.id!=='p_'+p);
+const TABS={w:[['draw','画像'],['stat','ステータス'],['skill','スキル'],['done','完成'],['code','JSエディタ'],['mine','発行履歴']],p:[['draw','画像'],['pinfo','プロフィール'],['pline','セリフ・モーション'],['done','完成'],['mine','発行履歴']]};
+function setMode(m){MODE=m;D=m==='p'?DP:DW;DR.undo=[];DR.col=0;$('logoT').firstChild.textContent=m==='p'?'ペットメーカー':'武器メーカー';$('logoS').textContent=m==='p'?'タイプダンジョンズ　オリジナルペットの作成':'タイプダンジョンズ　オリジナル武器の作成';
+  $('tabs').innerHTML=TABS[m].map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');document.body.dataset.ui=m;go('draw')}
+function go(p){if(p==='top'){PAGE='top';document.body.dataset.ui='top';$('logoT').firstChild.textContent='クリエイター';$('logoS').textContent='タイプダンジョンズ　オリジナル武器・ペットの作成';document.querySelectorAll('section.pg').forEach(s=>s.hidden=s.id!=='p_top');renderTop();$('main').scrollTop=0;return}
+  PAGE=p;document.querySelectorAll('section.pg').forEach(s=>s.hidden=s.id!=='p_'+p);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  ({draw:renderDraw,stat:renderStat,skill:renderSkill,done:renderDone,code:renderCode,mine:renderMine})[p]?.();$('main').scrollTop=0}
+  ({draw:renderDraw,stat:renderStat,skill:renderSkill,done:renderDone,code:renderCode,mine:renderMine,pinfo:renderPInfo,pline:renderPLine})[p]?.();$('main').scrollTop=0}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]');if(m)setMode(m.dataset.mode)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
 /* ---------- 画像 ---------- */
@@ -266,7 +341,7 @@ function drawGrid(){const N=D.N,S=cv.width,c=S/N,B=BGS[BG]||BGS.light;cx.clearRe
   if(c>=6){cx.strokeStyle=B[2];cx.lineWidth=1;cx.beginPath();for(let k=0;k<=N;k++){cx.moveTo(Math.round(k*c)+.5,0);cx.lineTo(Math.round(k*c)+.5,S);cx.moveTo(0,Math.round(k*c)+.5);cx.lineTo(S,Math.round(k*c)+.5)}cx.stroke()}
   if(DR.mirror){cx.strokeStyle='rgba(255,230,0,.7)';cx.lineWidth=2;cx.beginPath();cx.moveTo(S/2,0);cx.lineTo(S/2,S);cx.stroke()}
   drawPrev()}
-function drawPrev(){const px=toPx();document.querySelectorAll('.pvslot').forEach(el=>{el.innerHTML='';el.appendChild(CW.toCanvas(px,1));el.style.setProperty('--rc',CW.RC[D.r])})}
+function drawPrev(){const px=toPx();document.querySelectorAll('.pvslot').forEach(el=>{el.innerHTML='';el.appendChild(CW.toCanvas(px,1));el.style.setProperty('--rc',MODE==='p'?'#ffffff':CW.RC[D.r])});if(MODE==='p')pStageAll()}
 function cellAt(e){const r=cv.getBoundingClientRect(),N=D.N,i=Math.floor((e.clientX-r.left)/r.width*N),j=Math.floor((e.clientY-r.top)/r.height*N);return i>=0&&j>=0&&i<N&&j<N?j*N+i:-1}
 function pushUndo(){DR.undo.push({g:D.g.slice(),N:D.N,cols:D.cols.slice()});if(DR.undo.length>40)DR.undo.shift()}
 function setCell(k,v){if(k<0)return;D.g[k]=v;if(DR.mirror){const N=D.N,i=k%N,j=Math.floor(k/N);D.g[j*N+(N-1-i)]=v}}
@@ -291,8 +366,10 @@ $('flipB').onclick=()=>{pushUndo();const N=D.N,g=D.g.slice();for(let j=0;j<N;j++
 function resize(n){const o=D.N,g=D.g,ng=Array(n*n).fill(-1),off=Math.floor((n-o)/2);for(let j=0;j<o;j++)for(let i=0;i<o;i++){const x=i+off,y=j+off;if(x>=0&&y>=0&&x<n&&y<n)ng[y*n+x]=g[j*o+i]}D.N=n;D.g=ng}
 $('sizeSel').onchange=e=>{const n=+e.target.value;if(n===D.N)return;pushUndo();resize(n);saveD();renderDraw()};
 const SAMPLE=['..............44','.............4a4','............4aa4','...........4aa4.','..........4aa4..','.........4aa4...','........4aa4....','.......4aa4.....','..33..4aa4......','...3364a4.......','....3664........','....6633........','...663.33.......','..663...........','.663............','.33.............'];
-$('sampleB').onclick=async()=>{if(D.g.some(v=>v>=0)&&!await ask('現在の画像を消してサンプルを読み込みますか？'))return;pushUndo();D.cols=PAL0.slice();D.g.fill(-1);const N=D.N,off=Math.floor((N-16)/2),M={'3':8,'4':1,'6':9,'a':16};
-  SAMPLE.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')D.g[(j+off)*N+(i+off)]=M[ch]??0}));saveD();renderDraw()};
+const PSAMPLE=['....1......1....','...141....141...','...1441111441...','..144444444441..','..144444444441..','.14403444430441.','.14400444400441.','.14444466444441.','.1444f6666f4441.','..144f4444f441..','..14444444441...','.1144444444411..','.14114444441141.','.144114444114441','..1441111114411.','...111....111...'];
+function renderTop(){const mine=ST.get('mine',[]);$('topMine').innerHTML=mine.length?`武器 ${mine.filter(m=>m.kind!=='p').length}個・ペット ${mine.filter(m=>m.kind==='p').length}匹のシリアルコードを発行しました。<button class="btn sm" id="topMineB">発行履歴を見る</button>`:'まだありません。';const mb=$('topMineB');if(mb)mb.onclick=()=>{setMode('w');go('mine')}}
+$('sampleB').onclick=async()=>{if(D.g.some(v=>v>=0)&&!await ask('現在の画像を消してサンプルを読み込みますか？'))return;pushUndo();D.cols=PAL0.slice();D.g.fill(-1);const N=D.N,off=Math.floor((N-16)/2),M=MODE==='p'?{'0':3,'1':15,'3':15,'4':7,'6':6,'f':5}:{'3':8,'4':1,'6':9,'a':16};
+  (MODE==='p'?PSAMPLE:SAMPLE).forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')D.g[(j+off)*N+(i+off)]=M[ch]??0}));saveD();renderDraw()};
 $('impB').onclick=()=>$('impF').click();
 $('impF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
   img.onload=()=>{URL.revokeObjectURL(url);importImg(img)};img.onerror=()=>toast('画像を読み込めませんでした',1);img.src=url};
@@ -317,7 +394,7 @@ function exportPNG(k){const N=D.N;if(!D.g.some(v=>v>=0))return toast('書き出�
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=D.g[j*N+i];if(v>=0){x.fillStyle=D.cols[v];x.fillRect(i*k,j*k,k,k)}}
   c.toBlob(b=>{dl(b,fname('.png'));toast('画像を書き出しました')},'image/png')}
 $('expB').onclick=()=>exportPNG(1);
-function renderDraw(){$('sizeSel').value=D.N;renderTools();renderBg();const box=$('cvBox'),avail=Math.min(560,box.clientWidth-16||520,innerHeight-210),c=Math.max(3,Math.floor(avail/D.N));cv.width=cv.height=c*D.N;drawGrid()}
+function renderDraw(){$('drawLead').textContent=MODE==='p'?'ペットのドット絵を描くか、画像を読み込んで編集します（最大64×64）。描いた部分の下の端が、ペットの足元になります。':'ドット絵を描くか、画像を読み込んで編集します（最大64×64）。右上向きに描くと、ゲーム内の武器と向きが揃います。';$('sizeSel').value=D.N;renderTools();renderBg();const box=$('cvBox'),avail=Math.min(560,box.clientWidth-16||520,innerHeight-210),c=Math.max(3,Math.floor(avail/D.N));cv.width=cv.height=c*D.N;drawGrid()}
 addEventListener('resize',()=>{if(PAGE==='draw')renderDraw()});
 
 /* ---------- 数値入力 ---------- */
@@ -416,13 +493,13 @@ function cardHTML(d){const cap=CW.CAP[d.r]||100;return `<div class="ph"><div cla
   <div class="rows2"><div><div class="tag">ステータス（Lv1 → Lv${cap}）</div>${CW.ST.map(([k,n])=>`<div class="rw"><span>${n}</span><b>${CW.statAt(d,k,1)} → ${CW.statAt(d,k,cap)}</b></div>`).join('')}</div>
   <div><div class="tag">追加能力</div><div class="small">受け取った時にランダムで付与（${CW.RN[d.r]}は${d.r}個）</div></div></div>
   <div class="tag" style="margin-top:10px">スキル</div><div class="psk"><b>${esc(d.sk.n||'名もなき技')}</b><span class="uqt">固有</span>　CT${d.sk.ct}秒<br>${esc(CW.desc(d))}</div>`}
-function renderDone(){const d=defNow(),r=CW.san(Object.assign({},d,{id:'X'}),CW.MAXFX);$('card').innerHTML=cardHTML(r.def);drawPrev();$('nickIn').value=ST.get('nick','');
+function renderDone(){if(MODE==='p')return renderPDone();$('doneLead').textContent='内容を確認して、シリアルコードを発行します。コードは何人でも使えます（1アカウント1回）。';const d=defNow(),r=CW.san(Object.assign({},d,{id:'X'}),CW.MAXFX);$('card').innerHTML=cardHTML(r.def);drawPrev();$('nickIn').value=ST.get('nick','');
   $('chk').innerHTML=[[toPx().d.replace(/\./g,'').length>=4,'画像'],[!!D.name,'武器名'],[D.sk.fx.length>0,'スキル効果']].map(([c,t])=>`<li class="${c?'y':'n'}">${c?'[OK]':'[--]'} ${t}</li>`).join('');
   $('mkB').disabled=!r.ok;$('codeOut').hidden=true}
 $('nickIn').addEventListener('input',e=>ST.set('nick',CW.clean(e.target.value).slice(0,12)));
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function rnd(n){const a=crypto.getRandomValues(new Uint8Array(n));let s='';a.forEach(x=>s+=AL[x%32]);return s}
-$('mkB').onclick=async()=>{const d=defNow();d.id=rnd(12);d.by=CW.clean($('nickIn').value).slice(0,12);const r=CW.san(d,CW.MAXFX);if(!r.ok)return toast(r.err[0],1);
+$('mkB').onclick=async()=>{if(MODE==='p')return mkPet();const d=defNow();d.id=rnd(12);d.by=CW.clean($('nickIn').value).slice(0,12);const r=CW.san(d,CW.MAXFX);if(!r.ok)return toast(r.err[0],1);
   const s=rnd(12),code='TD-'+s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12),h=await sha('TDSERIAL:'+code.replace(/[^0-9A-Z]/g,''));
   const rw={cid:'cw_'+r.def.id,multi:true,need:5,msg:`${r.def.by?r.def.by+'さんが作った':''}オリジナル武器「${r.def.name}」`,w:[{cw:r.def}]};
   $('mkB').disabled=true;$('mkB').textContent='発行中…';
@@ -432,6 +509,96 @@ $('mkB').onclick=async()=>{const d=defNow();d.id=rnd(12);d.by=CW.clean($('nickIn
     $('codeTxt').textContent=code;$('codeOut').hidden=false;toast('シリアルコードを発行しました')}
   catch(e){toast(e.message,1)}finally{$('mkB').disabled=false;$('mkB').innerHTML='▶ シリアルコードを発行'}};
 $('copyB').onclick=()=>navigator.clipboard.writeText($('codeTxt').textContent).then(()=>toast('コピーしました'));
+
+/* ---------- ペット：効果音（ゲームと同じ音） ---------- */
+const AU={ctx:null,se:null,opt:{se:true}};
+function auInit(){if(AU.ctx)return;try{AU.ctx=new (window.AudioContext||window.webkitAudioContext)();AU.se=AU.ctx.createGain();AU.se.gain.value=.7;AU.se.connect(AU.ctx.destination)}catch(e){}}
+document.addEventListener('pointerdown',auInit,{once:false,capture:true});
+function tone(type,f,t,dur,vol,dest,f2){const C=AU.ctx,o=C.createOscillator(),g=C.createGain();
+  if(type==='pulse')o.setPeriodicWave(AU.pulse);else o.type=type;
+  o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(dest||AU.se);o.start(t);o.stop(t+dur+.03)}
+function roarSE(low,soft){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,f=low?160:soft?420:300,v=soft?.05:.09;tone('sawtooth',f,t,.38,v,AU.se,f*.55);tone('square',f*1.5,t,.25,v*.5,AU.se,f*.8);
+  const n=C.createBufferSource(),bf=C.createBuffer(1,C.sampleRate*.35,C.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=bf;const lp=C.createBiquadFilter(),g=C.createGain();lp.type='lowpass';lp.frequency.value=soft?800:1300;g.gain.value=soft?.05:.12;n.connect(lp).connect(g).connect(AU.se);n.start(t)}
+function barkSE(hi,dl,pm){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime+(dl||0),f=(hi?1150:820)*(pm||1);tone('square',f,t,.11,.07,AU.se,f*.55);tone('sawtooth',f*.5,t,.09,.05,AU.se,f*.3);const n=C.createBufferSource(),bf=C.createBuffer(1,C.sampleRate*.08,C.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=bf;const bp=C.createBiquadFilter(),g=C.createGain();bp.type='bandpass';bp.frequency.value=1400;g.gain.value=.12;n.connect(bp).connect(g).connect(AU.se);n.start(t)}
+function bubSE(big){if(!AU.ctx||!AU.opt.se)return;const t=AU.ctx.currentTime;for(let i=0;i<(big?5:3);i++)tone('sine',300+Math.random()*300,t+i*.08,.08,.06,AU.se,700+Math.random()*400)}
+function chirpSE(n){if(!AU.ctx||!AU.opt.se)return;const t=AU.ctx.currentTime;for(let i=0;i<n;i++){tone('sine',2200,t+i*.11,.07,.05,AU.se,3000);tone('triangle',2600,t+i*.11+.03,.05,.03,AU.se,2100)}}
+function mooSE(low){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,f=low?70:120;tone('sawtooth',f,t,.45,.09,AU.se,f*.7);tone('triangle',f*2,t,.4,.05,AU.se,f*1.3);if(low){tone('sawtooth',f*.98,t+.05,.7,.06,AU.se,f*.6)}}
+function puffSE(){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,n=C.createBufferSource(),bf=C.createBuffer(1,C.sampleRate*.35,C.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);n.buffer=bf;const bp=C.createBiquadFilter(),g=C.createGain();bp.type='lowpass';bp.frequency.value=900;g.gain.value=.18;n.connect(bp).connect(g).connect(AU.se);n.start(t)}
+function grrSE(){if(!AU.ctx||!AU.opt.se)return;const C=AU.ctx,t=C.currentTime,o=C.createOscillator(),l=C.createOscillator(),lg=C.createGain(),g=C.createGain();o.type='sawtooth';o.frequency.value=95;l.frequency.value=28;lg.gain.value=30;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.1);g.gain.linearRampToValueAtTime(0,t+.9);o.connect(g).connect(AU.se);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)}
+function whineSE(){if(!AU.ctx||!AU.opt.se)return;const t=AU.ctx.currentTime;tone('triangle',900,t,.5,.06,AU.se,1300)}
+function howlSE(){if(!AU.ctx||!AU.opt.se)return;const t=AU.ctx.currentTime;tone('triangle',500,t,.3,.06,AU.se,900);tone('triangle',900,t+.3,.6,.06,AU.se,650)}
+function se(){if(!AU.ctx)return;tone('square',880,AU.ctx.currentTime,.06,.04,AU.se,1200)}
+
+/* ---------- ペット：プレビュー ---------- */
+function pImgURL(){return CW.pexact(toPx()).toDataURL()}
+function pStageHTML(){return `<div class="pstage"><div class="pshadow"></div><div class="ppet"><img alt="" draggable="false"></div><div class="small pshint">クリックすると反応します</div></div>`}
+function pStageAll(){const u=pImgURL(),pw=CW.PSZ[D.sz||1][1];document.querySelectorAll('.pstage img').forEach(im=>{im.src=u;im.style.setProperty('--pw',pw)})}
+function pBubble(host,t,cls){const o=host.querySelector('.pbub');if(o)o.remove();const b=document.createElement('div');b.className='pbub '+(cls||'');b.textContent=t;host.appendChild(b);setTimeout(()=>b.remove(),1500)}
+function pPlay(stage,r,snd){const host=stage.querySelector('.ppet'),img=host.querySelector('img');auInit();
+  if(snd)snd();else if(r.s&&D.vo!=='none'){const f=CW.voice(D.vo,r.a==='grr'?1:0);f&&f()}else se('ui');
+  Object.keys(CW.PM).forEach(a=>img.classList.remove('rx-'+a));void img.offsetWidth;img.classList.add('rx-'+r.a);clearTimeout(img._t);img._t=setTimeout(()=>img.classList.remove('rx-'+r.a),1200);
+  pBubble(host,r.t||'…',r.a==='grr'?'red':r.h?'pink':'');if(r.h)pHeart(stage)}
+function pHeart(stage){for(let i=0;i<3;i++){const h=document.createElement('i');h.className='pht';h.textContent='♥';h.style.left=(40+Math.random()*20)+'%';h.style.animationDelay=(i*.15)+'s';stage.appendChild(h);setTimeout(()=>h.remove(),1600)}}
+function pRandom(stage){const L=D.rx.filter(r=>r.t);if(!L.length)return;let r;do{r=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&r===stage._last);stage._last=r;pPlay(stage,r)}
+document.addEventListener('pointerdown',e=>{const st=e.target.closest('.pstage');if(st&&e.target.closest('.ppet'))pRandom(st)});
+
+/* ---------- ペット：プロフィール ---------- */
+function renderPInfo(){$('pnIn').value=D.name;$('phgIn').value=D.hg;
+  $('pszBox').innerHTML=CW.PSZ.map(([n],i)=>`<button class="chip${(D.sz??1)===i?' on':''}" data-psz="${i}">${n}</button>`).join('');
+  $('pvoBox').innerHTML=Object.entries(CW.PV).map(([k,n])=>`<button class="chip${D.vo===k?' on':''}" data-pvo="${k}">${n}</button>`).join('');
+  $('pStage1').innerHTML=pStageHTML();pStageAll()}
+$('pnIn').addEventListener('input',e=>{D.name=CW.clean(e.target.value).slice(0,CW.PNAMEMAX);saveD()});
+$('phgIn').addEventListener('input',e=>{D.hg=CW.clean(e.target.value).slice(0,CW.PTXT);saveD()});
+$('phgB').onclick=()=>pPlay($('pStage1').querySelector('.pstage'),{t:D.hg||'おなかすいた…',a:'slump'},()=>whineSE());
+$('p_pinfo').addEventListener('click',e=>{const z=e.target.closest('[data-psz]'),v=e.target.closest('[data-pvo]');
+  if(z){D.sz=+z.dataset.psz;saveD();renderPInfo()}
+  if(v){D.vo=v.dataset.pvo;saveD();renderPInfo();auInit();const f=CW.voice(D.vo,0);f?f():se('ui')}});
+
+/* ---------- ペット：セリフ・モーション ---------- */
+const MOPT=a=>Object.entries(CW.PM).map(([k,[n,d]])=>`<option value="${k}"${a===k?' selected':''} title="${d}">${n}</option>`).join('');
+function lineIn(key,v,ph){return `<input type="text" class="pline" data-pl="${key}" maxlength="${CW.PTXT}" value="${esc(v)}" placeholder="${ph||''}">`}
+function renderPLine(){
+  $('prxList').innerHTML=D.rx.map((r,i)=>`<div class="prow"><span class="pno">${i+1}</span>${lineIn('rx.'+i,r.t,'セリフ')}<select data-pa="${i}">${MOPT(r.a)}</select>
+    <label class="pck"><input type="checkbox" data-ph="${i}"${r.h?' checked':''}>♥</label><label class="pck"><input type="checkbox" data-ps="${i}"${r.s?' checked':''}>鳴く</label>
+    <button class="btn sm" data-pp="rx.${i}" title="再生">▶</button><button class="x" data-prm="rx.${i}" title="削除">✕</button></div>`).join('');
+  $('prxAdd').disabled=D.rx.length>=CW.PRXMAX;$('prxNote').textContent=`${D.rx.length} / ${CW.PRXMAX}`;
+  const bt=(k,lab,ph)=>`<div class="tag">${lab}（${D[k].length} / ${CW.PBTMAX}）</div>`+D[k].map((t,i)=>`<div class="prow">${lineIn(k+'.'+i,t,ph)}<button class="btn sm" data-pp="${k}.${i}">▶</button><button class="x" data-prm="${k}.${i}">✕</button></div>`).join('')+(D[k].length<CW.PBTMAX?`<button class="btn sm" data-padd="${k}">＋ 追加</button>`:'');
+  $('pbtBox').innerHTML=`<div class="sec">${bt('win','敵を倒した時（ぴょん・くるっ・ぴょんぴょん のどれか）','例：やったね！')}</div>
+    <div class="sec"><div class="tag">ボスが出た時（うなる）</div><div class="prow">${lineIn('boss',D.boss,'例：つよそう…！')}<button class="btn sm" data-pp="boss">▶</button></div></div>
+    <div class="sec">${bt('hurt','ダメージを受けた時（ふりふり）','例：いたっ！')}</div>`;
+  $('pStage2').innerHTML=pStageHTML();pStageAll()}
+const pGet=k=>{const[a,i]=k.split('.');return i==null?D[a]:a==='rx'?D.rx[+i].t:D[a][+i]};
+function pSet(k,v){const[a,i]=k.split('.');if(i==null)D[a]=v;else if(a==='rx')D.rx[+i].t=v;else D[a][+i]=v}
+$('p_pline').addEventListener('input',e=>{const k=e.target.dataset.pl;if(k){pSet(k,CW.clean(e.target.value).slice(0,CW.PTXT));saveD()}});
+$('p_pline').addEventListener('change',e=>{const t=e.target;if(t.dataset.pa!=null){D.rx[+t.dataset.pa].a=t.value;saveD();pPlay($('pStage2').querySelector('.pstage'),D.rx[+t.dataset.pa])}
+  else if(t.dataset.ph!=null){D.rx[+t.dataset.ph].h=t.checked?1:0;saveD()}else if(t.dataset.ps!=null){D.rx[+t.dataset.ps].s=t.checked?1:0;saveD()}});
+$('p_pline').addEventListener('click',e=>{const st=$('pStage2').querySelector('.pstage'),p=e.target.closest('[data-pp]'),rm=e.target.closest('[data-prm]'),ad=e.target.closest('[data-padd]');
+  if(p){const k=p.dataset.pp,[a,i]=k.split('.');if(a==='rx')pPlay(st,D.rx[+i]);else if(a==='win')pPlay(st,{t:pGet(k),a:['hop2','spin','bounce'][Math.floor(Math.random()*3)]},CW.voice(D.vo,0));
+    else if(a==='boss')pPlay(st,{t:D.boss,a:'grr'},CW.voice(D.vo,1)||(()=>grrSE()));else pPlay(st,{t:pGet(k),a:'shake'},()=>se('ui'))}
+  if(rm){const[a,i]=rm.dataset.prm.split('.');if(D[a].length<=1)return toast('1つ以上必要です',1);D[a].splice(+i,1);saveD();renderPLine()}
+  if(ad){const a=ad.dataset.padd;if(D[a].length<CW.PBTMAX){D[a].push('');saveD();renderPLine();const ins=document.querySelectorAll(`[data-pl^="${a}."]`);ins[ins.length-1].focus()}}});
+$('prxAdd').onclick=()=>{if(D.rx.length>=CW.PRXMAX)return;D.rx.push({t:'',a:'hop2',h:0,s:1});saveD();renderPLine();const ins=document.querySelectorAll('[data-pl^="rx."]');ins[ins.length-1].focus()};
+
+/* ---------- ペット：完成 ---------- */
+function pdefNow(){return{v:1,name:D.name,by:ST.get('nick',''),sz:D.sz??1,vo:D.vo,hg:D.hg,px:toPx(),rx:JSON.parse(JSON.stringify(D.rx)),win:D.win.slice(),boss:D.boss,hurt:D.hurt.slice()}}
+function renderPDone(){const r=CW.psan(Object.assign(pdefNow(),{id:'X'})),d=r.def||{};$('doneLead').textContent='内容を確認して、シリアルコードを発行します。コードを入力するとタマゴが届き、その場で孵化します（1アカウント1回）。';
+  $('card').innerHTML=`<div class="ph"><div class="cicon pvslot"></div><div><div class="cname">${esc(d.name||'（名前なし）')}</div><div class="small">ペット　大きさ：${CW.PSZ[d.sz??1][0]}　鳴き声：${CW.PV[d.vo]||'なし'}</div></div></div>
+    <div class="tag" style="margin-top:10px">クリックした時</div><div class="small">${(d.rx||[]).map(r=>`「${esc(r.t)}」（${CW.PM[r.a][0]}${r.h?'・♥':''}）`).join('　')||'—'}</div>
+    <div class="tag" style="margin-top:8px">バトル</div><div class="small">倒した時：${(d.win||[]).map(t=>`「${esc(t)}」`).join('')||'—'}<br>ボス：「${esc(d.boss||'')}」<br>ダメージ：${(d.hurt||[]).map(t=>`「${esc(t)}」`).join('')||'—'}<br>おなかがすいた時：「${esc(d.hg||'')}」</div>`;
+  drawPrev();$('nickIn').value=ST.get('nick','');
+  const E=r.err||[];$('chk').innerHTML=[[toPx().d.replace(/\./g,'').length>=4,'画像'],[!!D.name,'名前'],[!E.some(x=>/セリフ/.test(x)),'セリフ']].map(([c,t])=>`<li class="${c?'y':'n'}">${c?'[OK]':'[--]'} ${t}</li>`).join('')+(E.length?`<li class="n small">${esc(E[0])}</li>`:'');
+  $('mkB').disabled=!r.ok;$('codeOut').hidden=true}
+async function mkPet(){const d=pdefNow();d.id=rnd(12);d.by=CW.clean($('nickIn').value).slice(0,12);const r=CW.psan(d);if(!r.ok)return toast(r.err[0],1);
+  const s=rnd(12),code='TD-'+s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12),h=await sha('TDSERIAL:'+code.replace(/[^0-9A-Z]/g,''));
+  const rw={cid:'cp_'+r.def.id,multi:true,need:6,msg:`${r.def.by?r.def.by+'さんが作った':''}オリジナルペット「${r.def.name}」`,p:[{cp:r.def}]};
+  $('mkB').disabled=true;$('mkB').textContent='発行中…';
+  try{const res=await fetch(`${FSB}/cwserial?documentId=${h}&key=${FBK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{r:{stringValue:JSON.stringify(rw)},at:{integerValue:String(Date.now())}}})});
+    if(!res.ok)throw new Error('通信に失敗しました（'+res.status+'）');
+    const mine=ST.get('mine',[]);mine.unshift({kind:'p',code,name:r.def.name,px:r.def.px,at:Date.now()});ST.set('mine',mine.slice(0,50));
+    $('codeTxt').textContent=code;$('codeOut').hidden=false;toast('シリアルコードを発行しました')}
+  catch(e){toast(e.message,1)}finally{$('mkB').disabled=false;$('mkB').innerHTML='▶ シリアルコードを発行'}}
 
 /* ---------- JSエディタ（上級） ---------- */
 const TKEY=['sword','greatsword','axe','spear','bow','staff','shield','hammer','tower','gauntlet','amulet'];
@@ -664,10 +831,12 @@ $('p_code').addEventListener('click',async e=>{const b=e.target.closest('[data-t
 renderTut();
 
 /* ---------- 作成履歴 ---------- */
-function renderMine(){const mine=ST.get('mine',[]);$('mineList').innerHTML=mine.length?mine.map((m,i)=>`<div class="mrow"><span class="micon" data-i="${i}" style="--rc:${CW.RC[m.r]||'#fff'}"></span><div class="minfo"><div style="color:${CW.RC[m.r]||'#fff'}">${esc(m.name)}</div><div><span class="code">${esc(m.code)}</span> <button class="btn sm" data-copy="${esc(m.code)}">コピー</button></div><div class="small">${new Date(m.at).toLocaleString()}</div></div></div>`).join(''):'<div class="small">まだ発行した武器はありません</div>';
+function renderMine(){const mine=ST.get('mine',[]);$('mineList').innerHTML=mine.length?mine.map((m,i)=>`<div class="mrow"><span class="micon" data-i="${i}" style="--rc:${m.kind==='p'?'#fff':CW.RC[m.r]||'#fff'}"></span><div class="minfo"><div style="color:${m.kind==='p'?'#fff':CW.RC[m.r]||'#fff'}">${esc(m.name)} <span class="small">${m.kind==='p'?'［ペット］':'［武器］'}</span></div><div><span class="code">${esc(m.code)}</span> <button class="btn sm" data-copy="${esc(m.code)}">コピー</button></div><div class="small">${new Date(m.at).toLocaleString()}</div></div></div>`).join(''):'<div class="small">まだ発行したものはありません</div>';
   document.querySelectorAll('.micon').forEach(el=>{const m=mine[+el.dataset.i];try{el.appendChild(CW.toCanvas(m.px,1))}catch(e){}})}
 $('p_mine').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('コピーしました'))});
 
 go('draw');
+
+go('top');
 
 </script></body></html>

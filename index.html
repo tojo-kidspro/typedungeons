@@ -2796,10 +2796,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='3.0.15-beta';
+const VERSION='3.0.16-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abSeen==='function'&&abSeen()):false}
 const CHANGELOG=[
- ['3.0.15-beta',['オリジナル武器が成長するように（強化・合成のベースにできます。追加能力は受け取り時にランダムで付きます）']], ['3.0.14-beta',['「ぶきメーカー」のオリジナル武器を新しい形式に対応（ステータス・スキルが自由に設定された武器を、シリアルコードで受け取れます）','オリジナル武器は図鑑や記録には登録されず、強化・合成・デコード・売却（GP）には使えません']], ['3.0.13-beta',['「ぶきメーカー」で作られたオリジナル武器を、シリアルコードで受け取れるように']], ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
+ ['3.0.16-beta',['武器メーカーでオリジナルペットを作れるように。シリアルコードを入力するとタマゴが届き、その場で孵化します']], ['3.0.15-beta',['オリジナル武器が成長するように（強化・合成のベースにできます。追加能力は受け取り時にランダムで付きます）']], ['3.0.14-beta',['「ぶきメーカー」のオリジナル武器を新しい形式に対応（ステータス・スキルが自由に設定された武器を、シリアルコードで受け取れます）','オリジナル武器は図鑑や記録には登録されず、強化・合成・デコード・売却（GP）には使えません']], ['3.0.13-beta',['「ぶきメーカー」で作られたオリジナル武器を、シリアルコードで受け取れるように']], ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -2810,7 +2810,7 @@ DEX.push({key:'d:abyss',t:LORD.ut,r:6,u:'abyss',d:LORD,boss:true,god:true,nmh:tr
 EXPW.forEach(e=>DEX.push({key:'g:'+e.id,t:e.t,r:e.r,g:e.id,d:e.src,ex:e,boss:!!(e.src&&e.src.boss),hid:true}));
 DEX.forEach((e,i)=>{e.w={id:700000+i,t:e.t,r:e.r,f:1,lv:1,xp:0,tx:0,el:e.cat?e.cat.el:5,u:e.u||null,c:e.cat?e.cat.c:null,g:e.g||null,gw:e.gw?1:0,god:e.god?1:0,aff:[],sk:e.g?'g_'+e.g:e.u?e.d.us:e.cat.sk,name:e.g?e.ex.wn:e.god?godName(e.u):e.u?e.d.un:e.cat.name};if(e.gw)e.w.name=garble(e.w.name,.3)});
 /* ===== serial code (Firestore) ===== */
-const SERIAL_FB={apiKey:FB.key,projectId:FB.project},SRL_LV=5;
+const SERIAL_FB={apiKey:FB.key,projectId:FB.project},SRL_LV=6;
 /* 古い版で「受け取り済み」だけ記録され、報酬が入らなかった配布を受け取り直せるようにする */
 function srlRepair(){if(!S.srl||!S.srl.length)return;const ok=S.srlOk||{},broken={origin_gift_2026:()=>!S.inv.some(w=>w.o==='origin')&&!(S.eq||[]).some(id=>{const w=S.inv.find(x=>x.id===id);return w&&w.o})};S.srl=S.srl.filter(c=>!(broken[c]&&!ok[c]&&broken[c]()))}
 function srlOn(){return !!(SERIAL_FB.apiKey&&SERIAL_FB.projectId)}
@@ -2885,6 +2885,33 @@ CW.san=(d0,maxfx)=>{const E=[];let d;try{d=typeof d0==='string'?JSON.parse(d0):J
 /* 絵を表示する */
 CW.toCanvas=(px,scale)=>{const S=Math.max(px.w,px.h,1),sc=scale||1,c=document.createElement('canvas');c.width=S*sc;c.height=S*sc;const x=c.getContext('2d'),ox=Math.floor((S-px.w)/2),oy=Math.floor((S-px.h)/2);
   for(let j=0;j<px.h;j++)for(let i=0;i<px.w;i++){const ch=px.d[j*px.w+i];if(ch==='.'||ch==null)continue;x.fillStyle=px.p[CW.IX.indexOf(ch)]||'#000';x.fillRect((ox+i)*sc,(oy+j)*sc,sc,sc)}return c};
+/* ===== オリジナルペット（共通ルール） ===== */
+CW.PM={hop2:['ぴょん','小さく2回はねる'],jump:['ジャンプ','大きく跳ぶ'],bounce:['ぴょんぴょん','3回はねる'],spin:['くるっ','1回転する'],tilt:['かしげる','首をかしげる'],shake:['ふりふり','左右にゆれる'],stare:['じっ','ぐっと近づく'],grr:['うなる','赤く光ってふるえる'],slump:['しょんぼり','ぺたんとつぶれる']};
+CW.PV={none:'なし',roar:'がおー',bark:'ワンワン',chirp:'ぴよぴよ',bub:'ぷくぷく',moo:'ブォー',puff:'ふしゅー',whine:'クゥ〜ン'};
+CW.PSZ=[['小',.8],['中',1],['大',1.25]];
+CW.PNAMEMAX=12;CW.PTXT=20;CW.PRXMAX=8;CW.PBTMAX=4;
+CW.pexact=(px)=>{const c=document.createElement('canvas');c.width=px.w;c.height=px.h;const x=c.getContext('2d');for(let j=0;j<px.h;j++)for(let i=0;i<px.w;i++){const ch=px.d[j*px.w+i];if(ch==='.'||ch==null)continue;x.fillStyle=px.p[CW.IX.indexOf(ch)]||'#000';x.fillRect(i,j,1,1)}return c};
+CW.chkPx=(p,E)=>{p=p||{};const w=Math.floor(+p.w),h=Math.floor(+p.h),pal=(p.p||[]).filter(c=>/^#[0-9a-fA-F]{6}$/.test(c)).slice(0,CW.PALMAX),dd=String(p.d||'');
+  if(!(w>=1&&w<=CW.PXMAX&&h>=1&&h<=CW.PXMAX)||dd.length!==w*h)E.push('画像データが不正です');
+  else{let n=0;for(const ch of dd){if(ch==='.')continue;const i=CW.IX.indexOf(ch);if(i<0||i>=pal.length){E.push('画像の色データが不正です');break}n++}if(n<4)E.push('画像を描いてください')}
+  return{w,h,p:pal,d:dd}};
+CW.psan=d0=>{const E=[];let d;try{d=typeof d0==='string'?JSON.parse(d0):JSON.parse(JSON.stringify(d0))}catch(e){return{ok:false,err:['データが壊れています']}}
+  if(!d||typeof d!=='object')return{ok:false,err:['データがありません']};
+  const T=x=>CW.clean(x).slice(0,CW.PTXT);
+  const o={v:1,id:CW.clean(d.id).replace(/[^0-9A-Za-z]/g,'').slice(0,24),name:CW.clean(d.name).slice(0,CW.PNAMEMAX),by:CW.clean(d.by).slice(0,12),sz:[0,1,2].includes(+d.sz)?+d.sz:1,vo:CW.PV[d.vo]?d.vo:'none',hg:T(d.hg)||'おなかすいた…'};
+  if(!o.name)E.push('ペットの名前がありません');
+  o.px=CW.chkPx(d.px,E);
+  o.rx=(Array.isArray(d.rx)?d.rx:[]).slice(0,CW.PRXMAX).map(r=>({t:T(r&&r.t),a:CW.PM[r&&r.a]?r.a:'hop2',h:r&&r.h?1:0,s:r&&r.s===0?0:1})).filter(r=>r.t);
+  if(!o.rx.length)E.push('クリックした時のセリフを1つ以上設定してください');
+  const L=a=>(Array.isArray(a)?a:[]).slice(0,CW.PBTMAX).map(T).filter(Boolean);
+  o.win=L(d.win);o.hurt=L(d.hurt);o.boss=T(d.boss);
+  if(!o.win.length)E.push('敵を倒した時のセリフを1つ以上設定してください');
+  if(!o.hurt.length)E.push('ダメージを受けた時のセリフを1つ以上設定してください');
+  if(!o.boss)E.push('ボスが出た時のセリフを設定してください');
+  return{ok:!E.length,err:E,def:o}};
+/* 鳴き声（ゲームとメーカーの両方にある効果音関数を使う） */
+CW.voice=(vo,k)=>{const F={roar:[()=>roarSE(),()=>{roarSE(1);grrSE()}],bark:[()=>{barkSE(0,0,.8);barkSE(0,.18,.8)},()=>grrSE()],chirp:[()=>chirpSE(2),()=>chirpSE(1)],bub:[()=>bubSE(),()=>bubSE(1)],
+  moo:[()=>mooSE(),()=>mooSE(1)],puff:[()=>puffSE(),()=>{puffSE();grrSE()}],whine:[()=>whineSE(),()=>grrSE()]}[vo];return F?F[k||0]:null};
 
 /* ゲーム側：オリジナル武器 */
 const CWSPR={};
@@ -2903,20 +2930,23 @@ async function srlRedeem(code){
   const h=await srlHash(c),base=`https://firestore.googleapis.com/v1/projects/${SERIAL_FB.projectId}/databases/(default)/documents`,name=`projects/${SERIAL_FB.projectId}/databases/(default)/documents/serials/${h}`;
   let g=await fetch(`${base}/serials/${h}?key=${SERIAL_FB.apiKey}`),isCW=false;if(g.status===404){g=await fetch(`${base}/cwserial/${h}?key=${SERIAL_FB.apiKey}`);isCW=true}if(g.status===404||(isCW&&g.status===403))throw new Error('このコードは無効か、すでに使われています');if(!g.ok)throw new Error('通信に失敗しました（'+g.status+'）');
   const doc=await g.json();let rw;try{rw=JSON.parse(doc.fields.r.stringValue)}catch(e){throw new Error('コードのデータが壊れています')}
-  if(isCW){const ws=(rw.w||[]).filter(x=>x&&x.cw).slice(0,1);if(!ws.length||!/^cw_[0-9A-Za-z]{4,24}$/.test(rw.cid||''))throw new Error('コードのデータが壊れています');rw={cid:rw.cid,multi:true,need:rw.need,msg:CW.clean(rw.msg).slice(0,60),w:ws}}
+  if(isCW){const ws=(rw.w||[]).filter(x=>x&&x.cw).slice(0,1),ps=(rw.p||[]).filter(x=>x&&x.cp).slice(0,1);if(ps.length?!/^cp_[0-9A-Za-z]{4,24}$/.test(rw.cid||''):(!ws.length||!/^cw_[0-9A-Za-z]{4,24}$/.test(rw.cid||'')))throw new Error('コードのデータが壊れています');rw=ps.length?{cid:rw.cid,multi:true,need:rw.need,msg:CW.clean(rw.msg).slice(0,60),p:ps}:{cid:rw.cid,multi:true,need:rw.need,msg:CW.clean(rw.msg).slice(0,60),w:ws}}
   S.srl=S.srl||[];if(rw.cid&&S.srl.includes(rw.cid))throw new Error('この配布の報酬は、このアカウントですでに受け取っています');
   if(rw.multi&&!rw.cid)throw new Error('コードのデータが壊れています');
-  if((rw.need||0)>SRL_LV||(rw.w||[]).some(x=>x.cw?!CW.san(x.cw).ok:!wFromKey(x.k,{})))throw new Error('ゲームが古いバージョンです。ページを再読み込みしてから、もう一度入力してください');
+  if((rw.need||0)>SRL_LV||(rw.w||[]).some(x=>x.cw?!CW.san(x.cw).ok:!wFromKey(x.k,{}))||(rw.p||[]).some(x=>!CW.psan(x.cp).ok))throw new Error('ゲームが古いバージョンです。ページを再読み込みしてから、もう一度入力してください');
+  if((rw.p||[]).length){petInit();if(S.pets.length>=PET_MAX)throw new Error(`ペットがいっぱいです（${PET_MAX}匹まで）。ペット画面でおわかれしてから受け取ってください`)}
   if(!rw.multi){const d=await fetch(`${base}:commit?key=${SERIAL_FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{delete:name,currentDocument:{exists:true}}]})});
   if(!d.ok)throw new Error(d.status===400||d.status===404||d.status===409?'このコードはすでに使われています':'通信に失敗しました（'+d.status+'）')}
   const got=(rw.w||[]).map(x=>{const w=x.cw?wFromCW(x.cw):wFromKey(x.k,x);if(w){S.inv.push(w);if(w.o!=='cw')S.rec.dex[dexKey(w)]=1;if(w.u&&!w.god&&!w.gw&&!S.rec.uniq.includes(w.u))S.rec.uniq.push(w.u)}return w}).filter(Boolean);
+  const pets=(rw.p||[]).map(x=>{const d=CW.psan(x.cp).def;const p={id:Date.now()+Math.floor(Math.random()*1000),sp:'cp_'+d.id,cp:d,name:d.name,hun:100,aff:0,born:Date.now()};cpReg(p);S.pets.push(p);return p});
   const gp=Math.max(0,Math.floor(+rw.gp||0));if(gp)S.gp=(S.gp||0)+gp;
-  if(rw.cid){S.srl.push(rw.cid);S.srlOk=S.srlOk||{};S.srlOk[rw.cid]=VERSION}save();return {rw,got,gp}}
+  if(rw.cid){S.srl.push(rw.cid);S.srlOk=S.srlOk||{};S.srlOk[rw.cid]=VERSION}save();return {rw,got,gp,pets}}
 function showSerial(){accBox(`<h2>シリアルコード</h2><p class="small">配布されたシリアルコードを入力すると、報酬を受け取れます。<br>コードは1回だけ使えます。</p><input class="inp" id="srlIn" placeholder="TD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="width:100%;text-transform:uppercase;letter-spacing:.08em"><p class="small" id="srlMsg" style="min-height:1.4em"></p><div class="mbtns"><button class="btn" data-srl="close">閉じる</button><button class="btn pri" data-srl="go">受け取る</button></div>`);setTimeout(()=>{const i=$('srlIn');if(i)i.focus()},50)}
 $('mbox').addEventListener('click',async e=>{const b=e.target.closest('[data-srl]');if(!b)return;const a=b.dataset.srl;
   if(a==='close'){$('modal').classList.remove('on');renderHome();return}
   if(a==='go'){if(b.disabled)return;const m=$('srlMsg');b.disabled=true;m.textContent='確認しています…';
-    try{const {rw,got,gp}=await srlRedeem($('srlIn').value);se('drop',Math.max(0,...got.map(w=>w.r)));
+    try{const {rw,got,gp,pets}=await srlRedeem($('srlIn').value);se('drop',Math.max(0,...got.map(w=>w.r)));
+      if(pets.length){modal(`<h2>ペットのタマゴを受け取りました！</h2>${rw.msg?`<p>${String(rw.msg).replace(/[<>&]/g,'')}</p>`:''}<div class="petres egg"><img src="${eggImg(0)}" alt=""></div>`,[{t:'タマゴをかえす',key:' ',pri:true,fn:()=>{renderHome();hatchFx(pets[0])}}]);return}
       modal(`<h2>報酬を受け取りました！</h2>${rw.msg?`<p>${String(rw.msg).replace(/[<>&]/g,'')}</p>`:''}${gp?`<p class="rline">ガチャポイント <b class="rgp">◆+${fmt(gp)}</b></p>`:''}${got.length?`<div class="drops">${got.map(w=>dropHTML(w)).join('')}</div>`:''}`,[{t:'OK',key:' ',pri:true,fn:()=>renderHome()}])}
     catch(err){m.textContent=err.message||'受け取れませんでした';b.disabled=false}}});
 $('mbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='srlIn'){const b=$('mbox').querySelector('[data-srl=go]');if(b)b.click()}});
@@ -2926,9 +2956,14 @@ const PETSP={lion:{n:'ポメらいおん',img:'data:image/png;base64,iVBORw0KGgo
 const EGG_N=30,PET_MAX=20,AFFN=[15,30,50,80,120];
 const FOODS={k:{n:'カリカリ',v:20,gp:20,d:'空腹度を 20 回復'},b:{n:'骨付き肉',v:50,gp:45,d:'空腹度を 50 回復'},s:{n:'極上ステーキ',v:100,gp:80,d:'空腹度を 100 回復（満腹）'}};
 const EGG_GP=500;
-function petInit(){S.pets=S.pets||[];const RN={'らいおんさん':'ポメらいおん','デスシバケン':'デス柴','ベイビーしゃーく':'ちいサメ','ひよこベイビー':'ぴよタマ'};S.pets.forEach(p=>{if(RN[p.name])p.name=RN[p.name]});S.petBag=S.petBag||{gp:0,w:[]};S.petBag.w=S.petBag.w||[];S.food=S.food||{};if(S.petEq&&!S.pets.some(p=>p.id===S.petEq))S.petEq=null}
-function petEq(){return S&&S.pets?S.pets.find(p=>p.id===S.petEq)||null:null}
-function petSp(p){return p.sp==='egg'?null:PETSP[p.sp]}
+function petInit(){S.pets=S.pets||[];const RN={'らいおんさん':'ポメらいおん','デスシバケン':'デス柴','ベイビーしゃーく':'ちいサメ','ひよこベイビー':'ぴよタマ'};S.pets.forEach(p=>{if(RN[p.name])p.name=RN[p.name]});S.petBag=S.petBag||{gp:0,w:[]};S.petBag.w=S.petBag.w||[];S.food=S.food||{};if(S.petEq&&!S.pets.some(p=>p.id===S.petEq))S.petEq=null;cpAll()}
+const PETBASE=Object.keys(PETSP);
+function cpReg(p){const d=p.cp;if(!d||!d.px)return;const k=p.sp;PETSP[k]={n:d.name,img:CW.pexact(d.px).toDataURL(),w:50*CW.PSZ[d.sz||1][1],hg:d.hg,cp:1};
+  PETRX[k]=d.rx.map(r=>({t:r.t,a:r.a,heart:r.h?1:0,sfx:r.s?(CW.voice(d.vo,r.a==='grr'?1:0)||(()=>se('ui'))):()=>se('ui')}));
+  PETBT[k]={win:d.win,boss:d.boss,hurt:d.hurt,v:CW.voice(d.vo,0)||(()=>se('ui')),g:CW.voice(d.vo,1)||(()=>grrSE())}}
+function cpAll(){if(S&&S.pets)S.pets.forEach(p=>{if(p.cp&&!PETSP[p.sp])cpReg(p)})}
+function petEq(){cpAll();return S&&S.pets?S.pets.find(p=>p.id===S.petEq)||null:null}
+function petSp(p){if(p.cp&&!PETSP[p.sp])cpReg(p);return p.sp==='egg'?null:PETSP[p.sp]}
 function petLv(p){let a=p.aff||0,l=0;while(l<5&&a>=AFFN[l]){a-=AFFN[l];l++}return{l,cur:a,need:l<5?AFFN[l]:0}}
 function heartsHTML(l,cls){return `<span class="phearts ${cls||''}">${[0,1,2,3,4].map(i=>`<i class="${i<l?'on':''}">♥</i>`).join('')}</span>`}
 function petPW(p){return !p||p.sp==='egg'?1:(PETSP[p.sp].w||50)/50}
@@ -2946,7 +2981,7 @@ function petPick(f,d,lv){const pool=floorInfo(Math.min(100,Math.max(1,f))).pool;
 /* リザルト用：n回拾う / f=到達階層 */
 function petResult(f,d,n){petInit();const p=petEq();if(!p)return{html:''};n=n||1;const dm=petDM(d);
   if(p.sp==='egg'){p.hx=(p.hx||0)+Math.max(3,Math.round((3+Math.min(f,100)*.12)*dm));
-    if(p.hx>=EGG_N){const ks=Object.keys(PETSP),sp=ks[rand(ks.length)];p.sp=sp;p.name=PETSP[sp].n;p.hun=100;p.aff=0;p.born=Date.now();save();
+    if(p.hx>=EGG_N){const ks=PETBASE,sp=ks[rand(ks.length)];p.sp=sp;p.name=PETSP[sp].n;p.hun=100;p.aff=0;p.born=Date.now();save();
       return{html:`<div class="petres"><img src="${PETSP[sp].img}" alt=""><div><b>${PETSP[sp].n}が生まれた！</b></div></div>`,hatch:p}}
     return{html:`<div class="petres egg"><img src="${eggImg(p.hx>=EGG_N*.66?1:0)}" alt=""><div><b>ミステリーエッグ</b><div class="pbar2"><i style="width:${Math.min(100,p.hx/EGG_N*100)}%"></i></div><span class="small">${p.hx>=EGG_N*.66?'中から音がする…もうすぐ生まれそう！':p.hx>=EGG_N*.33?'ときどき動いている…':'あたたかい…'}</span></div></div>`}}
   const L0=petLv(p).l;
