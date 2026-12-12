@@ -2720,6 +2720,14 @@ async function readCode(code){code=(code||'').replace(/\s+/g,'');const m=code.ma
 /* かんたん引き継ぎ（Firestore REST） */
 const FB={key:'AIzaSyDClAr5V2VjZyvmhSX3s8sCCekjdynwen0',project:'type-dungeons-cloud'},PWA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let PWX=null;
 function fsReq(m,id,body){return fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/xfer/${id}?key=${FB.key}`,{method:m,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined})}
+async function fsSend(m,id,body){let r;for(let k=0;k<3;k++){r=await fsReq(m,id,body);if(r.ok||!(r.status===429||r.status>=500))return r;await new Promise(z=>setTimeout(z,800*(k+1)))}return r}
+async function fsWhy(r){let st='',msg='',js=true;try{const j=await r.clone().json();st=(j.error&&j.error.status)||'';msg=(j.error&&j.error.message)||''}catch(e){js=false}
+  const tag=`（エラー${r.status}${st?' '+st:''}）`,alt='<br>代わりに下の「引き継ぎ（レガシー）」の引き継ぎコードを使うと、通信なしで引き継げます。';
+  if(!js)return 'ネットワークの制限で接続できませんでした。学校や会社のネットワークでは使えないことがあります'+tag+alt;
+  if(/referer|referrer/i.test(msg))return 'このページのアドレスからは保存できない設定になっています'+tag+alt;
+  if(r.status===403)return 'サーバーに保存を許可されませんでした'+tag+alt;
+  if(r.status===429||r.status>=500)return 'サーバーが混み合っています。時間をおいてもう一度お試しください'+tag;
+  return '保存できませんでした'+tag+alt}
 function pwGen(){const a=new Uint32Array(8);crypto.getRandomValues(a);let s='';a.forEach(x=>s+=PWA[x%PWA.length]);return s.slice(0,4)+'-'+s.slice(4)}
 function pwNorm(p){return (p||'').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
 async function pwId(name,pw){const t=name.normalize('NFKC').trim().toLowerCase()+'|'+pwNorm(pw),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('td-xfer|'+t));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -2759,19 +2767,19 @@ $('mbox').addEventListener('click',async e=>{
   if(a==='pwIssue'){const nm=($('xName').value||'').trim().slice(0,16);if(!nm){perr('先にプレイヤー名を入力してください（引き継ぐときに使います）');$('xName').focus();return}
     S.pname=nm;b.disabled=true;b.textContent='発行中…';
     try{const pw=pwGen(),id=await pwId(nm,pw),code=await makeCode();if(S.xferId&&S.xferId!==id)await fsReq('DELETE',S.xferId).catch(()=>{});
-      const r=await fsReq('PATCH',id,{fields:{d:{stringValue:code},t:{integerValue:String(Date.now())},v:{integerValue:'1'}}});if(!r.ok)throw new Error('http'+r.status);
+      const r=await fsSend('PATCH',id,{fields:{d:{stringValue:code},t:{integerValue:String(Date.now())},v:{integerValue:'1'}}});if(!r.ok){const e=new Error('http');e.why=await fsWhy(r);throw e}
       S.xferId=id;save();$('pwOut').innerHTML=`<div class="pwbox"><span class="small">プレイヤー名</span><b class="pwn">${esc(nm)}</b><span class="small">パスワード</span><b class="pwv">${pw}</b>
         <p class="small">新しい端末の「パスワードで引き継ぐ」に入力してください。<br>一度引き継ぐと、このパスワードは使えなくなります。発行し直すと前のパスワードは無効になります。<br>発行した後に遊んだ分は引き継がれません。</p></div>`}
-    catch(x){perr(x.message&&x.message.startsWith('http')?'保存できませんでした。時間をおいてもう一度お試しください':'通信できませんでした。インターネット接続を確認してください')}
+    catch(x){console.warn('pwIssue',x);if(x.why){const e=$('pwErr');if(e)e.innerHTML=x.why}else perr('通信できませんでした。インターネット接続を確認してください（学校や会社のネットワークでは使えないことがあります）')}
     finally{b.disabled=false;b.textContent='パスワードを発行'}return}
   if(a==='pwGet'){const nm=($('pwName').value||'').trim().slice(0,16),pw=pwNorm($('pwPass').value);if(!nm||pw.length!==8)return perr('プレイヤー名と8文字のパスワードを入力してください');
     b.disabled=true;b.textContent='確認中…';
-    try{const id=await pwId(nm,pw),r=await fsReq('GET',id);if(r.status===404||r.status===403)throw new Error('nf');if(!r.ok)throw new Error('http');
+    try{const id=await pwId(nm,pw),r=await fsReq('GET',id);if(r.status===404||r.status===403)throw new Error('nf');if(!r.ok){const e=new Error('http');e.why=(await fsWhy(r)).replace('保存','読み込み');throw e}
       const j=await r.json(),d=await readCode(j.fields&&j.fields.d&&j.fields.d.stringValue);PWX={id,d};
       const ri=(()=>{let q=1,x=d.exp;while(x>=needR(q)){x-=needR(q);q++}return q})();
       accBox(`<h2>データを引き継ぎますか？</h2><p>プレイヤー名「${esc(nm)}」・ランク${ri}・武器${d.inv.length}本 のデータです。</p><p>今の端末の進行データは、引き継いだデータで上書きされます。</p>
         <div class="mbtns"><button class="btn" data-x="back">やめる</button><button class="btn pri" data-x="pwOk">引き継ぐ</button></div>`)}
-    catch(x){perr(x.message==='nf'?'見つかりません。名前とパスワードを確かめてください（一度使ったパスワードは使えません）':x.message==='http'?'読み込めませんでした。時間をおいてもう一度お試しください':x.message==='format'||x.message==='nodecomp'?'データを読み込めませんでした':'通信できませんでした。インターネット接続を確認してください')}
+    catch(x){perr(x.message==='nf'?'見つかりません。名前とパスワードを確かめてください（一度使ったパスワードは使えません）':x.message==='http'?(x.why||'読み込めませんでした').replace(/<br>.*$/,''):x.message==='format'||x.message==='nodecomp'?'データを読み込めませんでした':'通信できませんでした。インターネット接続を確認してください')}
     finally{if(b.isConnected){b.disabled=false;b.textContent='引き継ぐ'}}return}
   if(a==='pwOk'){if(!PWX)return;const {id,d}=PWX;PWX=null;adopt(d);S.xferId=null;save();fsReq('DELETE',id).catch(()=>{});closeAcc();toast('データを引き継ぎました');afterLoadRender();return}
   if(a==='reset'){const ri=rankInfo().r;accBox(`<h2>データを消しますか？</h2><p>ランク${ri}・武器${S.inv.length}本・図鑑${Object.keys(S.rec.dex).length}件 のデータをすべて消して、最初から始めます。</p><p>引き継ぎコードを控えていない場合、元に戻すことはできません。</p>${CL.pid?'<p>ログイン中のアカウントのデータも消えます。</p>':''}
@@ -2796,10 +2804,10 @@ $('mbox').addEventListener('click',async e=>{
 
 
 /* ===== item dex ===== */
-const VERSION='3.0.16-beta';
+const VERSION='3.0.18-beta';
 function clogOpen(k){return k==='nm'?!!(S&&S.nm):k==='ab'?(typeof abSeen==='function'&&abSeen()):false}
 const CHANGELOG=[
- ['3.0.16-beta',['武器メーカーでオリジナルペットを作れるように。シリアルコードを入力するとタマゴが届き、その場で孵化します']], ['3.0.15-beta',['オリジナル武器が成長するように（強化・合成のベースにできます。追加能力は受け取り時にランダムで付きます）']], ['3.0.14-beta',['「ぶきメーカー」のオリジナル武器を新しい形式に対応（ステータス・スキルが自由に設定された武器を、シリアルコードで受け取れます）','オリジナル武器は図鑑や記録には登録されず、強化・合成・デコード・売却（GP）には使えません']], ['3.0.13-beta',['「ぶきメーカー」で作られたオリジナル武器を、シリアルコードで受け取れるように']], ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
+ ['3.0.18-beta',['装備画面で武器をドラッグ中に右クリックすると、アイコンが画面に残ったままになる不具合を修正']], ['3.0.17-beta',['かんたん引き継ぎのパスワード発行で失敗した時に、自動で再試行し、原因がわかるメッセージを出すように']], ['3.0.16-beta',['武器メーカーでオリジナルペットを作れるように。シリアルコードを入力するとタマゴが届き、その場で孵化します']], ['3.0.15-beta',['オリジナル武器が成長するように（強化・合成のベースにできます。追加能力は受け取り時にランダムで付きます）']], ['3.0.14-beta',['「ぶきメーカー」のオリジナル武器を新しい形式に対応（ステータス・スキルが自由に設定された武器を、シリアルコードで受け取れます）','オリジナル武器は図鑑や記録には登録されず、強化・合成・デコード・売却（GP）には使えません']], ['3.0.13-beta',['「ぶきメーカー」で作られたオリジナル武器を、シリアルコードで受け取れるように']], ['3.0.12-beta',['リザルト画面のペットの空腹度を、なつき度の下に表示するように']], ['3.0.11-beta',['タマゴが孵化するときは、リザルト画面より先に「おや…？」の演出が出るように（生まれるペットがリザルトで先に分からないように）']], ['3.0.10-beta',['ごはん「カリカリ」のアイコンを変更']], ['3.0.9-beta',['ショップのミステリーエッグとごはんのアイコンを新しくしました','ごはん「ほねガム」を「骨付き肉」に変更']], ['3.0.8-beta',['ペット画面でペットをたくさん撫でると、1日1回なつき度が少し上がるように']], ['3.0.7-beta',['新しいペット「ポメらいおん」を追加']], ['3.0.6-beta',['ミステリーエッグとペットのごはんの値段を元に戻しました','タマゴが孵化したときのリザルト表示を変更']], ['3.0.5-beta',['新しいペット「デス柴」「ちいサメ」「ぴよタマ」を追加']], ['3.0.4-beta',['新しいペット「ムーデン」を追加。ミステリーエッグから生まれることがあります']], ['3.0.3-beta',['バトル中にもペットが登場するように。攻撃に合わせて敵に体当たりしたり、敵を倒すと喜んだり、ボスにうなったりします']], ['3.0.2-beta',['ミステリーエッグとペットのごはんの値段を変更','ペットをクリックしたときの反応を追加（吹き出しで鳴いたり、いろいろな動きをするように）','ペット画面の「おみやげ」を「拾い物」に名称変更']], ['3.0.1-beta',['「ペット」を追加。ショップで買えるミステリーエッグをペットスロットにセットして、ダンジョンをクリアすると孵化します','孵化したペットは、ダンジョンをクリアするとGPや武器を拾ってきてくれます（ペット画面で受け取り）。なでたり、ごはんをあげたりできます','「ショップ」を追加。GPでミステリーエッグとペットのごはんが買えます','ペットの「なつき度」（最大♥5）を追加。クリアするたびに上がり、高いほど拾ってくるGPや武器が良くなります','ペットの「空腹度」を追加。出撃するたびに減り、0になるとペットはアイテムを拾ってこなくなります','拠点ではセット中のペットが歩き回ります（クリックで反応、つかんで投げることもできます）']], ['3.0.0-beta',[{t:'「■■」を追加。■■■■■と■■■■■■を達成すると、ランクと進行度をリセットして獲得GPを増やせるように（最大5回）',u:'「転生」を追加。ランク999とアビス踏破を達成すると、ランクと進行度をリセットして獲得GPを+5%できるように（最大5回・最大+25%）。転生するたびに敵が強くなります',k:'ab'},'画面右上に「点滅軽減」の設定を追加。ONにすると、グリッチ演出などのチカチカを抑えられるように','ユニーク交換所で、所持しているユニークが多いとボタンが見切れてスクロールもできない不具合を修正',{t:'■■■■画面で、■■■済みのユニークに「済」マークが付くように',u:'デコード画面で、デコード済みのゴッド武器を持っている場合、対応するユニークに「済」マークが付くように',k:'nm'}]]
 ];
 const DEX=[];
 CAT.forEach(e=>DEX.push({key:'c:'+e.c,t:e.t,r:e.r,cat:e}));
@@ -3840,13 +3848,20 @@ function endP(e,cancel){
 }
 IW.addEventListener('pointerup',e=>endP(e,false));
 IW.addEventListener('pointercancel',e=>endP(e,true));
+let PL={clientX:0,clientY:0};document.addEventListener('pointermove',e=>{PL={clientX:e.clientX,clientY:e.clientY}},true);
+const dragging=()=>(P&&P.mode==='drag')||(SD&&SD.mode==='drag');
+document.addEventListener('contextmenu',e=>{if(dragging()||P||SD){e.preventDefault();e.stopPropagation()}},true);
+function killDrag(){if(P)endP(PL,true);if(SD)sdEnd(PL,true);if(ghost){ghost.remove();ghost=null}document.querySelectorAll('.slot.drop').forEach(x=>x.classList.remove('drop'));document.querySelectorAll('.wc.lift').forEach(x=>x.classList.remove('lift'))}
+IW.addEventListener('lostpointercapture',()=>{if(P)setTimeout(()=>{if(P)killDrag()},0)});
+window.addEventListener('blur',()=>{if(P||SD||ghost)killDrag()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(P||SD||ghost))killDrag()});
 [IW,$('slots')].forEach(el=>el.addEventListener('dragstart',e=>e.preventDefault()));
 let SD=null,sdBlock=0;
 $('slots').addEventListener('pointerdown',e=>{if(A.tab!=='equip'||(e.pointerType==='mouse'&&e.button!==0))return;const b=e.target.closest('.slot.f[data-slot]');if(!b)return;const i=+b.dataset.slot;SD={x:e.clientX,y:e.clientY,from:i,id:S.eq[i],mode:'pend'};try{$('slots').setPointerCapture(e.pointerId)}catch(_){}});
 $('slots').addEventListener('pointermove',e=>{if(!SD)return;if(SD.mode==='pend'&&Math.hypot(e.clientX-SD.x,e.clientY-SD.y)>6){const w=byId(SD.id);if(!w){SD=null;return}SD.mode='drag';closeCtx();ghost=document.createElement('div');ghost.className='ghost';ghost.style.setProperty('--rc',RAR[w.r].c);ghost.innerHTML=wIcon(w);document.body.appendChild(ghost)}if(SD.mode==='drag')moveGhost(e.clientX,e.clientY)});
 function sdEnd(e,cancel){if(!SD)return;const d=SD;SD=null;if(d.mode!=='drag')return;sdBlock=performance.now();const s=cancel?null:slotAt(e.clientX,e.clientY);if(ghost){ghost.remove();ghost=null}document.querySelectorAll('.slot.drop').forEach(x=>x.classList.remove('drop'));
   if(s&&+s.dataset.slot!==d.from)equipTo(d.id,+s.dataset.slot);else if(!s&&!cancel){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('#invwrap')){S.eq[d.from]=null;save();toast('装備を外しました')}}renderArmory()}
-$('slots').addEventListener('pointerup',e=>sdEnd(e,false));$('slots').addEventListener('pointercancel',e=>sdEnd(e,true));
+$('slots').addEventListener('pointerup',e=>sdEnd(e,false));$('slots').addEventListener('pointercancel',e=>sdEnd(e,true));$('slots').addEventListener('lostpointercapture',()=>{if(SD)setTimeout(()=>{if(SD)killDrag()},0)});
 function startDrag(x,y){
   const w=byId(+P.card.dataset.id);if(!w)return;P.mode='drag';P.wid=w.id;
   ghost=document.createElement('div');ghost.className='ghost';ghost.style.setProperty('--rc',RAR[w.r].c);ghost.innerHTML=wIcon(w);document.body.appendChild(ghost);
